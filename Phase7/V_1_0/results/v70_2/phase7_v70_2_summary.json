@@ -1,0 +1,83 @@
+{
+  "clear_pass": false,
+  "cv_r2_en2_only": -0.049399425141176456,
+  "cv_r2_en2_plus_soft": -0.055122614318165564,
+  "delta_cv_r2": -0.0057231891769891075,
+  "discovery_seeds": [
+    25043000,
+    25043001,
+    25043002,
+    25043003,
+    25043004,
+    25043005,
+    25043006,
+    25043007,
+    25043008,
+    25043009,
+    25043010,
+    25043011
+  ],
+  "en2_pair_control": "determinant EN2-like scores |H_ir|^2/(|H_ii-H_rr|+eps), probability-weighted over both eigenvectors of the adjacent pair",
+  "families": {
+    "H4": {
+      "cv_r2_en2_only": 0.007379356393146352,
+      "cv_r2_en2_plus_soft": 0.011494849125753714,
+      "delta_cv_r2": 0.004115492732607362,
+      "matched_rho": -0.13615684198058983,
+      "matched_rho_p": 0.0668405182278922,
+      "n": 182
+    },
+    "LiH": {
+      "cv_r2_en2_only": -0.012218427801825138,
+      "cv_r2_en2_plus_soft": -0.011425808794848669,
+      "delta_cv_r2": 0.0007926190069764694,
+      "matched_rho": 0.08522904793259739,
+      "matched_rho_p": 0.00047772672583722245,
+      "n": 1676
+    }
+  },
+  "family_rho_gate_count": 0,
+  "frozen_thresholds": {
+    "delta_r2": 0.05,
+    "family_rho": 0.2,
+    "pooled_rho": 0.25,
+    "positive_instance_fraction": 0.7
+  },
+  "gates": {
+    "G1_pooled_rho": false,
+    "G2_delta_r2": false,
+    "G3_all_families_positive_increment": false,
+    "G4_two_of_three_family_rho": false,
+    "G5_positive_instance_fraction": false,
+    "G6_nn_en2_robustness": true
+  },
+  "heldout_seeds": [
+    47043000,
+    47043001,
+    47043002,
+    47043003,
+    47043004,
+    47043005,
+    47043006,
+    47043007,
+    47043008,
+    47043009,
+    47043010,
+    47043011,
+    47043012,
+    47043013,
+    47043014,
+    47043015
+  ],
+  "n_direction_instances": 16,
+  "n_rows": 1858,
+  "nn_en2_direction_fraction": 0.5124324324324324,
+  "nn_pairs": 925,
+  "nn_robust_positive": true,
+  "pooled_matched_rho": 0.07961791379676857,
+  "pooled_matched_rho_p": 0.0005924735020640275,
+  "positive_incremental_families": 2,
+  "positive_instance_fraction": 0.5,
+  "soft_space_variant": "post-v70_1 magnitude-weighted observable: M=||sum_m A_m||_F; DeltaM REAL-NULL; same cross-family MIN and local-prominence construction",
+  "version": "v70_2"
+}

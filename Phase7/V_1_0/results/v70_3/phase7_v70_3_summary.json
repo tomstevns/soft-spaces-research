@@ -1,0 +1,137 @@
+{
+  "discovery_seeds": [
+    25043000,
+    25043001,
+    25043002,
+    25043003,
+    25043004,
+    25043005,
+    25043006,
+    25043007,
+    25043008,
+    25043009,
+    25043010,
+    25043011
+  ],
+  "families": {
+    "H4": {
+      "en2_pair": {
+        "grouped_cv_r2": 0.08197572907613915,
+        "n": 182,
+        "rho": 0.34280524522246536
+      },
+      "heldout_coupling": {
+        "grouped_cv_r2": -0.1693483655555017,
+        "n": 182,
+        "rho": 0.022072574649334
+      },
+      "inverse_external_gap": {
+        "grouped_cv_r2": -1.3873202379350698,
+        "n": 182,
+        "rho": 0.9820878752689394
+      },
+      "magnitude_soft_prominence": {
+        "grouped_cv_r2": -0.17603610271295955,
+        "n": 182,
+        "rho": -0.08664906328161469
+      },
+      "original_soft_prominence": {
+        "grouped_cv_r2": -0.16994075025915523,
+        "n": 182,
+        "rho": -0.1131039054234417
+      },
+      "subspace_susceptibility": {
+        "grouped_cv_r2": -0.8052660253415642,
+        "n": 182,
+        "rho": 0.998755885903789
+      }
+    },
+    "LiH": {
+      "en2_pair": {
+        "grouped_cv_r2": -0.015438714115975749,
+        "n": 1676,
+        "rho": 0.09517056462774398
+      },
+      "heldout_coupling": {
+        "grouped_cv_r2": 0.0004999770307495544,
+        "n": 1676,
+        "rho": 0.06277128113536348
+      },
+      "inverse_external_gap": {
+        "grouped_cv_r2": 0.2687734024644931,
+        "n": 1676,
+        "rho": 0.37464861355721524
+      },
+      "magnitude_soft_prominence": {
+        "grouped_cv_r2": -0.0008898923504645495,
+        "n": 1676,
+        "rho": 0.042093175554889575
+      },
+      "original_soft_prominence": {
+        "grouped_cv_r2": -0.0022884655167991763,
+        "n": 1676,
+        "rho": -0.06577972697937341
+      },
+      "subspace_susceptibility": {
+        "grouped_cv_r2": 0.5080882913473124,
+        "n": 1676,
+        "rho": 0.9107809420045878
+      }
+    }
+  },
+  "heldout_seeds": [
+    47043000,
+    47043001,
+    47043002,
+    47043003,
+    47043004,
+    47043005,
+    47043006,
+    47043007,
+    47043008,
+    47043009,
+    47043010,
+    47043011,
+    47043012,
+    47043013,
+    47043014,
+    47043015
+  ],
+  "incremental": {
+    "delta_magnitude_soft": -0.003353232377144577,
+    "delta_original_soft": -0.0006665884375645081,
+    "susceptibility_only_cv_r2": 0.5137537122251752,
+    "susceptibility_plus_magnitude_soft_cv_r2": 0.5104004798480306,
+    "susceptibility_plus_original_soft_cv_r2": 0.5130871237876107
+  },
+  "n_rows": 1858,
+  "purpose": "Post-v70_1/v70_2 theoretical benchmark of Soft Space against direct eigenspace-sensitivity quantities.",
+  "scores": {
+    "en2_pair": {
+      "grouped_cv_r2": -0.0416081122323928,
+      "pooled_rho": 0.022225616526004927
+    },
+    "heldout_coupling": {
+      "grouped_cv_r2": 0.05105825426450539,
+      "pooled_rho": -0.025308557214958026
+    },
+    "inverse_external_gap": {
+      "grouped_cv_r2": 0.270290286253705,
+      "pooled_rho": 0.411110581824952
+    },
+    "magnitude_soft_prominence": {
+      "grouped_cv_r2": -0.00889006546417015,
+      "pooled_rho": 0.014407492611766933
+    },
+    "original_soft_prominence": {
+      "grouped_cv_r2": -0.004948148993650703,
+      "pooled_rho": -0.06852743642657795
+    },
+    "subspace_susceptibility": {
+      "grouped_cv_r2": 0.5137537122251752,
+      "pooled_rho": 0.930374992053819
+    }
+  },
+  "synthetic_status": "Excluded from primary benchmark because frozen mechanism produced zero eligible synthetic candidates in both v70_1 and v70_2.",
+  "version": "v70_3"
+}

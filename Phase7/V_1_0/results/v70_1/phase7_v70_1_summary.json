@@ -1,0 +1,82 @@
+{
+  "clear_pass": false,
+  "cv_r2_en2_only": -0.047992478517399295,
+  "cv_r2_en2_plus_soft": -0.0497794807460199,
+  "delta_cv_r2": -0.0017870022286206044,
+  "discovery_seeds": [
+    25043000,
+    25043001,
+    25043002,
+    25043003,
+    25043004,
+    25043005,
+    25043006,
+    25043007,
+    25043008,
+    25043009,
+    25043010,
+    25043011
+  ],
+  "en2_pair_control": "determinant EN2-like scores |H_ir|^2/(|H_ii-H_rr|+eps), probability-weighted over both eigenvectors of the adjacent pair",
+  "families": {
+    "H4": {
+      "cv_r2_en2_only": 0.007376324557772929,
+      "cv_r2_en2_plus_soft": -0.008422845415059443,
+      "delta_cv_r2": -0.015799169972832372,
+      "matched_rho": -0.03328950734077082,
+      "matched_rho_p": 0.6555037587783934,
+      "n": 182
+    },
+    "LiH": {
+      "cv_r2_en2_only": -0.01782283286119335,
+      "cv_r2_en2_plus_soft": -0.019912543253638004,
+      "delta_cv_r2": -0.0020897103924446547,
+      "matched_rho": -0.019486848974820118,
+      "matched_rho_p": 0.4253045761674682,
+      "n": 1676
+    }
+  },
+  "family_rho_gate_count": 0,
+  "frozen_thresholds": {
+    "delta_r2": 0.05,
+    "family_rho": 0.2,
+    "pooled_rho": 0.25,
+    "positive_instance_fraction": 0.7
+  },
+  "gates": {
+    "G1_pooled_rho": false,
+    "G2_delta_r2": false,
+    "G3_all_families_positive_increment": false,
+    "G4_two_of_three_family_rho": false,
+    "G5_positive_instance_fraction": false,
+    "G6_nn_en2_robustness": false
+  },
+  "heldout_seeds": [
+    47043000,
+    47043001,
+    47043002,
+    47043003,
+    47043004,
+    47043005,
+    47043006,
+    47043007,
+    47043008,
+    47043009,
+    47043010,
+    47043011,
+    47043012,
+    47043013,
+    47043014,
+    47043015
+  ],
+  "n_direction_instances": 16,
+  "n_rows": 1858,
+  "nn_en2_direction_fraction": 0.48324324324324325,
+  "nn_pairs": 925,
+  "nn_robust_positive": false,
+  "pooled_matched_rho": -0.01593781411397588,
+  "pooled_matched_rho_p": 0.492351740728749,
+  "positive_incremental_families": 0,
+  "positive_instance_fraction": 0.3125,
+  "version": "v70_1"
+}
