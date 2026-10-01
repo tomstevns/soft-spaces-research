@@ -1,0 +1,1235 @@
+
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[margin=2.25cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,longtable,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{csquotes}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{caption}
+
+\definecolor{softblue}{RGB}{34,86,136}
+\definecolor{softgray}{RGB}{245,247,249}
+\definecolor{darkgray}{RGB}{70,70,70}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=softblue,
+  citecolor=softblue,
+  urlcolor=softblue,
+  pdftitle={Soft Spaces II: Geometric and Continuous Extensions of the Soft-Space Functional},
+  pdfauthor={Tom Stevns}
+}
+
+\titleformat{\section}{\Large\bfseries\color{softblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{darkgray}}{\thesubsection}{0.7em}{}
+\setlist{nosep}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.65em}
+\renewcommand{\arraystretch}{1.2}
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II}
+\rhead{\small White Paper v0.2}
+\cfoot{\thepage}
+
+\newcommand{\frob}[1]{\left\lVert #1 \right\rVert_F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle_F}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2.3cm}
+{\Huge\bfseries Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE Geometric and Continuous Extensions of the Soft-Space Functional\par}
+\vspace{0.9cm}
+{\Large Research White Paper and Programme Specification\par}
+\vfill
+{\large 1 October 2026\par}
+\vspace{0.25cm}
+{\large Independent research programme --- version 0.2\par}
+\vfill
+\begin{minipage}{0.88\textwidth}
+\small
+\textbf{Scientific status.}
+This document defines a new post-closure theoretical research programme.
+The seven completed Soft Spaces phases remain fixed historical evidence.
+Nothing in this white paper retroactively changes their definitions,
+thresholds, outcomes, or claim boundaries.
+\end{minipage}
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section*{Executive summary}
+\addcontentsline{toc}{section}{Executive summary}
+
+The first seven phases of the Soft Spaces project established a reproducible
+REAL-vs-NULL perturbative structure in tested small Hilbert spaces, followed
+that structure through noisy-circuit and physical-hardware experiments,
+transferred it into molecular Hamiltonians, and then subjected it to
+increasingly direct utility and mechanism tests. The programme ended with a
+deliberately restrictive conclusion: the structure is reproducible, but robust
+transferable computational or sensing advantage was not demonstrated. The
+final Phase 7 benchmark was especially informative because conventional
+subspace susceptibility predicted perturbation-induced eigenspace rotation
+far more strongly than Soft-Space prominence, and Soft Spaces added no
+positive out-of-sample predictive value beyond that standard perturbative
+quantity.
+
+That closure does not prevent further mathematics. It changes the question.
+The appropriate next step is not to search for another application benchmark
+that Soft Spaces might win, nor to generate an open-ended sequence of new
+scores. The next step is to ask what mathematical architecture gives rise to
+the observed cancellation/coherence structure, how that architecture should
+be represented in projector and operator language, and only then which
+quantities are useful summaries of it. The original discrete statistic is
+therefore treated as one observable of a broader structure, not as the object
+that the new programme must preserve at all costs.
+
+This white paper proposes a new programme,
+\textbf{Soft Spaces II --- Geometric and Continuous Extensions}.
+The programme remains in the same repository and PyCharm project for
+continuity, but lives in a new top-level directory and has its own theory
+ledger, preregistration, code, results and stopping rules. The seven-phase
+project remains locked.
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Core proposal --- architecture before metrics.}
+First formulate the perturbative subspace architecture itself: the target
+projector, the family of perturbations, the operator responses, their scale,
+directions and mutual alignment, and the measure or control manifold on which
+they live. Only afterwards define scalar summaries such as normalized
+coherence. Continuous integrals, projector geometry and a pairwise coherence
+kernel are candidate tools for exposing this architecture. Any proposed
+observable must then be compared with standard resolvent, spectral-gap,
+projector-susceptibility and quantum-geometric descriptions.
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Phase 7 closure snapshot.}
+For the final v70\_3 benchmark, pooled subspace susceptibility reached
+Spearman $\rho \approx 0.930$ and grouped CV $R^2 \approx 0.514$ for finite
+subspace rotation. Original Soft-Space prominence had
+$\rho \approx -0.069$ and adding it on top of susceptibility changed CV
+$R^2$ by about $-0.0007$; the magnitude-weighted variant changed it by about
+$-0.0034$. These results motivate a new mathematical question rather than
+another application rescue.
+\end{minipage}}
+\end{center}
+
+\section{Recommended repository boundary}
+
+Keep working in the existing PyCharm project root:
+\begin{verbatim}
+C:\Users\tomst\PycharmProjects\SoftSpaces_Phase2
+\end{verbatim}
+
+Create a new top-level programme rather than a \texttt{Phase8} folder:
+\begin{verbatim}
+SoftSpaces_II_Geometric_Extensions\V_1_0
+\end{verbatim}
+
+This keeps code reuse and provenance simple while making the epistemic
+boundary visible in the filesystem. The existing closure tag remains
+untouched. Old phase files should be changed only for documented errata,
+never to accommodate the new theory.
+
+\section{Research roadmap}
+
+\begin{enumerate}[label=\arabic*.]
+\item Lock the seven-phase evidence base and define the new claim boundary.
+\item Specify the architecture: target subspace/projector, perturbation family,
+      response operators, parameter space and physically justified measure.
+\item Reconstruct the discrete Soft-Space functional as one summary of that
+      architecture, separating normalization from scale and orientation.
+\item Generalize finite perturbation lists to continuous perturbation families
+      only where the parameterization has physical or control meaning.
+\item Expose the hidden pairwise-coherence kernel and study its spectrum.
+\item Rewrite the subspace description in projector/Grassmannian language.
+\item Relate the architecture to Kato resolvents, principal angles, quantum
+      metric, fidelity susceptibility and open-system/noise descriptions where
+      appropriate.
+\item Derive exact results in low-dimensional analytic models before any new
+      application test.
+\item Preregister orthogonality tests against standard perturbative geometry.
+\item Return to molecular, noisy-channel or hardware settings only if a
+      mathematically justified observable earns that step.
+\end{enumerate}
+
+\section{Version 0.2 refinement: architecture before normalization}
+
+Version 0.1 used the continuous normalized functional $C_\mu$ as the most
+visible bridge from the original finite statistic to a broader theory. Version
+0.2 deliberately weakens that emphasis. Normalization may be useful, but it is
+not assumed to define the physics. A ratio bounded by one can suppress absolute
+response strength, conceal scale changes, or create the impression that a
+single scalar is the natural endpoint of the construction.
+
+The primary object in Soft Spaces II is therefore the \emph{architecture}:
+\begin{equation}
+\mathfrak{A}
+=
+\bigl(
+\mathcal{H},\,H,\,P,\,\Omega,\,\mu,\,\Delta H(\lambda),\,A(\lambda)
+\bigr),
+\label{eq:architecture}
+\end{equation}
+where $\mathcal{H}$ is the ambient Hilbert space, $H$ the reference
+Hamiltonian, $P$ the target spectral projector, $\Omega$ the perturbation or
+control space, $\mu$ a physically specified measure, $\Delta H(\lambda)$ the
+perturbation family and $A(\lambda)$ the derived operator response. Scalar
+quantities such as $M_\mu$, $T_\mu$ and $C_\mu$ are summaries of
+$\mathfrak{A}$, not definitions of it.
+
+This framing also separates two research tasks that should not be conflated:
+\begin{enumerate}[label=(\alph*)]
+\item \textbf{Production:} determine mathematical or physical conditions under
+      which a coherent perturbative subspace structure is generated.
+\item \textbf{Measurement:} once such a structure exists, determine which
+      observables describe it without losing physically relevant information.
+\end{enumerate}
+
+The programme should prefer derivations from Eq.~\eqref{eq:architecture} over
+an unrestricted search for increasingly exotic metrics. A new metric is
+scientifically justified only if it represents a distinct property of the
+architecture, obeys stated invariance/covariance requirements, or follows from
+a physical task.
+
+\section{Scientific boundary: close the old programme, open a new one}
+
+The existing seven-phase sequence should remain closed. This is not merely an
+administrative preference. It prevents a later theoretical extension from
+being mistaken for a rescue operation after negative application tests. The
+new work should therefore cite the seven-phase synthesis as prior evidence and
+inherit only frozen definitions that are explicitly imported.
+
+\begin{longtable}{p{0.28\textwidth}p{0.32\textwidth}p{0.33\textwidth}}
+\toprule
+\textbf{Object} & \textbf{Status after seven phases} & \textbf{Rule in Soft Spaces II}\\
+\midrule
+Original cancellation/coherence statistic $C$ &
+Established project observable &
+May be analyzed, but not silently redefined.\\
+REAL-vs-NULL hotspot evidence &
+Supported in tested systems &
+Historical evidence; no retroactive threshold changes.\\
+Hardware ranking experiment &
+Positive in the tested channel &
+Not equivalent to native computational advantage.\\
+Molecular utility beyond EN2 &
+Not demonstrated &
+Do not re-test by metric shopping.\\
+Sensing utility &
+Not demonstrated &
+Closed unless a genuinely new observable is derived first.\\
+Phase 7 eigenspace rotation &
+Explained strongly by standard susceptibility &
+Use as the baseline that any new geometric quantity must confront.\\
+\bottomrule
+\end{longtable}
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Governance rule.}
+A new formula is allowed only when it follows from a stated mathematical
+construction, invariance principle, limiting argument, physical model or
+operational task. A new formula is not allowed merely because an earlier
+benchmark failed. In particular, Soft Spaces II explicitly rejects an
+``endless metrics search'': the space of mathematically valid scalar functions
+is effectively unlimited, whereas the number of physically motivated
+architectural questions should remain small and auditable.
+\end{minipage}}
+\end{center}
+
+\section{Starting point: the discrete Soft-Space functional as an observable}
+
+Let $\{A_m\}_{m=1}^{M}$ denote the perturbative operator contributions
+associated with a local target subspace. In the original programme they were
+compressed into a normalized cancellation/coherence statistic. In Soft Spaces
+II this statistic is retained as a historically important observable, but is
+no longer assumed to be the privileged representation of the underlying
+structure. The original statistic is
+\begin{equation}
+C
+=
+\frac{
+\frob{\sum_{m=1}^{M} A_m}
+}{
+\sum_{m=1}^{M}\frob{A_m}
+}.
+\label{eq:Cdisc}
+\end{equation}
+
+The numerator measures the coherent resultant of the contributions. The
+denominator measures their total Frobenius activity without regard to mutual
+alignment. Hence $C$ is primarily an \emph{organization} statistic. By the
+triangle inequality,
+\begin{equation}
+0 \le C \le 1
+\end{equation}
+whenever the denominator is nonzero. Values near one indicate strong
+reinforcement; smaller values indicate stronger cancellation.
+
+It is useful to separate magnitude from organization:
+\begin{align}
+M &:= \frob{\sum_{m=1}^{M} A_m},\\
+T &:= \sum_{m=1}^{M}\frob{A_m},\\
+C &= \frac{M}{T}.
+\end{align}
+
+The seven-phase results suggest that discarding $T$ can matter. The
+magnitude-weighted v70\_2 extension shifted some directional statistics but
+did not generate independent predictive value. That negative result motivates
+a more principled decomposition rather than another scalar tweak.
+
+The key methodological change in version 0.2 is therefore to preserve three
+levels simultaneously: the full operator family $\{A_m\}$, absolute response
+scale through $M$ and $T$, and normalized organization through $C$. No one of
+these is promoted in advance to the status of the ``correct'' Soft-Space
+quantity.
+
+\section{Continuous perturbation-space generalization}
+
+Let $(\Omega,\Sigma,\mu)$ be a finite measure space of perturbations or
+control parameters, and let
+\[
+A:\Omega\rightarrow\mathcal{B}_2(\mathcal{H})
+\]
+be a measurable operator-valued map with integrable Frobenius norm. Here
+$\mathcal{B}_2(\mathcal{H})$ denotes the Hilbert space of Hilbert--Schmidt
+operators in finite dimension.
+
+Define
+\begin{align}
+M_\mu
+&:=
+\frob{\int_\Omega A(\lambda)\,d\mu(\lambda)},
+\\
+T_\mu
+&:=
+\int_\Omega \frob{A(\lambda)}\,d\mu(\lambda),
+\\
+C_\mu
+&:=
+\frac{M_\mu}{T_\mu},
+\qquad T_\mu>0.
+\label{eq:Cmu}
+\end{align}
+
+This is not a decorative replacement of a sum by an integral. It changes a
+finite perturbation list into an operator field over a perturbation ensemble.
+Crucially, the integral field and the pair $(M_\mu,T_\mu)$ exist before the
+normalized ratio $C_\mu$ is formed. Version 0.2 therefore treats
+normalization as optional analysis rather than as the defining step. The
+measure $\mu$ must carry physical or experimental meaning: for example, a
+calibrated noise distribution, a uniform angular scan, a prior over control
+offsets, or a distribution induced by a device model.
+
+\subsection{Multiple integrals are legitimate only when the parameters are legitimate}
+
+For a parameter vector
+\[
+\lambda=(\theta,\phi,\eta,\xi),
+\]
+the compact notation is simply the measure-space integral over $\Omega$.
+Writing a triple or quadruple integral adds no scientific content by itself.
+The content lies in the parameterization, measure, operator field and
+invariance properties.
+
+Examples include:
+
+\begin{longtable}{p{0.27\textwidth}p{0.34\textwidth}p{0.32\textwidth}}
+\toprule
+\textbf{Choice of $\Omega$ and $\mu$} &
+\textbf{Possible interpretation} &
+\textbf{Scientific requirement}\\
+\midrule
+One parameter $\lambda$ &
+Field strength, detuning, geometry coordinate &
+Specify interval and measure before results.\\
+Two angles $(\theta,\phi)$ &
+Direction of a perturbing field or unitary rotation &
+Use physically justified angular measure.\\
+Noise vector $\eta$ &
+Correlated control/noise realization &
+$\mu$ should reflect the noise model, not convenience.\\
+Hamiltonian family parameters &
+Molecular geometry, coupling constants &
+Do not mix qualitatively different regimes without stratification.\\
+\bottomrule
+\end{longtable}
+
+\section{The key mathematical observation: the operator family defines a coherence kernel}
+
+The continuous architecture reveals a useful identity independently of whether
+one ultimately normalizes by $T_\mu$. Using the Frobenius inner product
+\[
+\ip{X}{Y}:=\Tr(X^\dagger Y),
+\]
+we have
+\begin{align}
+M_\mu^2
+&=
+\left\langle
+\int_\Omega A(\lambda)\,d\mu(\lambda),
+\int_\Omega A(\lambda')\,d\mu(\lambda')
+\right\rangle_F
+\\
+&=
+\iint_{\Omega\times\Omega}
+\operatorname{Re}\Tr\!\left[
+A^\dagger(\lambda)A(\lambda')
+\right]
+\,d\mu(\lambda)\,d\mu(\lambda').
+\label{eq:kernelidentity}
+\end{align}
+
+This suggests defining the normalized pairwise coherence kernel
+\begin{equation}
+\kappa(\lambda,\lambda')
+=
+\frac{
+\operatorname{Re}\Tr[
+A^\dagger(\lambda)A(\lambda')
+]
+}{
+\frob{A(\lambda)}\frob{A(\lambda')}
+},
+\label{eq:kappa}
+\end{equation}
+whenever both denominator factors are nonzero.
+
+For nonzero operator responses,
+\[
+-1\le \kappa(\lambda,\lambda')\le 1.
+\]
+Positive values indicate alignment, negative values anti-alignment, and values
+near zero approximate Frobenius orthogonality. The original scalar
+$C_\mu$ can therefore be interpreted as an aggregate of pairwise coherence
+over the perturbation ensemble.
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Why the kernel is more architectural than a score.}
+Instead of asking only for one scalar hotspot value, the new programme can
+study pairwise operator alignment across the perturbation/control space, the
+kernel $\kappa(\lambda,\lambda')$, its eigenfunctions and its dominant coherent
+modes. This exposes relationships that any single normalized number
+necessarily discards. The unnormalized Gram kernel should also be retained so
+that normalization does not erase physically relevant amplitude information.
+\end{minipage}}
+\end{center}
+
+\subsection{Kernel spectrum}
+
+Define the integral operator
+\begin{equation}
+(\mathcal{K}f)(\lambda)
+=
+\int_\Omega
+\kappa(\lambda,\lambda')f(\lambda')\,d\mu(\lambda').
+\label{eq:Koperator}
+\end{equation}
+
+If $\mathcal{K}$ is compact under the chosen assumptions, its leading
+eigenfunctions describe coherent perturbation modes. A sharply dominant
+eigenvalue would indicate that many perturbations organize around one common
+operator direction; a broad spectrum would indicate genuinely
+multi-directional structure.
+
+A complementary unnormalized Gram kernel is
+\begin{equation}
+G(\lambda,\lambda')
+=
+\operatorname{Re}\Tr\!\left[A^\dagger(\lambda)A(\lambda')\right].
+\label{eq:gramkernel}
+\end{equation}
+Unlike $\kappa$, $G$ retains absolute response amplitude. The pair $(G,\kappa)$
+therefore separates ``how strongly the family responds'' from ``how aligned
+the responses are''. Neither is privileged a priori.
+
+\section{From basis vectors to spectral projectors}
+
+A major theoretical objective is to formulate as much of the construction as
+possible in terms of a spectral projector $P$ rather than an arbitrary basis
+inside the subspace. If $W$ is an orthonormal frame for a rank-$r$ subspace,
+then
+\[
+P=WW^\dagger
+\]
+is unchanged when the frame is replaced by $WU_r$ for any
+$U_r\in U(r)$. Quantities that change under such a gauge transformation should
+not be treated as intrinsic subspace geometry unless that gauge is physically
+fixed.
+
+For a unitary orbit generated by a Hermitian operator $G_\alpha$,
+\begin{equation}
+P(\theta_\alpha)
+=
+e^{-i\theta_\alpha G_\alpha}
+P(0)
+e^{+i\theta_\alpha G_\alpha},
+\end{equation}
+and
+\begin{equation}
+\frac{\partial P}{\partial\theta_\alpha}
+=
+-i[G_\alpha,P].
+\label{eq:dP}
+\end{equation}
+
+This provides a clean mathematical version of the informal idea of a
+``rotating Hilbert-space subspace''. The ambient Hilbert space need not be
+broken or replaced. One follows a path of rank-$r$ projectors inside it. The
+natural state space of such rank-$r$ subspaces is a Grassmann manifold.
+
+\subsection{Principal-angle geometry}
+
+For two equal-rank orthogonal projectors $P$ and $Q$ with principal angles
+$\theta_1,\ldots,\theta_r$ between their ranges,
+\begin{equation}
+\frob{P-Q}^2
+=
+2\sum_{j=1}^{r}\sin^2\theta_j.
+\label{eq:projectordistance}
+\end{equation}
+
+This connects the language of subspace rotation used in Phase 7 to a
+basis-independent projector distance.
+
+\section{Kato/resolvent formulation: the natural perturbative comparator}
+
+Let $\Gamma$ be a closed contour enclosing an isolated spectral cluster of a
+Hamiltonian $H$. The spectral projector is
+\begin{equation}
+P
+=
+-\frac{1}{2\pi i}
+\oint_\Gamma
+(H-zI)^{-1}\,dz.
+\label{eq:katoP}
+\end{equation}
+
+If $H=H(\lambda)$ depends smoothly on a parameter, differentiation gives
+\begin{equation}
+\partial_\lambda P
+=
+\frac{1}{2\pi i}
+\oint_\Gamma
+(H-zI)^{-1}
+(\partial_\lambda H)
+(H-zI)^{-1}
+\,dz.
+\label{eq:katoDP}
+\end{equation}
+
+This is important for Soft Spaces II because it supplies an established,
+gauge-independent route from Hamiltonian perturbations to subspace motion.
+Any new Soft-Space geometric quantity intended to describe subspace
+sensitivity must be compared against this resolvent-based structure rather
+than only against EN2.
+
+For a two-dimensional target eigenspace $U$, the Phase 7 susceptibility may
+be written schematically as
+\begin{equation}
+\chi_U
+=
+\sum_{a\in U}
+\sum_{q\notin U}
+\frac{
+|\bra{q}\Delta H\ket{a}|^2
+}{
+(E_a-E_q)^2
+}.
+\label{eq:chiU}
+\end{equation}
+
+The Phase 7 result that $\chi_U$ correlated strongly with actual finite
+subspace rotation is not an obstacle to the new programme. It is the baseline
+that forces a sharper question:
+
+\begin{center}
+\fbox{\begin{minipage}{0.90\textwidth}
+\textbf{Key orthogonality question.}
+Does the Soft-Space coherence kernel encode directional organization that
+remains analytically or statistically distinct after local quantum
+metric/projector susceptibility has been controlled for?
+\end{minipage}}
+\end{center}
+
+\section{Quantum geometry and the Grassmannian benchmark}
+
+For a projector-valued family $P(\boldsymbol{\theta})$, a natural
+gauge-invariant local metric is
+\begin{equation}
+g_{\alpha\beta}
+=
+\frac{1}{2}
+\Tr\!\left[
+(\partial_\alpha P)(\partial_\beta P)
+\right].
+\label{eq:projectormetric}
+\end{equation}
+
+Up to convention-dependent factors, this is the subspace analogue of the real
+part of the quantum geometric tensor. It measures how rapidly the spectral
+subspace moves as parameters change. For degenerate subspaces, Grassmannian
+formulations are particularly natural because the projector, not an arbitrary
+basis frame, represents the physical subspace.
+
+\section{Candidate observables derived from the architecture}
+
+The following objects are proposed as research candidates, not as established
+physics. They are deliberately presented as observables derived from the
+architecture of Eq.~\eqref{eq:architecture}, not as a menu from which to choose
+whichever benchmark performs best. Each should be derived, simplified and
+tested analytically before numerical screening.
+
+\subsection{Coherent magnitude and activity}
+
+The basic triplet is
+\begin{align}
+M_\mu &=
+\frob{\int_\Omega A(\lambda)\,d\mu(\lambda)},\\
+T_\mu &=
+\int_\Omega \frob{A(\lambda)}\,d\mu(\lambda),\\
+C_\mu &= M_\mu/T_\mu.
+\end{align}
+
+These preserve the useful decomposition between organization ($C_\mu$) and
+absolute scale ($M_\mu$ or $T_\mu$).
+
+\subsection{Coherence kernel and kernel spectrum}
+
+The kernel $\kappa(\lambda,\lambda')$ in Eq.~\eqref{eq:kappa} retains pairwise
+information and permits a modal decomposition of perturbation-space
+organization through Eq.~\eqref{eq:Koperator}.
+
+\subsection{Directional Soft-Space Gram tensor}
+
+Let $w_\alpha(\lambda)$ select or weight perturbation directions. A candidate
+matrix-valued summary is
+\begin{equation}
+\mathcal{G}^{\mathrm{SS}}_{\alpha\beta}
+=
+\operatorname{Re}\Tr
+\left[
+\left(
+\int_\Omega w_\alpha(\lambda)A(\lambda)\,d\mu
+\right)^\dagger
+\left(
+\int_\Omega w_\beta(\lambda)A(\lambda)\,d\mu
+\right)
+\right].
+\label{eq:softgram}
+\end{equation}
+
+The tensor compares integrated operator responses rather than collapsing
+immediately to one scalar. Before use, transformation properties under
+reparameterization and internal subspace gauge rotations must be established.
+
+\subsection{Geometric transport and holonomy --- later-stage option}
+
+For a smoothly chosen orthonormal frame $W(\lambda)$ of a degenerate
+subspace, define the non-Abelian connection
+\begin{equation}
+\mathcal{A}_\alpha
+=
+iW^\dagger\partial_\alpha W,
+\end{equation}
+and the loop holonomy
+\begin{equation}
+\mathcal{U}_\gamma
+=
+\mathcal{P}
+\exp\!\left(
+i\oint_\gamma
+\mathcal{A}_\alpha\,d\lambda^\alpha
+\right).
+\label{eq:holonomy}
+\end{equation}
+
+This direction is mathematically established in quantum geometry, but its
+relation to Soft-Space cancellation is currently conjectural. It should
+therefore be treated as a late-stage extension, not the starting point.
+
+\section{Minimum mathematical results to prove before simulation}
+
+\begin{enumerate}[label=\arabic*.]
+\item \textbf{Existence:} conditions under which the operator-valued integral
+      defining $C_\mu$ exists.
+\item \textbf{Bounds:} prove $0\le C_\mu\le1$ whenever $T_\mu>0$.
+\item \textbf{Global scale invariance:} characterize transformations
+      $A(\lambda)\mapsto cA(\lambda)$ that leave $C_\mu$ unchanged.
+\item \textbf{Measure dependence:} determine exactly how $C_\mu$ changes under
+      reweighting $d\mu\mapsto w(\lambda)d\mu$.
+\item \textbf{Internal gauge invariance:} establish which proposed quantities
+      are invariant under basis rotations inside the target subspace.
+\item \textbf{Ambient unitary covariance:} determine behavior under simultaneous
+      unitary transformation of $H$, $P$ and perturbations.
+\item \textbf{Discrete limit:} show that atomic measures recover the original
+      finite-sum statistic.
+\item \textbf{Kernel positivity:} determine when the unnormalized Frobenius Gram
+      kernel is positive semidefinite and how normalization affects spectral
+      analysis.
+\item \textbf{Continuity and stability:} derive Lipschitz or perturbation bounds
+      where possible.
+\item \textbf{Relationship to projector susceptibility:} identify exact cases in
+      which the new statistic reduces to, bounds, or is independent of
+      conventional geometric sensitivity.
+\end{enumerate}
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Non-negotiable principle.}
+If these properties cannot be made precise, the programme should stop before
+introducing application claims. Mathematical clarity is the first gate.
+\end{minipage}}
+\end{center}
+
+\section{Producing the structure: from description to mechanism}
+
+A central refinement in version 0.2 is to ask not only whether a coherence
+pattern can be measured after it appears, but what generates it. Candidate
+mechanistic questions include:
+\begin{itemize}
+\item Which commutation or near-commutation relations between $P$, $H$ and
+      $\Delta H(\lambda)$ produce aligned response operators?
+\item How do spectral gaps constrain both response magnitude and response
+      orientation?
+\item Can symmetry force a low-rank or highly coherent Gram kernel?
+\item Can two perturbation families have nearly identical susceptibility but
+      different operator-alignment structure?
+\item In an open-system setting, can a physically specified noise channel or
+      system--environment coupling generate the same architecture without
+      reference to an arbitrary perturbation list?
+\end{itemize}
+
+These questions are closer to a mechanism or architecture than to a metric.
+If analytic conditions can be found that produce the structure, that result
+would be meaningful even if no single scalar score proved practically useful.
+
+\subsection{Numerical estimation of the continuous functional}
+
+For quadrature or Monte Carlo nodes
+$\{(\lambda_i,w_i)\}_{i=1}^{N}$, define
+\begin{align}
+M_N &=
+\frob{\sum_{i=1}^{N} w_i A(\lambda_i)},\\
+T_N &=
+\sum_{i=1}^{N}w_i\frob{A(\lambda_i)},\\
+C_N &= M_N/T_N.
+\end{align}
+
+Convergence should be studied separately for $M_N$ and $T_N$; a stable ratio
+can otherwise conceal two unstable quantities. Sampling error, quadrature
+bias and uncertainty in $\mu$ should therefore be reported independently.
+
+\subsection{Null models for the geometric extension}
+
+\begin{itemize}
+\item \textbf{Gauge null:} rotate the basis inside the same projector range.
+Any intrinsic observable should remain unchanged.
+\item \textbf{Parameter-shuffle null:} destroy local
+$\lambda$-to-response organization while preserving the marginal operator
+distribution.
+\item \textbf{Norm-matched orientation null:} preserve
+$\frob{A(\lambda)}$ while randomizing operator direction, directly testing
+coherence rather than magnitude.
+\item \textbf{Susceptibility-matched null:} match conventional projector
+susceptibility and spectral-gap distribution, then ask whether the Soft-Space
+kernel still differs.
+\item \textbf{Measure perturbation audit:} vary $\mu$ within a predeclared
+physically plausible family to quantify measure dependence rather than
+selecting a favorable weighting.
+\end{itemize}
+
+\section{Analytic test models before numerics}
+
+The new theory should be tested first on systems where every quantity can be
+calculated or tightly checked. This is the opposite of beginning with large
+numerical sweeps.
+
+\begin{longtable}{p{0.29\textwidth}p{0.34\textwidth}p{0.30\textwidth}}
+\toprule
+\textbf{Model} & \textbf{Purpose} & \textbf{Expected deliverable}\\
+\midrule
+$2\times2$ avoided crossing &
+Check parameter dependence and gap scaling &
+Closed-form projector tangent and susceptibility.\\
+$3\times3$ one target + two external states &
+Create controlled cancellation between perturbative channels &
+Exact example where magnitude and coherence separate.\\
+$4\times4$ two-dimensional target subspace &
+First genuine rank-2 geometry &
+Principal angles, projector metric, kernel modes.\\
+Unitary orbit $H(\theta)=UHU^\dagger$ &
+Test gauge/covariance properties &
+Known rotation with no spectral change.\\
+Random perturbation measure with known covariance &
+Test ensemble interpretation &
+Analytic/Monte Carlo agreement.\\
+\bottomrule
+\end{longtable}
+
+\subsection{A crucial constructed example}
+
+One especially useful analytic model should hold susceptibility approximately
+fixed while varying pairwise alignment of perturbative operator contributions.
+If $C_\mu$ or the kernel spectrum changes while standard susceptibility does
+not, that demonstrates genuine mathematical orthogonality. If no such example
+exists under physically meaningful constraints, that itself is an important
+negative result.
+
+\section{Preregistered scientific questions}
+
+Unlike earlier application phases, the new programme should not begin by
+setting a target effect-size threshold such as ``beat EN2 by $X$''. It should
+first establish the mathematical object and its null equivalences.
+Quantitative gates belong only after the observable and comparison model have
+been frozen.
+
+\begin{longtable}{p{0.08\textwidth}p{0.48\textwidth}p{0.35\textwidth}}
+\toprule
+\textbf{ID} & \textbf{Question} & \textbf{Pass concept}\\
+\midrule
+RQ1 &
+Is the continuous functional well-defined and does it recover the discrete statistic? &
+Proof, not simulation.\\
+RQ2 &
+Is there a gauge-invariant projector formulation of the relevant coherence? &
+Explicit invariance theorem or counterexample.\\
+RQ3 &
+Does the kernel spectrum capture structure not reducible to $M_\mu$, $T_\mu$
+or $C_\mu$? &
+Analytic example plus held-out numerical confirmation.\\
+RQ4 &
+After controlling for projector susceptibility / quantum metric, is any
+Soft-Space geometric feature independently predictive? &
+Positive grouped out-of-sample increment under frozen model.\\
+RQ5 &
+Does any independent effect transfer across at least two physically different
+Hamiltonian families? &
+Predeclared replication without retuning.\\
+\bottomrule
+\end{longtable}
+
+\section{Proposed staged research programme}
+
+\begin{longtable}{p{0.08\textwidth}p{0.16\textwidth}p{0.42\textwidth}p{0.26\textwidth}}
+\toprule
+\textbf{Stage} & \textbf{Name} & \textbf{Work} & \textbf{Stop condition}\\
+\midrule
+G0 & Theory lock &
+Definitions, invariance, discrete limit, kernel identity, bibliography. &
+Stop if no coherent invariant formulation emerges.\\
+G1 & Exact toy models &
+$2\times2$, $3\times3$, $4\times4$ analytic and high-precision numerical checks. &
+Stop if new quantities reduce trivially to known susceptibility.\\
+G2 & Synthetic orthogonality &
+Construct families separating magnitude, gap and coherence. &
+Stop if claimed orthogonality is a parameterization artefact.\\
+G3 & Frozen cross-family benchmark &
+Compare with gap, resolvent tangent, quantum metric and susceptibility. &
+Stop if no independent held-out information appears.\\
+G4 & Physical transfer &
+Only then test molecules, spin models, open-system/noisy channels or quantum-dot-inspired models. &
+Stop on failed independent replication.\\
+G5 & QC/hardware relevance &
+Only if G3--G4 justify it, ask about subspace selection or control. &
+No hardware claim without a task-level advantage and fair baseline.\\
+\bottomrule
+\end{longtable}
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{What not to do first.}
+Do not begin with H4, LiH, IBM hardware, large random-Pauli sweeps, or a new
+application score. Those are downstream tests. The first deliverable is a
+mathematically audited observable.
+\end{minipage}}
+\end{center}
+
+\section{Repository and PyCharm structure}
+
+Recommended directory tree inside the existing repository:
+
+\begin{verbatim}
+SoftSpaces_Phase2/
+|-- Phase1 ... Phase7/                  # historical, locked
+|-- Final_Papers/                       # seven-phase closure
+|-- SoftSpaces_II_Geometric_Extensions/
+|   `-- V_1_0/
+|       |-- README.md
+|       |-- docs/
+|       |   |-- whitepaper/
+|       |   |-- theory_ledger/
+|       |   `-- preregistration/
+|       |-- code/
+|       |   |-- core/
+|       |   |-- analytic_models/
+|       |   `-- experiments/
+|       |-- config/
+|       |-- results/
+|       |-- figures/
+|       |-- logs/
+|       `-- references/
+`-- README.md
+\end{verbatim}
+
+This layout lets the work continue in exactly the same PyCharm project without
+weakening the scientific closure. The folder name, rather than \texttt{Phase8},
+communicates that this is a descendant research programme with a new hypothesis
+class.
+
+\subsection{Versioning policy}
+
+\begin{itemize}
+\item Keep the existing seven-phase closure tag unchanged.
+\item Begin the new programme at \texttt{V\_1\_0} with a theory ledger and
+      white paper before outcome-producing code.
+\item Hash preregistration documents before confirmatory runs.
+\item Separate exploratory scripts from confirmatory scripts by directory and
+      naming.
+\item Never overwrite historical Phase 1--7 result files; corrections should
+      be explicit errata.
+\end{itemize}
+
+\section{First concrete work package}
+
+The first implementation cycle should be small and theory-heavy:
+
+\begin{enumerate}[label=\arabic*.]
+\item Create the new directory tree and place this white paper in
+      \texttt{docs/whitepaper}.
+\item Write \texttt{THEORY\_LEDGER\_v0\_2.md} beginning with the
+      architecture $\mathfrak{A}$: $\mathcal{H}$, $H$, $P$, $\Omega$, $\mu$,
+      $\Delta H(\lambda)$ and $A(\lambda)$, followed by $M_\mu$, $T_\mu$,
+      $C_\mu$, $G$ and $\kappa$.
+\item Prove the basic bounds and discrete-measure limit in the ledger, and
+      explicitly state which results depend on normalization and which do not.
+\item Implement a minimal Python module
+      \texttt{continuous\_softspace.py} containing only quadrature / Monte Carlo
+      evaluation of the frozen definitions.
+\item Implement exact $2\times2$ and $3\times3$ analytic regression tests.
+\item Add a rank-2 $4\times4$ projector model and verify principal-angle /
+      projector identities numerically.
+\item Only after these checks, freeze a preregistered synthetic orthogonality
+      test against subspace susceptibility and quantum metric.
+\end{enumerate}
+
+\section{What would count as success?}
+
+Success does not require a quantum-computing advantage. A mathematically
+meaningful outcome would already be obtained if the programme establishes a
+new invariant decomposition of perturbative organization and clearly
+identifies its relationship to known quantum geometry.
+
+\begin{longtable}{p{0.39\textwidth}p{0.52\textwidth}}
+\toprule
+\textbf{Outcome} & \textbf{Interpretation}\\
+\midrule
+New invariant reduces exactly to known quantum metric/susceptibility &
+Useful closure: Soft Spaces is a re-expression of established geometry.\\
+New invariant is distinct mathematically but not predictive &
+Valid structural mathematics without task utility.\\
+Kernel/tensor adds reproducible held-out information beyond standard geometry &
+Strong evidence of genuinely additional structure.\\
+Independent effect transfers to physical families &
+Justifies a later QC/application programme.\\
+Only tuned variants work &
+Treat as failure; do not continue benchmark shopping.\\
+\bottomrule
+\end{longtable}
+
+\section{Interpreting the external suggestion responsibly}
+
+The suggestion to ``expand'' rather than ``break'' Hilbert space, and to
+consider higher-dimensional integrals or rotational structure, is
+scientifically useful as a prompt. It should not be represented as validation
+of the Soft Spaces theory. The rigorous content must come from explicit
+parameter spaces, measures, projectors, invariance statements and comparisons
+with established perturbation geometry.
+
+The strongest interpretation of that suggestion is therefore not ``add triple
+integrals''. It is:
+
+\begin{quote}
+Replace a finite list of perturbations by a continuous operator field over a
+control manifold, then ask which aggregate quantities survive changes of basis
+and which possess independent physical meaning.
+\end{quote}
+
+\section{Literature map for the new programme}
+
+\begin{longtable}{p{0.30\textwidth}p{0.61\textwidth}}
+\toprule
+\textbf{Area} & \textbf{Why it matters to Soft Spaces II}\\
+\midrule
+Kato perturbation theory &
+Spectral projectors, analytic perturbation and reduced resolvents provide the
+canonical operator framework.\\
+Davis--Kahan / invariant-subspace perturbation &
+Principal-angle bounds connect spectral separation and perturbation strength
+to subspace rotation.\\
+Quantum geometric tensor / fidelity susceptibility &
+Provides established differential metrics for state/subspace sensitivity.\\
+Grassmannian geometry &
+Natural manifold of fixed-rank subspaces; projector language removes internal
+basis gauge.\\
+Wilczek--Zee non-Abelian transport &
+Relevant if later work studies parallel transport/holonomy inside degenerate
+subspaces.\\
+Kernel integral operators &
+Natural mathematics for turning pairwise coherence into spectral modes over
+perturbation space.\\
+\bottomrule
+\end{longtable}
+
+\section{Claim language}
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Permitted early statement.}
+``We define a continuous operator-valued extension of the Soft-Space
+cancellation functional and study its invariance, kernel structure and
+relation to established subspace perturbation geometry.''
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\fbox{\begin{minipage}{0.92\textwidth}
+\textbf{Not permitted without new evidence.}
+``The extension identifies superior computational subspaces'',
+``overcomes EN2'', ``provides quantum advantage'', or ``is robust on
+hardware''. Those are separate empirical claims and require new preregistered
+evidence.
+\end{minipage}}
+\end{center}
+
+\section{Final recommendation}
+
+Continue the work, but do so as a new mathematical programme rather than
+Phase 8 of the closed application sequence. Keep the same PyCharm repository
+for continuity, provenance and reuse of frozen adapters, while placing all new
+material under
+\texttt{SoftSpaces\_II\_Geometric\_Extensions}.
+
+The first objective is not an application and not a better score. It is to
+formalize the architecture that produces the observed cancellation/coherence
+structure and determine which aspects of that architecture are invariant,
+physically meaningful and already contained in established perturbation or
+quantum geometry.
+
+The most promising technical step remains the coherence-kernel identity,
+Eq.~\eqref{eq:kernelidentity}, now paired explicitly with its unnormalized Gram
+kernel in Eq.~\eqref{eq:gramkernel}. Together they transform the original
+scalar statistic into a pairwise operator-geometry problem while preserving
+both amplitude and alignment. This creates a principled route to eigenmode
+analysis, continuous perturbation ensembles, mechanism questions and
+comparison with projector geometry. If the construction collapses to known
+susceptibility measures, the result will still be scientifically valuable
+because the relationship will have been made explicit. If it does not, the
+programme will have identified a distinct mathematical object worthy of
+independent testing.
+
+\appendix
+
+\section{Proof sketches and mathematical checks}
+
+\subsection{Bound on the continuous coherence functional}
+
+Assume $A$ is Bochner integrable in the Frobenius norm and $T_\mu>0$.
+The triangle inequality gives
+\[
+\frob{\int_\Omega A(\lambda)\,d\mu(\lambda)}
+\le
+\int_\Omega \frob{A(\lambda)}\,d\mu(\lambda).
+\]
+Division by $T_\mu$ yields
+\[
+0\le C_\mu\le1.
+\]
+Equality $C_\mu=1$ requires equality in the triangle inequality; in a
+Hilbert-space setting this means, under suitable nonzero assumptions, that
+the operator contributions are aligned almost everywhere up to nonnegative
+scalar factors.
+
+\subsection{Recovery of the discrete statistic}
+
+Let $\mu$ be counting measure on the finite set
+$\{\lambda_1,\ldots,\lambda_M\}$. Then
+\[
+\int_\Omega A(\lambda)\,d\mu(\lambda)
+=
+\sum_{m=1}^{M}A(\lambda_m)
+\]
+and
+\[
+\int_\Omega\frob{A(\lambda)}\,d\mu(\lambda)
+=
+\sum_{m=1}^{M}\frob{A(\lambda_m)}.
+\]
+Thus $C_\mu$ exactly recovers Eq.~\eqref{eq:Cdisc}. More general atomic
+weights reproduce weighted finite sums.
+
+\subsection{Pairwise kernel identity}
+
+Using
+\[
+\ip{X}{Y}=\Tr(X^\dagger Y),
+\]
+expand the squared norm of the Bochner integral:
+\begin{align}
+\frob{\int A\,d\mu}^2
+&=
+\left\langle \int A(\lambda)d\mu(\lambda),
+               \int A(\lambda')d\mu(\lambda')
+\right\rangle_F\\
+&=
+\iint
+\Tr\!\left[A^\dagger(\lambda)A(\lambda')\right]
+d\mu(\lambda)d\mu(\lambda').
+\end{align}
+Taking the real part is sufficient because the squared norm is real.
+
+\subsection{Projector distance and principal angles}
+
+For rank-$r$ orthogonal projectors $P$ and $Q$ with principal angles
+$\theta_j$,
+\[
+\Tr(PQ)=\sum_{j=1}^{r}\cos^2\theta_j.
+\]
+Therefore
+\begin{align}
+\frob{P-Q}^2
+&=
+\Tr(P)+\Tr(Q)-2\Tr(PQ)\\
+&=
+2r-2\sum_{j=1}^{r}\cos^2\theta_j\\
+&=
+2\sum_{j=1}^{r}\sin^2\theta_j.
+\end{align}
+
+\section{Proposed first files}
+
+\begin{longtable}{p{0.43\textwidth}p{0.48\textwidth}}
+\toprule
+\textbf{Path} & \textbf{Purpose}\\
+\midrule
+\path{docs/theory_ledger/THEORY_LEDGER_v0_2.md} &
+Definitions, proofs, invariance status, unresolved conjectures.\\
+\path{docs/preregistration/G1_ANALYTIC_MODELS_PREREG.md} &
+Frozen analytic and regression tests.\\
+\path{code/core/continuous_softspace.py} &
+$C_\mu$, $M_\mu$, $T_\mu$, kernel estimators.\\
+\path{code/core/projector_geometry.py} &
+Projectors, principal angles, quantum metric helpers.\\
+\path{code/analytic_models/model_2x2.py} &
+Exact avoided-crossing benchmark.\\
+\path{code/analytic_models/model_3x3_cancellation.py} &
+Controlled coherent/cancelling paths.\\
+\path{code/analytic_models/model_4x4_rank2.py} &
+Rank-2 Grassmannian testbed.\\
+\path{results/G1/} &
+Frozen outputs and hashes.\\
+\bottomrule
+\end{longtable}
+
+\section{Version 0.2 change note}
+
+Version 0.2 preserves the mathematical programme of version 0.1 but changes
+its hierarchy of emphasis. The main changes are:
+\begin{enumerate}[label=\arabic*.]
+\item the architecture $\mathfrak{A}$ is primary; scalar metrics are derived
+      summaries;
+\item normalization is explicitly optional rather than assumed to define the
+      relevant structure;
+\item the unnormalized Gram kernel is retained alongside normalized coherence;
+\item the programme distinguishes production of a coherent structure from
+      measurement of a structure once present;
+\item open-ended metric generation is made an explicit anti-goal;
+\item mechanism questions are introduced before benchmark questions.
+\end{enumerate}
+
+No Phase 1--7 result, threshold or closure statement is changed by this
+revision.
+
+\begin{thebibliography}{99}
+
+\bibitem{Kato}
+T. Kato,
+\emph{Perturbation Theory for Linear Operators},
+Springer, 1966/1995.
+
+\bibitem{Simon2018}
+B. Simon,
+``Tosio Kato's work on non-relativistic quantum mechanics: part 1,''
+\emph{Bulletin of Mathematical Sciences} \textbf{8}, 121--232 (2018).
+
+\bibitem{DavisKahan}
+C. Davis and W. M. Kahan,
+``The Rotation of Eigenvectors by a Perturbation. III,''
+\emph{SIAM Journal on Numerical Analysis} \textbf{7}, 1--46 (1970).
+
+\bibitem{StewartSun}
+G. W. Stewart and J.-G. Sun,
+\emph{Matrix Perturbation Theory},
+Academic Press, 1990.
+
+\bibitem{ProvostVallee}
+J. P. Provost and G. Vallée,
+``Riemannian structure on manifolds of quantum states,''
+\emph{Communications in Mathematical Physics} \textbf{76}, 289--301 (1980).
+
+\bibitem{Gu}
+S.-J. Gu,
+``Fidelity approach to quantum phase transitions,''
+\emph{International Journal of Modern Physics B} \textbf{24} (2010).
+
+\bibitem{Wang}
+L. Wang et al.,
+``Fidelity Susceptibility Made Simple: A Unified Quantum Monte Carlo Approach,''
+\emph{Physical Review X} \textbf{5}, 031007 (2015).
+
+\bibitem{Grassmann2022}
+``Nontrivial quantum geometry of degenerate flat bands,''
+\emph{Physical Review B} \textbf{106}, 165133 (2022).
+
+\bibitem{WilczekZee}
+F. Wilczek and A. Zee,
+``Appearance of Gauge Structure in Simple Dynamical Systems,''
+\emph{Physical Review Letters} \textbf{52}, 2111 (1984).
+
+\bibitem{SoftSpacesSynthesis}
+T. Stevns,
+\emph{Soft Spaces Seven-Phase Research Synthesis},
+project internal closing document (2026).
+
+\end{thebibliography}
+
+\end{document}
