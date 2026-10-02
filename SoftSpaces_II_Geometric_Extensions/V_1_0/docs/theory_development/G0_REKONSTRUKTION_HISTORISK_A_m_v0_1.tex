@@ -1,0 +1,267 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{amsmath,amssymb,mathtools,booktabs,array,longtable,microtype,enumitem,graphicx,xcolor,tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,decorations.pathreplacing}
+\usepackage[most]{tcolorbox}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr,titlesec}
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EAF2F8}
+\definecolor{softgreen}{HTML}{EAF6EE}
+\definecolor{softyellow}{HTML}{FFF7D6}
+\definecolor{softred}{HTML}{FBEAEA}
+\definecolor{graytext}{HTML}{555555}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Soft Spaces II -- G0}\rhead{\small Arbejdsdokument v0.1}\cfoot{\thepage}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+\newtcolorbox{gymbox}{colback=softblue,colframe=deepblue,title=Forklaring på gymnasieniveau,fonttitle=\bfseries,breakable}
+\newtcolorbox{statusbox}{colback=softgreen,colframe=green!45!black,title=Status,fonttitle=\bfseries,breakable}
+\newtcolorbox{warningbox}{colback=softyellow,colframe=orange!70!black,title=Vigtig præcisering,fonttitle=\bfseries,breakable}
+\newtcolorbox{openbox}{colback=softred,colframe=red!55!black,title=Åbent spørgsmål,fonttitle=\bfseries,breakable}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+\newcommand{\ket}[1]{\lvert #1\rangle}
+\newcommand{\bra}[1]{\langle #1\rvert}
+\begin{document}
+\begin{titlepage}
+\centering\vspace*{2.2cm}
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}\vspace{0.5cm}
+{\LARGE G0 -- Rekonstruktion af det historiske \(A_m\)\par}\vspace{0.8cm}
+{\Large Dansk lærings- og forskningsdokument\par}\vfill
+\begin{tcolorbox}[width=0.88\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.} Dette dokument rekonstruerer den historiske Soft-Spaces-byggeklods \(A_m\) fra Phase 2/3 i et sprog, der både er matematisk præcist og pædagogisk tilgængeligt. Dokumentet er bevidst mere udførligt end en senere artikelversion.
+\end{tcolorbox}
+\vfill{\large Arbejdsdokument v0.1\par}{\large 2. oktober 2026\par}\vspace{0.5cm}{\small Status: G0 -- matematisk grundlag. Ingen nye empiriske nytteclaims.\par}
+\end{titlepage}
+\tableofcontents\newpage
+
+\section{Hvorfor begynder vi med \(A_m\)?}
+Soft Spaces II starter ikke med at opfinde en ny score. Først skal vi forstå præcist, hvilket matematisk objekt der faktisk blev brugt i det historiske Soft-Spaces-program. Den historiske cancellation/coherence-statistik var
+\[
+C_{\mathrm{hist}}=\frac{\Frob{\sum_m A_m}}{\sum_m\Frob{A_m}}.
+\]
+Hvis vi ikke ved præcist, hvad hvert \(A_m\) er, kan vi heller ikke videnskabeligt sammenligne den gamle konstruktion med den nye kandidat, projektortangenten \(B(V)\).
+\begin{statusbox}
+I dette første dokument koncentrerer vi os derfor om ét spørgsmål: \textbf{Hvad var \(A_m\) i den historiske Phase 2/3-konstruktion?} Sammenligningen med \(B(V)\) behandles kun kort til sidst og får sit eget næste dokument.
+\end{statusbox}
+
+\section{Den fysiske scene}
+Vi begynder med en endeligdimensional Hermitisk Hamiltonian \(H\),
+\[
+H\ket{j}=E_j\ket{j},
+\]
+hvor \(\ket{j}\) er energiegentilstandene, og \(E_j\) er de tilhørende energier. I den klassiske Phase 2/3-version vælges et lokalt målpar af nabotilstande,
+\[\ket{k},\qquad \ket{k+1},\]
+og mål-underrummet er derfor todimensionalt:
+\[P_k=\operatorname{span}\{\ket{k},\ket{k+1}\}.\]
+Komplementet betegnes \(Q_k=I-P_k\). Alle øvrige energitilstande ligger i \(Q_k\).
+\begin{gymbox}
+Forestil dig en lang række energiniveauer. Vi sætter en ``ramme'' omkring to nabostreger, fordi netop dette lille todimensionale område er vores mål. Alle de andre niveauer ligger udenfor rammen. Soft Spaces spørger derefter: \emph{Hvordan påvirker de ydre niveauer vores lille todimensionale målområde, når systemet udsættes for en perturbation?}
+\end{gymbox}
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=0.75cm,>=Latex]
+\draw[->] (0,0)--(0,8.2) node[above]{energi};
+\foreach \y/\lab in {0.7/{E_0},1.5/{E_1},2.3/{E_2},3.3/{E_k},4.0/{E_{k+1}},5.0/{E_m},6.0/{E_n},7.1/{E_r}}{\draw (0.2,\y)--(2.4,\y);\node[right] at (2.5,\y){\(\lab\)};}
+\draw[rounded corners,very thick,deepblue] (0.1,3.0) rectangle (2.6,4.3);
+\node[deepblue] at (4.7,3.65){\(P_k=\operatorname{span}\{\ket{k},\ket{k+1}\}\)};\draw[->,thick] (4.0,3.65)--(2.7,3.65);
+\node[graytext] at (4.0,5.55){ekstern tilstand \(\ket{m}\in Q_k\)};\draw[->,gray] (3.5,5.45)--(2.6,5.0);
+\end{tikzpicture}
+\small Figur 1. Målparret \(P_k\) og eksterne energitilstande i \(Q_k\).
+\end{center}
+
+\section{Perturbationen \(V=\Delta H\)}
+En perturbation er en ændring eller påvirkning af Hamiltonianen: \(H\to H+V\). Det afgørende her er, hvordan \(V\) kobler målparret til de eksterne energitilstande. I energibasis ser vi derfor på matrixelementer som
+\[\bra{m}V\ket{k}\qquad\text{og}\qquad\bra{m}V\ket{k+1}.\]
+De fortæller, hvor stærkt den eksterne tilstand \(\ket{m}\) er koblet til de to måltilstande.
+\subsection{Koblingsvektoren \(v_m\)}
+For hver ekstern tilstand \(m\) samler vi de to koblinger i en vektor:
+\[
+v_m=\begin{pmatrix}\bra{m}V\ket{k}\\[2mm]\bra{m}V\ket{k+1}\end{pmatrix}.
+\]
+\begin{gymbox}
+Tænk på \(v_m\) som et lille ``visitkort'' for den eksterne tilstand \(m\). Visitkortet har to tal: hvor meget \(m\) kobler til \(\ket{k}\), og hvor meget \(m\) kobler til \(\ket{k+1}\). Hvis begge tal er tæt på nul, har den eksterne tilstand næsten ingen direkte rolle i denne perturbative kanal.
+\end{gymbox}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.7cm]
+\node[draw,rounded corners,minimum width=2.0cm,minimum height=0.9cm] (m){\(\ket{m}\)};
+\node[draw,rounded corners,below left=1.6cm and 2.3cm of m,minimum width=2.1cm,minimum height=0.9cm] (k){\(\ket{k}\)};
+\node[draw,rounded corners,below right=1.6cm and 2.3cm of m,minimum width=2.1cm,minimum height=0.9cm] (kp){\(\ket{k+1}\)};
+\draw[->,thick] (m)--node[left,sloped]{\(\bra{m}V\ket{k}\)}(k);\draw[->,thick] (m)--node[right,sloped]{\(\bra{m}V\ket{k+1}\)}(kp);
+\end{tikzpicture}
+\small Figur 2. Én ekstern tilstand giver to koblinger ind i målparret.
+\end{center}
+
+\section{Energiafstanden og den regulariserede vægt}
+Målparrets referenceenergi vælges historisk som middelværdien
+\[E_{\mathrm{ref}}=\frac{E_k+E_{k+1}}{2}.\]
+For en ekstern tilstand \(m\) defineres \(\delta_m=E_{\mathrm{ref}}-E_m\). Den regulariserede resolventvægt er
+\[r_m=\frac{\delta_m}{\delta_m^2+\eta^2},\qquad\eta>0.\]
+\begin{gymbox}
+Hvis en ekstern energitilstand ligger forholdsvis tæt på målparrets energi, kan dens perturbative indflydelse blive større. Hvis den ligger langt væk, bliver påvirkningen typisk mindre. Regulariseringen \(\eta\) forhindrer, at udtrykket eksploderer, hvis energiafstanden bliver meget lille.
+\end{gymbox}
+\begin{warningbox}
+\(r_m\) kan være både positiv og negativ, fordi fortegnet bestemmes af \(\delta_m=E_{\mathrm{ref}}-E_m\). Bidrag fra tilstande på forskellige sider af referenceenergien kan derfor få modsat fortegn og bidrage til cancellation.
+\end{warningbox}
+\begin{center}
+\begin{tikzpicture}[x=1.2cm,y=0.9cm,>=Latex]
+\draw[->] (0,0)--(9,0) node[right]{energi};\draw[very thick] (4.5,-0.25)--(4.5,0.25);\node[above] at (4.5,0.25){\(E_{\mathrm{ref}}\)};
+\draw[thick] (2,-0.2)--(2,0.2);\node[below] at (2,-0.2){\(E_m\)};\draw[thick] (7.2,-0.2)--(7.2,0.2);\node[below] at (7.2,-0.2){\(E_n\)};
+\draw[<->,deepblue,thick] (2,0.65)--(4.5,0.65);\node[above,deepblue] at (3.25,0.65){\(|\delta_m|\)};\draw[<->,deepblue,thick] (4.5,1.15)--(7.2,1.15);\node[above,deepblue] at (5.85,1.15){\(|\delta_n|\)};
+\end{tikzpicture}
+\small Figur 3. Energiafstanden indgår direkte i vægten af hvert eksternt bidrag.
+\end{center}
+
+\section{Den historiske byggeklods \(A_m\)}
+Den fundne Phase 2-implementering kan skrives
+\[
+A_m^{(25)}=\frac{r_m}{n_V}\,\overline{v_m}v_m^T,\qquad n_V=\max(10^{-15},\Frob{V}^2),
+\]
+efterfulgt af Hermitisk symmetrisering i implementeringen. Uden den fælles normaliseringsfaktor kan kerneformen skrives
+\[\widetilde A_m=r_m\,\overline{v_m}v_m^T.\]
+For en Hermitisk perturbation er yderproduktet Hermitisk i eksakt aritmetik.
+\subsection{Hvad betyder yderproduktet?}
+Hvis \(v_m=(a,b)^T\), så er
+\[
+\overline{v_m}v_m^T=\begin{pmatrix}|a|^2&a^*b\\b^*a&|b|^2\end{pmatrix}.
+\]
+Diagonal-leddene fortæller om styrken af koblingen til hver af de to måltilstande. Off-diagonal-leddene indeholder relationen mellem de to koblingskanaler.
+\begin{gymbox}
+Det er vigtigt at se, at \(A_m\) ikke bare er ét tal. Det er en \(2\times2\)-matrix inde i selve mål-underrummet. Én ekstern tilstand \(m\) producerer altså et lille matrixbidrag, der beskriver, hvordan netop denne eksterne kanal virker tilbage på de to måltilstande som et par.
+\end{gymbox}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.4cm]
+\node[draw,rounded corners,fill=softblue,minimum width=2.6cm,minimum height=1.0cm] (v){\(v_m\)};
+\node[right=1.7cm of v,draw,rounded corners,fill=softyellow,minimum width=3.0cm,minimum height=1.0cm] (outer){\(\overline v_m v_m^T\)};
+\node[right=1.7cm of outer,draw,rounded corners,fill=softgreen,minimum width=2.8cm,minimum height=1.0cm] (A){\(A_m=r_m\overline v_m v_m^T\)};
+\draw[->,thick] (v)--node[above]{yderprodukt}(outer);\draw[->,thick] (outer)--node[above]{energivægt \(r_m\)}(A);
+\end{tikzpicture}
+\small Figur 4. Fra koblingsvektor til ét historisk matrixbidrag.
+\end{center}
+
+\section{Den samme konstruktion i operatornotation}
+Den unormaliserede byggeklods kan skrives direkte i det fulde Hilbert-rum som
+\[
+\boxed{\widetilde A_m=r_m\,PV\ket{m}\bra{m}VP}
+\]
+for \(m\in Q\). Når vi summerer alle eksterne tilstande,
+\[\Sigma_\eta(V)=\sum_{m\in Q}\widetilde A_m,\]
+kan dette skrives
+\[\Sigma_\eta(V)=PVQ\,R_\eta\,QVP,\qquad R_\eta=\sum_{m\in Q}r_m\ket{m}\bra{m}.\]
+\begin{gymbox}
+Den fysiske idé kan læses som en kæde: \(P\to V\to Q\to\) energivægtning \(\to Q\to V\to P\). Vi starter i mål-underrummet, går via perturbationen ud i de eksterne tilstande, vægter dem efter energiforskellen og kommer via perturbationen tilbage til mål-underrummet. Det er derfor naturligt at kalde \(A_m\) et effektivt perturbativt bidrag inde i mål-underrummet.
+\end{gymbox}
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.1cm]
+\node[draw,circle,minimum size=1cm,fill=softblue](P1){\(P\)};\node[right=1.2cm of P1,draw,rounded corners,fill=softyellow](V1){\(V\)};\node[right=1.2cm of V1,draw,circle,minimum size=1cm](Q1){\(Q\)};\node[right=1.2cm of Q1,draw,rounded corners,fill=softgreen](R){\(R_\eta\)};\node[right=1.2cm of R,draw,circle,minimum size=1cm](Q2){\(Q\)};\node[right=1.2cm of Q2,draw,rounded corners,fill=softyellow](V2){\(V\)};\node[right=1.2cm of V2,draw,circle,minimum size=1cm,fill=softblue](P2){\(P\)};
+\foreach \a/\b in {P1/V1,V1/Q1,Q1/R,R/Q2,Q2/V2,V2/P2}{\draw[->,thick](\a)--(\b);}
+\end{tikzpicture}
+\small Figur 5. Operatorisk læsning af den historiske andenordensstruktur.
+\end{center}
+
+\section{Cancellation/coherence: hvorfor summerer vi \(A_m\)?}
+Når alle eksterne tilstande har leveret hver sit matrixbidrag, sammenlignes \(\Frob{\sum_m A_m}\) med \(\sum_m\Frob{A_m}\). Det giver
+\[
+C_{\mathrm{hist}}(V)=\frac{\Frob{\sum_{m\in Q}A_m(V)}}{\sum_{m\in Q}\Frob{A_m(V)}}.
+\]
+Ved trekantsuligheden gælder \(0\le C_{\mathrm{hist}}\le1\).
+\begin{gymbox}
+Forestil dig hvert \(A_m\) som en pil i et abstrakt ``matrixrum''. Hvis alle pile peger omtrent samme vej, bliver summen stor, og \(C\) ligger tæt på 1. Hvis pilene peger i modsatte retninger, kan de udligne hinanden. Så er de enkelte bidrag stadig store, men totalsummen kan blive lille. Det er netop cancellation.
+\end{gymbox}
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.9]
+\node[font=\bfseries] at (2.5,3.6){Forstærkning};\draw[->,very thick](0.3,0.5)--(2.0,1.2);\draw[->,very thick](0.3,1.0)--(2.1,1.7);\draw[->,very thick](0.3,1.5)--(2.2,2.2);\draw[->,deepblue,ultra thick](0.3,0.1)--(4.4,1.8);\node[deepblue] at (3.4,0.6){\(C\) stor};
+\node[font=\bfseries] at (8.0,3.6){Cancellation};\draw[->,very thick](6.0,1.6)--(8.0,2.4);\draw[->,very thick](9.7,2.2)--(7.7,1.4);\draw[->,very thick](6.2,0.7)--(8.1,1.5);\draw[->,very thick](9.6,1.0)--(7.8,0.6);\draw[->,deepblue,ultra thick](7.0,0.1)--(7.7,0.35);\node[deepblue] at (9.0,0.35){\(C\) lille};
+\end{tikzpicture}
+\small Figur 6. Intuitiv billedmodel for matrixmæssig forstærkning og cancellation.
+\end{center}
+
+\section{Et lille numerisk eksempel}
+Lad \(v_1=(1,1)^T,\ r_1=1\) og \(v_2=(1,-1)^T,\ r_2=-1\). Da bliver
+\[
+A_1=\begin{pmatrix}1&1\\1&1\end{pmatrix},\qquad A_2=\begin{pmatrix}-1&1\\1&-1\end{pmatrix},
+\]
+og
+\[A_1+A_2=\begin{pmatrix}0&2\\2&0\end{pmatrix}.\]
+Eksemplet viser, at cancellation ikke behøver at betyde, at alle matrixelementer forsvinder. Nogle komponenter kan udligne hinanden, mens andre forstærkes.
+\begin{warningbox}
+Soft-Spaces-\(C\) er en samlet matrixnorm-baseret organisationsmåling. Man må ikke fortolke \(C\) som ``hvor meget perturbationen ændrer energien'' eller som ``hvor meget underrummet roterer''. Det er andre perturbative observabler.
+\end{warningbox}
+
+\section{Hvad indekset \(m\) betyder -- og ikke betyder}
+I den historiske formel
+\[C_{\mathrm{hist}}(V)=\frac{\Frob{\sum_m A_m(V)}}{\sum_m\Frob{A_m(V)}}\]
+løber \(m\) over \textbf{eksterne energitilstande for én fast perturbation \(V\)}. Det betyder: \(m\) er ikke en perturbationsetiket. Forskellige perturbationer blev behandlet i efterfølgende lag af analysen, for eksempel forskellige perturbationsfamilier og REAL-vs-NULL-sammenligninger.
+\begin{gymbox}
+Det er lidt som at vælge én bestemt lyskilde \(V\) og derefter undersøge, hvordan lyset kan gå gennem mange forskellige optiske ``kanaler'' \(m\). Først summerer vi kanalerne for den ene lyskilde. Bagefter kan vi gentage forsøget med en anden lyskilde.
+\end{gymbox}
+
+\section{Phase 3-varianten med degenererede grupper}
+I en senere Phase 3-implementering blev degenererede energitilstande grupperet. Hvis \(W_P\) er en ortonormal frame for målgruppen og \(W_g\) en frame for en ekstern energigruppe, defineres
+\[K_g=W_g^\dagger V W_P,\qquad\delta_g=E_P-E_g,\]
+og
+\[A_g^{(30)}=\frac{\delta_g}{\delta_g^2+\eta^2}K_g^\dagger K_g.\]
+Denne variant er vigtig, fordi bidraget fra en hel degenereret gruppe kan være uafhængigt af, hvilken intern basis man vælger i gruppen.
+\begin{gymbox}
+Hvis flere tilstande har præcis samme energi, kan man ofte rotere basisvektorerne indbyrdes uden at ændre det fysiske underrum. Derfor er det mere robust at behandle hele det degenererede rum samlet end at give hver enkelt basisvektor en kunstig særstatus.
+\end{gymbox}
+
+\section{Hvad er \(A_m\) fysisk?}
+\begin{center}\begin{tcolorbox}[width=0.9\textwidth,colback=softgreen,colframe=green!45!black]\centering
+\textbf{\(A_m\) er et regulariseret, kvadratisk koblingsbidrag fra en ekstern energitilstand til en effektiv operator inde i mål-underrummet.}
+\end{tcolorbox}\end{center}
+Det er \textbf{ikke} projektorens førsteordensafledte. Det er \textbf{ikke} selve perturbationen \(V\). Det er \textbf{ikke} en enkelt energikorrektion. Det er et matrixbidrag, der opstår ved at koble ud af mål-underrummet og tilbage igen.
+
+\section{Første bro til Soft Spaces II}
+Soft Spaces II har introduceret en anden kandidatrespons,
+\[B(V)=\left.\frac{dP_\varepsilon}{d\varepsilon}\right|_{\varepsilon=0}.\]
+Den beskriver, hvordan selve målprojektoren begynder at bevæge sig under en lille perturbation. Den historiske \(A_m\)-konstruktion og \(B(V)\) er derfor allerede på strukturniveau forskellige:
+\begin{center}
+\begin{tabular}{p{0.34\textwidth}p{0.34\textwidth}}\toprule
+Historisk \(A_m\) & Ny kandidat \(B(V)\)\\\midrule
+Kvadratisk i koblingen \(V\) & Lineær i \(V\) ved første orden\\
+Lever inde i mål-underrummet & Forbinder mål-underrum og komplement\\
+Organiserer virtuelle/effective pathways & Beskriver bevægelse af underrummet\\
+Bygges op kanal for kanal & Er en samlet projektortangent\\\bottomrule
+\end{tabular}
+\end{center}
+\begin{openbox}
+Det næste dokument skal gøre denne sammenligning stringent: Hvilke relationer findes mellem historisk \(A_m\), den summerede \(\Sigma_\eta(V)\), projektortangenten \(B(V)\), susceptibilitet og den fulde projektormetrik?
+\end{openbox}
+
+\section{Hvad vi nu kan sige med høj sikkerhed}
+\begin{enumerate}
+\item Den historiske kerne bruger matrixbidrag fra eksterne energitilstande ind i et lokalt mål-underrum.
+\item Hvert bidrag består af et koblings-ytterprodukt multipliceret med en regulariseret energiafhængig vægt.
+\item Cancellation-statistikken måler organisering af disse matrixbidrag, ikke blot deres samlede størrelse.
+\item \(m\) indekserer historisk eksterne energitilstande for én fast perturbation.
+\item Den nye projektortangent \(B(V)\) er ikke identisk med det historiske \(A_m\).
+\item Phase 3 indeholder en gruppevariant for degenererede energirum, som skal bevares ved videre rekonstruktion.
+\end{enumerate}
+
+\section{Kilder og auditgrænse}
+Dette arbejdsdokument er baseret på følgende projektmateriale:
+\begin{longtable}{p{0.38\textwidth}p{0.52\textwidth}}\toprule
+Kilde & Anvendelse i dette dokument\\\midrule\endhead
+\texttt{Soft\_Spaces\_Seven\_Phase\_Synthesis.pdf} & Matematisk kerne af Phase 2/3, resolventvægt, \(A_q\), cancellation-statistik og perturbationsteoretisk fortolkning.\\[1mm]
+\texttt{v1\_0\_Soft\_Space\_v25\_30\_harmonized\_validation\_7q\_9q.py} & Phase 2-implementeringens path-organization/cancellation-konstruktion, inklusive normalisering.\\[1mm]
+\texttt{v30\_7\_Soft\_Spaces\_independent\_replication.py} & Phase 3-variant med komplette degenererede energigrupper.\\[1mm]
+\texttt{v50\_7\_frozen\_phase23\_method\_bridge.py} & Senere bro tilbage til den frosne Phase 2/3-mekanisme.\\[1mm]
+\texttt{THEORY\_LEDGER\_v0\_2.md} & Soft Spaces II-arkitekturen og definitionen af den nye kandidat \(B(V)\).\\\bottomrule
+\end{longtable}
+\begin{warningbox}
+Dette er en audit af de konkrete identificerede versioner og den samlede seven-phase synthesis. Det er endnu ikke en linje-for-linje audit af samtlige historiske Phase 1--7 scripts eller deres outputhashes. Derfor skal dokumentet fortsat behandles som et G0-arbejdsdokument, ikke som en endelig historisk specifikation.
+\end{warningbox}
+
+\section{Næste skridt}
+Næste dokument bør være \texttt{G0\_A\_m\_VERSUS\_PROJECTOR\_TANGENT\_v0\_1.tex} med tre hovedopgaver:
+\begin{enumerate}
+\item udlede den algebraiske forskel mellem \(A_m\) og \(B(V)\),
+\item vise forskellen på en gennemregnet \(2\times2\) og \(3\times3\)-model,
+\item afklare præcist, hvilke dele af historisk cancellation der allerede ligger i kendt projektor-/quantum-geometri.
+\end{enumerate}
+\vfill\begin{center}\small Soft Spaces II -- dansk lærings- og forskningsspor\\G0 -- matematisk grundlag\end{center}
+\end{document}

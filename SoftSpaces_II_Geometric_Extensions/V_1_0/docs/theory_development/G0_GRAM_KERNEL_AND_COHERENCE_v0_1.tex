@@ -1,0 +1,1206 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Sprog, typografi og sideopsætning ----------
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{microtype}
+
+% ---------- Matematik ----------
+\usepackage{amsmath,amssymb,mathtools,bm}
+
+% ---------- Tabeller og lister ----------
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+
+% ---------- Figurer ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,shapes.geometric}
+
+% ---------- Farver og bokse ----------
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EEF5FB}
+\definecolor{softgreen}{HTML}{ECF7EF}
+\definecolor{softyellow}{HTML}{FFF7D8}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{softgray}{HTML}{F4F5F6}
+\definecolor{darkgray}{HTML}{4E4E4E}
+
+\newtcolorbox{gymbox}{
+  colback=softblue,colframe=deepblue,
+  title=Forklaring på gymnasieniveau,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{phasebox}{
+  colback=softgray,colframe=darkgray,
+  title=Hvordan hænger dette sammen med de tidligere syv faser?,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{statusbox}{
+  colback=softgreen,colframe=green!45!black,
+  title=Status,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{warningbox}{
+  colback=softyellow,colframe=orange!70!black,
+  title=Vigtig præcisering,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{openbox}{
+  colback=softred,colframe=red!55!black,
+  title=Åbent forskningsspørgsmål,fonttitle=\bfseries,
+  breakable,enhanced
+}
+
+% ---------- Navigation ----------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II -- G0}
+\rhead{\small Gram-kernel og kohærens}
+\cfoot{\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+
+% ---------- Hjælpekommandoer ----------
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ree}{\operatorname{Re}}
+
+\begin{document}
+
+% =========================================================
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE G0 -- Gram-kernel og kohærens\par}
+\vspace{0.8cm}
+{\Large Dansk lærings- og forskningsdokument\par}
+
+\vfill
+
+\begin{tcolorbox}[width=0.90\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.}
+At forstå, hvordan en hel familie af operatorresponser
+\[
+\lambda\mapsto A(\lambda)
+\]
+kan sammenlignes parvist.
+
+Vi introducerer den unormaliserede Gram-kernel
+\[
+G(\lambda,\lambda')
+=
+\Ree\Tr\!\left[A^\dagger(\lambda)A(\lambda')\right]
+\]
+og den normaliserede kohærens-kernel
+\[
+\kappa(\lambda,\lambda')
+=
+\frac{G(\lambda,\lambda')}
+{\Frob{A(\lambda)}\Frob{A(\lambda')}}.
+\]
+
+Dokumentet forklarer geometrien, relationen til det historiske Soft-Spaces-\(C\),
+positiv semidefinithed, kernel-spektrum og de vigtigste begrænsninger.
+\end{tcolorbox}
+
+\vfill
+{\large Arbejdsdokument v0.1\par}
+{\large 2. oktober 2026\par}
+\vspace{0.4cm}
+{\small Status: G0 -- matematisk grundlag. Ingen nye empiriske nytteclaims.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =========================================================
+\section{Hvorfor går vi fra én score til en kernel?}
+
+I det historiske Soft-Spaces-program blev mange perturbative bidrag sammenfattet
+i én cancellation/coherence-score:
+
+\[
+C=
+\frac{\Frob{\sum_m A_m}}
+{\sum_m \Frob{A_m}}.
+\]
+
+Det er nyttigt, fordi \(C\) siger noget om, hvor meget bidragene samlet
+forstærker eller udligner hinanden.
+
+Men én scalar kan ikke fortælle \emph{hvem} der er alignet med hvem.
+
+Soft Spaces II spørger derfor et mere detaljeret spørgsmål:
+
+\begin{center}
+\emph{Hvordan er hvert operatorrespons orienteret i forhold til hvert andet?}
+\end{center}
+
+Det fører naturligt til en parvis kernel.
+
+\begin{phasebox}
+I Phase 2/3 var det centrale positive resultat ikke blot, at enkelte
+perturbationer var store. Det var, at matrixbidragene organiserede sig
+forskelligt i den strukturerede REAL-model og i spektrummatchede NULL-kontroller.
+
+I de senere faser viste det sig, at den gamle samlede score ikke gav en robust
+generel nyttefordel. Især viste Phase 7, at standard
+subspace-susceptibilitet var langt stærkere som direkte mål for
+underrumsrotation.
+
+Derfor forsøger Soft Spaces II ikke at opfinde en ny scalar for at vinde et
+benchmark. Vi går tilbage til den fulde relation mellem operatorresponserne og
+spørger, hvilken geometrisk struktur der faktisk ligger der.
+\end{phasebox}
+
+% =========================================================
+\section{Operatorer kan behandles som ``pile''}
+
+For matricer bruger vi Frobenius-normen
+
+\[
+\Frob{X}
+=
+\sqrt{\Tr(X^\dagger X)}.
+\]
+
+Den svarer til den sædvanlige længde af en vektor, men nu for en matrix.
+
+Det tilhørende reelle indre produkt er
+
+\[
+(X,Y)
+=
+\Ree\Tr(X^\dagger Y).
+\]
+
+Denne størrelse spiller samme rolle som prikproduktet mellem to almindelige
+vektorer.
+
+\begin{gymbox}
+For to pile \(\mathbf x\) og \(\mathbf y\) ved vi fra gymnasiets vektorgeometri,
+at prikproduktet fortæller noget om vinklen mellem dem:
+
+\[
+\mathbf x\cdot\mathbf y
+=
+\|\mathbf x\|\,\|\mathbf y\|\cos\theta.
+\]
+
+Vi gør præcis det samme med operatorer.
+
+Forskellen er blot, at ``pilen'' nu ligger i et operatorrum med mange
+dimensioner.
+\end{gymbox}
+
+% =========================================================
+\section{Den unormaliserede Gram-kernel \(G\)}
+
+Vi definerer
+
+\[
+\boxed{
+G(\lambda,\lambda')
+=
+\Ree\Tr
+\left[
+A^\dagger(\lambda)A(\lambda')
+\right]
+}.
+\]
+
+Den sammenligner responsoperatoren ved \(\lambda\) med responsoperatoren ved
+\(\lambda'\).
+
+Hvis
+
+\[
+G(\lambda,\lambda')>0,
+\]
+
+er der en tendens til samme orientering.
+
+Hvis
+
+\[
+G(\lambda,\lambda')<0,
+\]
+
+er der anti-alignment.
+
+Hvis
+
+\[
+G(\lambda,\lambda')\approx 0,
+\]
+
+er operatorerne omtrent ortogonale i Frobenius-geometrien.
+
+\begin{warningbox}
+\(G\) indeholder både \textbf{retning} og \textbf{størrelse}.
+
+To meget små operatorer kan være perfekt alignede, men give et lille \(G\).
+To store operatorer kan give et stort \(G\), selv hvis deres relative vinkel er
+den samme.
+\end{warningbox}
+
+% =========================================================
+\section{Den normaliserede kohærens-kernel \(\kappa\)}
+
+Hvis begge responser er ikke-nul, defineres
+
+\[
+\boxed{
+\kappa(\lambda,\lambda')
+=
+\frac{
+G(\lambda,\lambda')
+}{
+\Frob{A(\lambda)}
+\Frob{A(\lambda')}
+}
+}.
+\]
+
+Ved Cauchy--Schwarz-uligheden får vi
+
+\[
+-1\le \kappa(\lambda,\lambda')\le 1.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.0]
+\draw[->] (-0.5,0)--(10.2,0);
+\foreach \x/\lab in {1/{-1},5/{0},9/{+1}}{
+  \draw (\x,-0.12)--(\x,0.12);
+  \node[below] at (\x,-0.15) {\(\lab\)};
+}
+\node[above,text width=2.2cm,align=center] at (1,0.25) {modsat\\retning};
+\node[above,text width=2.2cm,align=center] at (5,0.25) {ortogonal\\retning};
+\node[above,text width=2.2cm,align=center] at (9,0.25) {samme\\retning};
+\draw[very thick,deepblue] (1,0)--(9,0);
+\end{tikzpicture}
+
+\small Figur 1. Den geometriske fortolkning af \(\kappa\).
+\end{center}
+
+\begin{gymbox}
+\(\kappa\) kan læses næsten som en cosinus:
+
+\[
+\kappa=+1
+\]
+
+betyder samme operatorretning,
+
+\[
+\kappa=-1
+\]
+
+betyder modsat operatorretning, og
+
+\[
+\kappa=0
+\]
+
+betyder ortogonale operatorretninger.
+\end{gymbox}
+
+% =========================================================
+\section{Tre helt konkrete matrixeksempler}
+
+Lad
+
+\[
+A_1=
+\begin{pmatrix}
+1&0\\
+0&0
+\end{pmatrix}.
+\]
+
+\subsection{Samme retning}
+
+Tag
+
+\[
+A_2=
+2A_1.
+\]
+
+Da er
+
+\[
+\kappa(A_1,A_2)=1.
+\]
+
+Størrelsen er forskellig, men retningen er den samme.
+
+\subsection{Modsat retning}
+
+Tag
+
+\[
+A_3=-A_1.
+\]
+
+Da er
+
+\[
+\kappa(A_1,A_3)=-1.
+\]
+
+\subsection{Ortogonal retning}
+
+Tag
+
+\[
+A_4=
+\begin{pmatrix}
+0&0\\
+0&1
+\end{pmatrix}.
+\]
+
+Da er
+
+\[
+\Ree\Tr(A_1^\dagger A_4)=0,
+\]
+
+så
+
+\[
+\kappa(A_1,A_4)=0.
+\]
+
+\begin{gymbox}
+Det vigtige er, at operatorer kan have ``vinkler'' mellem sig, selv om vi ikke
+kan tegne hele operatorrummet på papir.
+
+Kernel-formlen giver os en måde at beregne disse vinkler uden at skulle
+visualisere alle dimensionerne.
+\end{gymbox}
+
+% =========================================================
+\section{Fra familie til Gram-matrix}
+
+Hvis vi sampler perturbationsrummet i punkterne
+
+\[
+\lambda_1,\ldots,\lambda_N,
+\]
+
+kan vi danne Gram-matricen
+
+\[
+G_{ij}
+=
+G(\lambda_i,\lambda_j).
+\]
+
+For den normaliserede kernel får vi
+
+\[
+K_{ij}
+=
+\kappa(\lambda_i,\lambda_j).
+\]
+
+Et eksempel med tre responser kan se sådan ud:
+
+\[
+K=
+\begin{pmatrix}
+1 & 0.9 & -0.2\\
+0.9 & 1 & -0.1\\
+-0.2 & -0.1 & 1
+\end{pmatrix}.
+\]
+
+Her er respons 1 og 2 stærkt alignede, mens respons 3 peger mere modsat.
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+\foreach \i in {0,1,2}{
+  \foreach \j in {0,1,2}{
+    \draw (\j,2-\i) rectangle +(1,1);
+  }
+}
+\node at (0.5,2.5) {\(1\)};
+\node at (1.5,2.5) {\(0.9\)};
+\node at (2.5,2.5) {\(-0.2\)};
+\node at (0.5,1.5) {\(0.9\)};
+\node at (1.5,1.5) {\(1\)};
+\node at (2.5,1.5) {\(-0.1\)};
+\node at (0.5,0.5) {\(-0.2\)};
+\node at (1.5,0.5) {\(-0.1\)};
+\node at (2.5,0.5) {\(1\)};
+\node[left] at (0,2.5) {\(\lambda_1\)};
+\node[left] at (0,1.5) {\(\lambda_2\)};
+\node[left] at (0,0.5) {\(\lambda_3\)};
+\node[above] at (0.5,3) {\(\lambda_1\)};
+\node[above] at (1.5,3) {\(\lambda_2\)};
+\node[above] at (2.5,3) {\(\lambda_3\)};
+\end{tikzpicture}
+
+\small Figur 2. En diskret kohærens-kernel som matrix.
+\end{center}
+
+% =========================================================
+\section{Hvor kommer det historiske \(C\) ind?}
+
+Definér den samlede respons
+
+\[
+S_\mu
+=
+\int_\Omega A(\lambda)\,d\mu(\lambda)
+\]
+
+og
+
+\[
+M_\mu=\Frob{S_\mu}.
+\]
+
+Da får vi identiteten
+
+\[
+\boxed{
+M_\mu^2
+=
+\iint_{\Omega\times\Omega}
+G(\lambda,\lambda')
+\,d\mu(\lambda)\,d\mu(\lambda')
+}.
+\]
+
+Det betyder, at den samlede responsstørrelse kan forstås som summen af alle
+parvise Gram-relationer.
+
+\begin{gymbox}
+Forestil dig, at vi har mange pile.
+
+Når vi kvadrerer længden af den samlede pil, kommer der ikke kun bidrag fra
+hver pils egen længde.
+
+Der kommer også \emph{tværled} mellem alle par af pile.
+
+Det er præcis disse tværled, Gram-kernen holder styr på.
+\end{gymbox}
+
+% =========================================================
+\section{Relationen mellem \(C_\mu\) og \(\kappa\)}
+
+Definér
+
+\[
+T_\mu
+=
+\int_\Omega
+\Frob{A(\lambda)}
+\,d\mu(\lambda).
+\]
+
+Når \(T_\mu>0\),
+
+\[
+C_\mu
+=
+\frac{M_\mu}{T_\mu}.
+\]
+
+Introducér nu det amplitudevægtede sandsynlighedsmål
+
+\[
+d\nu(\lambda)
+=
+\frac{
+\Frob{A(\lambda)}
+}{
+T_\mu
+}
+\,d\mu(\lambda).
+\]
+
+Så får vi
+
+\[
+\boxed{
+C_\mu^2
+=
+\iint
+\kappa(\lambda,\lambda')
+\,d\nu(\lambda)\,d\nu(\lambda')
+}.
+\]
+
+\begin{warningbox}
+Dette er en vigtig detalje:
+
+\(C_\mu^2\) er \textbf{ikke generelt det simple uvægtede gennemsnit} af
+\(\kappa\).
+
+Store responser får mere vægt gennem \(d\nu\).
+\end{warningbox}
+
+% =========================================================
+\section{Et diskret eksempel: samme individuelle styrke, forskellig organisation}
+
+Tag to responser med samme norm.
+
+Første familie:
+
+\[
+A_1=B,
+\qquad
+A_2=B.
+\]
+
+Så
+
+\[
+C=1.
+\]
+
+Anden familie:
+
+\[
+A_1=B,
+\qquad
+A_2=-B.
+\]
+
+Så
+
+\[
+C=0.
+\]
+
+De to kohærensmatricer er
+
+\[
+K_+
+=
+\begin{pmatrix}
+1&1\\
+1&1
+\end{pmatrix},
+\]
+
+og
+
+\[
+K_-
+=
+\begin{pmatrix}
+1&-1\\
+-1&1
+\end{pmatrix}.
+\]
+
+Begge har egenværdier
+
+\[
+\{2,0\}.
+\]
+
+Men deres ledende egenvektorer er forskellige:
+
+\[
+\frac{1}{\sqrt2}
+\begin{pmatrix}
+1\\1
+\end{pmatrix}
+\qquad\text{versus}\qquad
+\frac{1}{\sqrt2}
+\begin{pmatrix}
+1\\-1
+\end{pmatrix}.
+\]
+
+\begin{warningbox}
+Dette viser, at \textbf{kernel-spektret alene ikke altid er nok}.
+
+To kerner kan have de samme egenværdier og alligevel have forskellig relation
+mellem eigenfunktionerne, perturbationsparametrene og ensemblevægtene.
+\end{warningbox}
+
+% =========================================================
+\section{Hvad betyder positiv semidefinithed?}
+
+For en endelig samling punkter og reelle koefficienter \(c_i\) gælder
+
+\[
+\sum_{i,j}
+c_i c_j
+G(\lambda_i,\lambda_j)
+=
+\Frob{
+\sum_i c_i A(\lambda_i)
+}^2
+\ge 0.
+\]
+
+Derfor er \(G\) en positiv semidefinit kernel.
+
+Tilsvarende gælder for \(\kappa\) på de ikke-nul responser.
+
+\begin{gymbox}
+``Positiv semidefinit'' betyder ikke, at alle enkelte tal i matricen skal være
+positive.
+
+Der må gerne stå negative tal uden for diagonalen.
+
+Det betyder, at hvis vi kombinerer hele matricen på den bestemte kvadratiske
+måde
+
+\[
+\mathbf c^T K\mathbf c,
+\]
+
+så kan resultatet ikke blive negativt.
+\end{gymbox}
+
+% =========================================================
+\section{Hvorfor negative \(\kappa\)-værdier ikke er et problem}
+
+Tag igen
+
+\[
+K_-=
+\begin{pmatrix}
+1&-1\\
+-1&1
+\end{pmatrix}.
+\]
+
+Her er de off-diagonale elementer negative.
+
+Alligevel har matricen egenværdierne
+
+\[
+0,\qquad 2,
+\]
+
+som begge er ikke-negative.
+
+Derfor er den positiv semidefinit.
+
+\begin{gymbox}
+Det svarer til, at to pile kan pege modsat hinanden uden at geometrien bliver
+``forkert''.
+
+Den negative parvise relation er netop en del af geometrien.
+\end{gymbox}
+
+% =========================================================
+\section{Kernel-spektrum: hvad leder vi efter?}
+
+For en kontinuert kernel defineres integraloperatoren
+
+\[
+(Kf)(\lambda)
+=
+\int_\Omega
+\kappa(\lambda,\lambda')
+f(\lambda')
+\,d\mu(\lambda').
+\]
+
+Dens egenfunktioner opfylder
+
+\[
+Kf_n
+=
+\gamma_n f_n.
+\]
+
+Egenværdierne \(\gamma_n\) fortæller, hvor stærke de dominerende
+kohærensmønstre er.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\draw[->] (0,0)--(8.8,0) node[right] {mode};
+\draw[->] (0,0)--(0,4.5) node[above] {\(\gamma_n\)};
+\draw[deepblue,very thick] (1,0)--(1,3.8);
+\draw[deepblue,very thick] (2,0)--(2,1.0);
+\draw[deepblue,very thick] (3,0)--(3,0.55);
+\draw[deepblue,very thick] (4,0)--(4,0.35);
+\draw[deepblue,very thick] (5,0)--(5,0.22);
+\node[below] at (1,0) {1};
+\node[below] at (2,0) {2};
+\node[below] at (3,0) {3};
+\node[below] at (4,0) {4};
+\node[below] at (5,0) {5};
+\node[right,text width=3cm,align=left] at (5.5,3.0)
+{Én dominerende mode:\\mange responser organiserer sig omkring en fælles struktur.};
+\end{tikzpicture}
+
+\small Figur 3. Skematisk eksempel på et kernel-spektrum med én dominerende mode.
+\end{center}
+
+Hvis én eigenvalue dominerer kraftigt, kan familien være næsten lav-rank i
+operatorretning.
+
+Hvis spektret er bredt, er organisationen mere multidirektionel.
+
+% =========================================================
+\section{Endelig rang trods kontinuert parameter}
+
+Selv hvis \(\lambda\) varierer kontinuerligt, ligger
+\(A(\lambda)\) stadig i et endeligdimensionalt operatorrum.
+
+For generelle komplekse \(d\times d\)-operatorer er den reelle dimension højst
+
+\[
+2d^2.
+\]
+
+For Hermitiske operatorer er den reelle dimension højst
+
+\[
+d^2.
+\]
+
+Derfor har den normaliserede kerneloperator i denne konstruktion endelig rang,
+højst svarende til operatorrummets dimension.
+
+\begin{gymbox}
+Det er en vigtig intuition:
+
+En kontinuert parameter giver uendeligt mange punkter \(\lambda\), men det
+betyder ikke automatisk uendeligt mange uafhængige operatorretninger.
+
+Man kan have uendeligt mange pile, som alle ligger i det samme
+tredimensionale rum.
+\end{gymbox}
+
+% =========================================================
+\section{Hvad gør vi ved \(A(\lambda)=0\)?}
+
+Hvis
+
+\[
+A(\lambda)=0,
+\]
+
+kan vi ikke dividere med
+
+\[
+\Frob{A(\lambda)}
+\]
+
+i definitionen af \(\kappa\).
+
+Derfor er den geometriske vinkel ved nulrespons udefineret.
+
+Til beregningsbrug kan vi definere
+
+\[
+U(\lambda)
+=
+\begin{cases}
+A(\lambda)/\Frob{A(\lambda)}, & A(\lambda)\neq0,\\
+0, & A(\lambda)=0,
+\end{cases}
+\]
+
+og sætte
+
+\[
+\kappa(\lambda,\lambda')
+=
+(U(\lambda),U(\lambda')).
+\]
+
+\begin{warningbox}
+Dette er en \textbf{beregningskonvention}.
+
+Man må ikke efterfølgende sige, at en nuloperator har en fysisk vinkel på nul
+til andre operatorer.
+\end{warningbox}
+
+% =========================================================
+\section{\(G\) versus \(\kappa\): amplitude og retning}
+
+De to kerner besvarer forskellige spørgsmål:
+
+\[
+G(\lambda,\lambda')
+\]
+
+bevarer amplitude.
+
+\[
+\kappa(\lambda,\lambda')
+\]
+
+normaliserer amplituden væk og fokuserer på orientering.
+
+\begin{longtable}{p{0.22\textwidth}p{0.34\textwidth}p{0.34\textwidth}}
+\toprule
+ & \(G\) & \(\kappa\)\\
+\midrule
+\endhead
+
+Bevarer størrelse? & Ja & Nej, normaliseret væk\\
+Retningsinformation? & Ja & Ja\\
+Interval & Ikke begrænset til \([-1,1]\) & \([-1,1]\)\\
+Følsom for global skala? & Ja & Nej\\
+Velegnet til & styrke + alignment & ren alignment\\
+\bottomrule
+\end{longtable}
+
+\begin{statusbox}
+Soft Spaces II bør derfor bevare \textbf{begge}.
+
+At normalisere for tidligt kan skjule fysisk relevante amplitudeforskelle.
+\end{statusbox}
+
+% =========================================================
+\section{Forholdet til den historiske Soft-Spaces-kernel}
+
+For de historiske Phase-2/3-bidrag
+
+\[
+A_m
+=
+r_m\,\overline v_m v_m^T
+\]
+
+kan man udlede
+
+\[
+\Ree\Tr(A_mA_n)
+=
+r_mr_n
+\left|
+v_m^\dagger v_n
+\right|^2.
+\]
+
+Den normaliserede historiske parrelation bliver derfor
+
+\[
+\kappa^{\mathrm{hist}}_{mn}
+=
+\operatorname{sgn}(r_mr_n)
+\frac{
+|v_m^\dagger v_n|^2
+}{
+\|v_m\|^2\|v_n\|^2
+}.
+\]
+
+\begin{phasebox}
+Dette er en vigtig bro til Phase 2/3:
+
+Den historiske cancellation mellem eksterne pathways kan allerede skrives som
+en Gram-lignende relation mellem de effektive \(A_m\)-bidrag.
+
+Soft Spaces II generaliserer idéen ved ikke kun at se på de interne
+historiske kanaler \(m\) for én perturbation, men ved at undersøge et helt
+operatorfelt over et perturbationsrum \(\lambda\in\Omega\).
+
+Det er altså en matematisk udvidelse af perspektivet, ikke en påstand om, at
+den gamle kernel allerede var en ny ukendt fysisk struktur.
+\end{phasebox}
+
+% =========================================================
+\section{Forholdet til projektortangenten og quantum metric}
+
+Hvis vi vælger
+
+\[
+A(\lambda)=B(\Delta H(\lambda)),
+\]
+
+hvor \(B\) er projektortangenten, så bliver Gram-kernen
+
+\[
+G_B(\lambda,\lambda')
+=
+\Ree\Tr
+\left[
+B(\lambda)B(\lambda')
+\right].
+\]
+
+For et flerparameterproblem ligner dette direkte tværleddene i den lokale
+projektormetrik
+
+\[
+g_{\alpha\beta}
+=
+\frac12
+\Tr
+\left[
+(\partial_\alpha P)
+(\partial_\beta P)
+\right].
+\]
+
+\begin{warningbox}
+Dette er præcis grunden til, at vi ikke må erklære kernel-strukturen for
+``ny fysik'' på dette tidspunkt.
+
+Hvis \(A(\lambda)\) vælges som projektortangenten, kan Gram-strukturen være en
+anden repræsentation af allerede kendt lokal quantum geometry.
+\end{warningbox}
+
+% =========================================================
+\section{Hvorfor Phase 7 gør denne kontrol nødvendig}
+
+Phase 7 viste i det afsluttede program, at standard subspace-susceptibilitet
+var en stærk predictor for faktisk underrumsrotation, mens den historiske
+Soft-Spaces-prominence ikke gav positiv ekstra predictive information i det
+testede benchmark.
+
+Derfor er Soft Spaces II's centrale kontrolspørgsmål:
+
+\begin{center}
+\emph{Er kernelens alignment-information analytisk eller statistisk distinkt
+fra den fulde projektormetrik, når samme parametre og vægte anvendes?}
+\end{center}
+
+\begin{phasebox}
+Det er vigtigt at forstå, hvorfor dette ikke er et nederlag for det nye program.
+
+Phase 7 gav os netop en stærk baseline.
+Det betyder, at Soft Spaces II nu kan stille et skarpere spørgsmål end før.
+
+Hvis Gram-kernen reducerer fuldstændigt til kendt quantum geometry, er det en
+meningsfuld matematisk closure.
+
+Hvis der findes en fysisk begrundet reststruktur efter den kontrol, har vi et
+klart og testbart nyt forskningsobjekt.
+\end{phasebox}
+
+% =========================================================
+\section{Et vigtigt nulresultat: samme spektrum er ikke nødvendigvis samme struktur}
+
+Som tidligere vist kan
+
+\[
+K_+
+=
+\begin{pmatrix}
+1&1\\
+1&1
+\end{pmatrix}
+\]
+
+og
+
+\[
+K_-
+=
+\begin{pmatrix}
+1&-1\\
+-1&1
+\end{pmatrix}
+\]
+
+have samme eigenvalues.
+
+Derfor kan vi ikke bruge kernel-spectrum alene som universel beskrivelse.
+
+Vi må også holde styr på:
+
+\begin{itemize}
+\item egenfunktioner/eigenvectors,
+\item deres relation til \(\lambda\),
+\item ensemblevægten \(\mu\),
+\item amplituden gennem \(G\),
+\item symmetrier og parameterisering.
+\end{itemize}
+
+% =========================================================
+\section{Parameter-shuffle: hvorfor den kræver omtanke}
+
+Hvis vi blot permuterer en endelig liste af responser med samme vægte, ændres
+
+\[
+M,\quad T,\quad C
+\]
+
+ikke.
+
+Kernel-matricens egenværdier ændres heller ikke ved en ren samtidig permutation
+af rækker og søjler.
+
+En parameter-shuffle kan derfor kun teste noget nyt, hvis vi undersøger
+relationen mellem
+
+\[
+\lambda
+\]
+
+og
+
+\[
+A(\lambda).
+\]
+
+\begin{gymbox}
+Hvis man tager fem kort og blot bytter rækkefølgen på dem, har man stadig de
+samme fem kort.
+
+For at en shuffle-test skal ødelægge noget, skal rækkefølgen eller placeringen
+selv være en del af den struktur, man undersøger.
+\end{gymbox}
+
+% =========================================================
+\section{Hvad skal fryses før numeriske kernel-tests?}
+
+Før en confirmatory kernel-analyse bør vi fastlægge:
+
+\begin{enumerate}[leftmargin=8mm]
+\item den præcise responsoperator \(A(\lambda)\),
+\item perturbationsrummet \(\Omega\),
+\item målet \(\mu\),
+\item håndtering af nulresponser,
+\item om vi analyserer \(G\), \(\kappa\) eller begge,
+\item hvilke kernel-egenskaber der er primære,
+\item hvilken quantum-metric/susceptibility-baseline der anvendes,
+\item hvilke null-modeller der faktisk ændrer det objekt, vi tester.
+\end{enumerate}
+
+\begin{statusbox}
+Det forhindrer ``kernel shopping'' på samme måde, som whitepaperet allerede
+forbyder metric shopping.
+\end{statusbox}
+
+% =========================================================
+\section{Hvad kan vi nu sige med høj sikkerhed?}
+
+\begin{enumerate}[leftmargin=8mm]
+\item \(G\) er det naturlige Frobenius-Gram-produkt mellem operatorresponser.
+\item \(\kappa\) er den normaliserede parvise orientering.
+\item \(-1\le\kappa\le1\) for ikke-nul responser.
+\item \(G\) og \(\kappa\) er positive semidefinite kerner under de angivne
+      konstruktioner.
+\item \(M_\mu^2\) er dobbeltintegralet af \(G\).
+\item \(C_\mu^2\) er et amplitudevægtet gennemsnit af \(\kappa\), ikke generelt
+      et uvægtet gennemsnit.
+\item Kernel-spektret kan beskrive dominerende modes, men spektrum alene er
+      ikke altid tilstrækkeligt.
+\item Kontinuerte parametre betyder ikke automatisk uendeligt mange
+      uafhængige operatorretninger.
+\item Hvis \(A=B(V)\), skal Gram-kernen direkte sammenlignes med den fulde
+      projektormetrik.
+\end{enumerate}
+
+% =========================================================
+\section{Hvad er stadig åbent?}
+
+\begin{openbox}
+Det vigtigste åbne spørgsmål er nu ikke, om vi kan definere en kernel.
+
+Det kan vi.
+
+Spørgsmålet er, om en fysisk begrundet Soft-Spaces-II-kernel indeholder
+struktur, der ikke allerede er fuldstændigt repræsenteret af kendt
+projektorgeometri, susceptibilitet og deres tværled.
+
+Dette kan ikke afgøres af definitionerne alene.
+Det kræver analytiske modeller med frosne sammenligninger.
+\end{openbox}
+
+% =========================================================
+\section{Næste dokument}
+
+Det naturlige næste dokument er:
+
+\begin{center}
+\path{G0_INVARIANCE_AND_REPARAMETRIZATION_v0_1.tex}
+\end{center}
+
+Det bør samle og pædagogisk bevise:
+
+\begin{itemize}
+\item ambient unitær kovarians,
+\item invarians under intern basisrotation i mål-underrummet,
+\item hvad der sker ved \(\lambda\)-afhængige basisvalg,
+\item reparameterisering af \(\Omega\),
+\item fysisk reweighting af \(\mu\),
+\item hvilke størrelser der ændres og hvilke der bevares.
+\end{itemize}
+
+% =========================================================
+\section{Kilder og auditgrænse}
+
+Dette dokument bygger på de frosne projektkilder:
+
+\begin{longtable}{p{0.34\textwidth}p{0.52\textwidth}}
+\toprule
+Kilde & Hvad vi bruger den til\\
+\midrule
+\endhead
+
+\path{THEORY_LEDGER_v0_2.md}
+&
+Definitionerne af \(G\), \(\kappa\), positiv semidefinithed,
+dobbeltintegral-identiteten, \(C_\mu^2\)-identiteten, endelig rang og
+nulrespons-konventionen.
+\\[1mm]
+
+\path{Soft_Spaces_II_Geometric_and_Continuous_Extensions_White_Paper_v0_2.pdf}
+&
+Architecture-before-metrics, coherence-kernel-identiteten, kernel-spektrum,
+den unormaliserede Gram-kernel og sammenligningen med quantum geometry.
+\\[1mm]
+
+\path{Soft_Spaces_Seven_Phase_Synthesis.pdf}
+&
+Historisk Phase-2/3-cancellation og Phase-7-resultatet, der gør standard
+susceptibilitet og projector geometry til nødvendige baselines.
+\\[1mm]
+
+\path{Soft_Spaces_II_G0_Historical_Bridge_and_3x3_v0_3.md}
+&
+Den eksplicitte historiske Gram-relation mellem \(A_m\)-bidrag og
+koblingsvektorer samt begrænsningen om, at historisk cancellation ikke i sig
+selv er støjbeskyttelse.
+\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+Hvor dokumentet giver pile-, vinkel- eller kort-analogier, er de pædagogiske
+fortolkninger af den angivne matematik.
+
+De tidligere syv fasers definitioner og resultater er historisk låst. Dette
+dokument ændrer dem ikke.
+\end{warningbox}
+
+\vfill
+\begin{center}
+\small
+Soft Spaces II -- dansk lærings- og forskningsspor\\
+G0 -- matematisk grundlag
+\end{center}
+
+\end{document}

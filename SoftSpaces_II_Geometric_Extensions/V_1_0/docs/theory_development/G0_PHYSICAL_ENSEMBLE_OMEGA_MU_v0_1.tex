@@ -1,0 +1,925 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Sprog, typografi og sideopsætning ----------
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{microtype}
+
+% ---------- Matematik ----------
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+
+% ---------- Tabeller og lister ----------
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+
+% ---------- Figurer ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,shapes.geometric}
+
+% ---------- Farver og bokse ----------
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EEF5FB}
+\definecolor{softgreen}{HTML}{ECF7EF}
+\definecolor{softyellow}{HTML}{FFF7D8}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{softgray}{HTML}{F4F5F6}
+\definecolor{darkgray}{HTML}{4E4E4E}
+
+\newtcolorbox{gymbox}{
+  colback=softblue,colframe=deepblue,
+  title=Forklaring på gymnasieniveau,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{phasebox}{
+  colback=softgray,colframe=darkgray,
+  title=Hvordan hænger dette sammen med de tidligere syv faser?,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{statusbox}{
+  colback=softgreen,colframe=green!45!black,
+  title=Status,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{warningbox}{
+  colback=softyellow,colframe=orange!70!black,
+  title=Vigtig præcisering,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{openbox}{
+  colback=softred,colframe=red!55!black,
+  title=Åbent forskningsspørgsmål,fonttitle=\bfseries,
+  breakable,enhanced
+}
+
+% ---------- Navigation ----------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II -- G0}
+\rhead{\small Fysisk ensemble \(\Omega,\mu\)}
+\cfoot{\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+
+% ---------- Hjælpekommandoer ----------
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+
+\begin{document}
+
+% =========================================================
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE G0 -- Det fysiske perturbationsensemble \(\Omega,\mu\)\par}
+\vspace{0.8cm}
+{\Large Dansk lærings- og forskningsdokument\par}
+
+\vfill
+
+\begin{tcolorbox}[width=0.9\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.}
+At gøre begreberne \(\Omega\), \(\lambda\), \(\Delta H(\lambda)\) og \(\mu\)
+fysisk og matematisk konkrete.
+
+Dokumentet forklarer, hvordan en perturbation kan være del af en diskret eller
+kontinuert familie, hvorfor perturbationstyper kan glide over i hinanden som
+et spektrum, og hvorfor målet \(\mu\) ikke blot er en ``pæn kurve'', men en del
+af den fysiske definition af det eksperiment eller den model, vi undersøger.
+\end{tcolorbox}
+
+\vfill
+{\large Arbejdsdokument v0.1\par}
+{\large 2. oktober 2026\par}
+\vspace{0.4cm}
+{\small Status: G0 -- matematisk grundlag. Ingen nye empiriske nytteclaims.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =========================================================
+\section{Hvorfor har vi brug for et perturbationsensemble?}
+
+I de tidligere Soft-Spaces-faser arbejdede vi med konkrete perturbationsfamilier.
+I Soft Spaces II ønsker vi at løfte dette til en mere generel matematisk arkitektur.
+
+Vi skriver
+
+\[
+\mathfrak A=
+(\Hcal,H,P,\Omega,\mu,\Delta H(\lambda),A(\lambda)).
+\]
+
+Her er
+
+\[
+\Omega
+\]
+
+rummet af de perturbationer eller kontroller, som vi tillader, og
+
+\[
+\lambda\in\Omega
+\]
+
+er den parameter, der identificerer ét bestemt punkt i dette rum.
+
+Perturbationen ved dette punkt er
+
+\[
+\Delta H(\lambda).
+\]
+
+Målet
+
+\[
+\mu
+\]
+
+bestemmer, hvordan forskellige områder eller punkter i \(\Omega\) vægtes.
+
+\begin{gymbox}
+Man kan tænke på \(\Omega\) som et landskab af mulige påvirkninger.
+
+\(\lambda\) er en adresse i landskabet.
+
+\(\Delta H(\lambda)\) er den konkrete påvirkning, der svarer til adressen.
+
+\(\mu\) fortæller, hvor meget vægt vi giver forskellige dele af landskabet.
+\end{gymbox}
+
+% =========================================================
+\section{Hvad er en perturbation egentlig?}
+
+En perturbation er en ændring af Hamiltonianen:
+
+\[
+H\longrightarrow H+\varepsilon \Delta H.
+\]
+
+Ordet betyder ikke nødvendigvis ``støj''.
+En perturbation kan være enhver kontrolleret eller ukontrolleret ændring af
+systemets Hamiltonian, så længe den matematiske og fysiske fortolkning er
+specificeret.
+
+Eksempler kan være:
+
+\begin{itemize}
+\item ændring af en feltstyrke,
+\item rotation af et eksternt felt,
+\item variation af en koblingskonstant,
+\item geometrisk ændring i en molekylær konfiguration,
+\item en støjrealisering,
+\item en kontrolpuls eller kontrolparameter.
+\end{itemize}
+
+\begin{warningbox}
+Det er derfor bedre at tænke ``familie af tilladte påvirkninger'' end
+``liste over fejl''.
+\end{warningbox}
+
+% =========================================================
+\section{Diskret versus kontinuert perturbationsrum}
+
+\subsection{Diskret tilfælde}
+
+Et perturbationsrum kan være en endelig liste:
+
+\[
+\Omega=
+\{\lambda_1,\lambda_2,\ldots,\lambda_N\}.
+\]
+
+Så har vi perturbationerne
+
+\[
+\Delta H(\lambda_1),
+\Delta H(\lambda_2),
+\ldots,
+\Delta H(\lambda_N).
+\]
+
+Hvis alle punkter vægtes ens, kan \(\mu\) være tællemålet.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\draw[->] (0,0)--(9,0) node[right] {\(\lambda\)};
+\foreach \x/\lab in {1/{\lambda_1},2.7/{\lambda_2},4.5/{\lambda_3},6.4/{\lambda_4},8/{\lambda_5}}{
+  \fill[deepblue] (\x,0) circle (2.3pt);
+  \node[below] at (\x,-0.15) {\(\lab\)};
+}
+\end{tikzpicture}
+
+\small Figur 1. Et diskret perturbationsrum.
+\end{center}
+
+\subsection{Kontinuert tilfælde}
+
+Et perturbationsrum kan også være et interval:
+
+\[
+\Omega=[-1,1].
+\]
+
+Så kan \(\lambda\) tage alle værdier i intervallet.
+
+Et simpelt eksempel er
+
+\[
+\Delta H(\lambda)=\lambda V_0.
+\]
+
+Her ændrer vi kun styrken af én bestemt perturbationsretning \(V_0\).
+
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\draw[->] (0,0)--(9,0) node[right] {\(\lambda\)};
+\draw[very thick,deepblue] (1,0)--(8,0);
+\fill (1,0) circle (2pt);
+\fill (8,0) circle (2pt);
+\node[below] at (1,-0.12) {\(-1\)};
+\node[below] at (8,-0.12) {\(+1\)};
+\node[above] at (4.5,0.25) {kontinuert familie};
+\end{tikzpicture}
+
+\small Figur 2. Et kontinuert én-parameter perturbationsrum.
+\end{center}
+
+\begin{gymbox}
+Dette er netop grunden til, at den glatte kurve i vores tidligere illustration
+ikke nødvendigvis var forkert.
+
+Hvis \(\lambda\) kan ændres kontinuerligt, er perturbationerne ikke opdelt i
+skarpe kasser. De kan glide over i hinanden.
+\end{gymbox}
+
+% =========================================================
+\section{Lysspektrum-analogien}
+
+Din intuition med et lysspektrum er nyttig.
+
+Synligt lys opdeles sprogligt i ``rød'', ``orange'', ``gul'' osv., men fysisk
+ændrer bølgelængden sig kontinuert.
+
+På samme måde kan man have en perturbationsfamilie
+
+\[
+\Delta H(\lambda),
+\]
+
+hvor perturbationen gradvist ændrer karakter, når \(\lambda\) ændres.
+
+For eksempel
+
+\[
+\Delta H(\theta)
+=
+\cos\theta\,V_Z
++
+\sin\theta\,V_X.
+\]
+
+Ved
+
+\[
+\theta=0
+\]
+
+har vi ren \(V_Z\)-karakter, mens
+
+\[
+\theta=\frac{\pi}{2}
+\]
+
+giver ren \(V_X\)-karakter.
+
+Mellem disse to punkter får vi blandinger.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\draw[->] (0,0)--(10,0) node[right] {\(\theta\)};
+\draw[very thick] (1,0)--(9,0);
+\node[below] at (1,-0.15) {\(0\)};
+\node[below] at (5,-0.15) {\(\pi/4\)};
+\node[below] at (9,-0.15) {\(\pi/2\)};
+\node[above,deepblue] at (1,0.25) {\(V_Z\)};
+\node[above] at (5,0.25) {blanding};
+\node[above,red!65!black] at (9,0.25) {\(V_X\)};
+\draw[->,deepblue,thick] (1,1.1)--(3.3,1.1);
+\draw[->,red!65!black,thick] (9,1.1)--(6.7,1.1);
+\node at (5,1.1) {glidende overgang};
+\end{tikzpicture}
+
+\small Figur 3. To idealiserede perturbationsretninger kan forbindes kontinuert.
+\end{center}
+
+\begin{warningbox}
+Det betyder ikke, at alle fysisk forskellige perturbationer nødvendigvis kan
+placeres på én simpel linje. Nogle gange kræver \(\Omega\) flere dimensioner.
+\end{warningbox}
+
+% =========================================================
+\section{Flere parametre: \(\Omega\) kan være et rum}
+
+Hvis en perturbation bestemmes af to vinkler,
+
+\[
+\lambda=(\theta,\phi),
+\]
+
+kan \(\Omega\) være en kugleoverflade eller et andet todimensionalt
+parameterområde.
+
+Hvis en perturbation bestemmes af fire fysiske parametre,
+
+\[
+\lambda=(\theta,\phi,\eta,\xi),
+\]
+
+er \(\Omega\) et firedimensionalt parameterområde.
+
+Det centrale er ikke antallet af integraler.
+Det centrale er, at hver koordinat har en fysisk betydning.
+
+\begin{gymbox}
+Et dobbeltintegral er ikke ``mere kvantemekanisk'' end et enkeltintegral.
+Det bliver først meningsfuldt, hvis vi kan svare på:
+
+\begin{itemize}
+\item Hvad betyder den første koordinat?
+\item Hvad betyder den anden?
+\item Hvilke værdier er fysisk tilladte?
+\item Hvordan vægtes de?
+\end{itemize}
+\end{gymbox}
+
+% =========================================================
+\section{Hvad er \(\mu\)?}
+
+Matematisk er \(\mu\) et endeligt positivt mål på \(\Omega\).
+
+Intuitivt bestemmer \(\mu\), hvor meget hvert område af
+perturbationsrummet tæller.
+
+Hvis \(\mu\) har en tæthed \(\rho(\lambda)\), kan vi skrive
+
+\[
+d\mu(\lambda)=\rho(\lambda)\,d\lambda.
+\]
+
+Så betyder en høj værdi af \(\rho(\lambda)\), at området omkring \(\lambda\)
+får større vægt.
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=2.0cm,>=Latex]
+\draw[->] (0,0)--(9,0) node[right] {\(\lambda\)};
+\draw[->] (0,0)--(0,1.5) node[above] {\(\rho(\lambda)\)};
+\draw[deepblue,very thick,smooth,domain=0.5:8.5,samples=100]
+  plot(\x,{0.12+1.0*exp(-0.55*(\x-4.6)^2)});
+\node at (4.7,1.35) {større vægt};
+\node at (1.6,0.35) {mindre vægt};
+\end{tikzpicture}
+
+\small Figur 4. En mulig kontinuert vægtning over perturbationsrummet.
+\end{center}
+
+\begin{gymbox}
+Kurven fortæller ikke nødvendigvis, hvor mange perturbationer ``findes''.
+
+Den fortæller, hvor meget forskellige perturbationer skal tælle i den
+matematiske eller fysiske ensemblebeskrivelse.
+\end{gymbox}
+
+% =========================================================
+\section{Fire forskellige fortolkninger af \(\mu\)}
+
+\subsection{Uniform scanning}
+
+Hvis vi systematisk scanner en kontrolparameter jævnt,
+
+\[
+\lambda\in[a,b],
+\]
+
+kan et uniformt mål være naturligt.
+
+Så gives lige store parameterintervaller samme vægt.
+
+\subsection{Fysisk støjfordeling}
+
+Hvis \(\lambda\) beskriver en tilfældig støjvariabel, bør \(\mu\) afspejle
+den faktiske eller modellerede støjfordeling.
+
+For eksempel kan små afvigelser være mere sandsynlige end store.
+
+\subsection{Eksperimentel sampling}
+
+Hvis perturbationerne kommer fra faktiske målinger, kan \(\mu\) afspejle
+den observerede frekvens.
+
+\subsection{Kontroldesign}
+
+Hvis vi aktivt vælger kontroller, kan \(\mu\) beskrive den vægtning, som
+kontrolprotokollen bruger.
+
+\begin{warningbox}
+Et uniformt mål er ikke automatisk ``neutralt''.
+
+Hvis den fysiske parameterisering er ikke-lineær, kan en uniform fordeling i
+én koordinat svare til en ikke-uniform fysisk vægtning i en anden.
+\end{warningbox}
+
+% =========================================================
+\section{Hvorfor \(\mu\) ændrer resultatet}
+
+Soft Spaces II definerer blandt andet
+
+\[
+S_\mu
+=
+\int_\Omega A(\lambda)\,d\mu(\lambda),
+\]
+
+\[
+M_\mu=\Frob{S_\mu},
+\]
+
+\[
+T_\mu
+=
+\int_\Omega
+\Frob{A(\lambda)}
+\,d\mu(\lambda),
+\]
+
+og for \(T_\mu>0\),
+
+\[
+C_\mu=\frac{M_\mu}{T_\mu}.
+\]
+
+Hvis vi ændrer vægten til
+
+\[
+d\mu'(\lambda)
+=
+w(\lambda)\,d\mu(\lambda),
+\]
+
+så får vi
+
+\[
+S_{\mu'}
+=
+\int_\Omega
+w(\lambda)A(\lambda)\,d\mu(\lambda).
+\]
+
+Hvis \(w(\lambda)\) ikke er konstant, ændres den relative betydning af
+forskellige perturbationer.
+
+Derfor ændres \(C_\mu\) generelt også.
+
+\begin{gymbox}
+Forestil dig fem pile.
+
+Hvis alle tæller lige meget, får vi én resultant.
+
+Hvis to af pilene pludselig tæller ti gange mere, får vi en anden resultant.
+
+Det er præcis den rolle, \(\mu\) spiller.
+\end{gymbox}
+
+% =========================================================
+\section{Diskret sum som specialtilfælde}
+
+Den historiske Soft-Spaces-statistik brugte endelige summer.
+
+Det kontinuerte sprog skal derfor kunne reducere til dette.
+
+Hvis \(\Omega\) består af en endelig liste, og \(\mu\) er tællemålet, bliver
+
+\[
+\int_\Omega A(\lambda)\,d\mu(\lambda)
+=
+\sum_i A(\lambda_i).
+\]
+
+Dermed får vi
+
+\[
+C_\mu
+=
+\frac{
+\Frob{\sum_i A(\lambda_i)}
+}{
+\sum_i\Frob{A(\lambda_i)}
+}.
+\]
+
+\begin{statusbox}
+Det betyder, at den kontinuerte formulering ikke erstatter den diskrete
+matematik. Den indeholder den diskrete version som et specialtilfælde.
+\end{statusbox}
+
+% =========================================================
+\section{En vigtig historisk præcisering}
+
+I den historiske Phase 2/3-formel
+
+\[
+C_{\mathrm{hist}}(V)
+=
+\frac{
+\Frob{\sum_m A_m(V)}
+}{
+\sum_m\Frob{A_m(V)}
+}
+\]
+
+løb \(m\) over \textbf{eksterne energitilstande for én fast perturbation}.
+
+I Soft Spaces II's nye arkitektur bruger vi derimod
+
+\[
+\lambda
+\]
+
+som parameter for en \textbf{familie af perturbationer eller kontroller}.
+
+Det er derfor to forskellige indeksniveauer.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.3cm]
+\node[draw,rounded corners,fill=softblue,minimum width=3.2cm,minimum height=1.0cm] (lam) {\(\lambda\in\Omega\)};
+\node[right=1.4cm of lam,draw,rounded corners,fill=softyellow,minimum width=3.5cm,minimum height=1.0cm] (V) {\(\Delta H(\lambda)=V\)};
+\node[right=1.4cm of V,draw,rounded corners,fill=softgreen,minimum width=3.6cm,minimum height=1.0cm] (m) {eksterne tilstande \(m\)};
+\draw[->,thick] (lam)--(V);
+\draw[->,thick] (V)--(m);
+\node[below=0.55cm of V,text width=8cm,align=center]
+{Ydre parameterlag: \(\lambda\). Indre historisk sumlag: \(m\).};
+\end{tikzpicture}
+
+\small Figur 5. \(\lambda\) og \(m\) spiller forskellige roller.
+\end{center}
+
+\begin{phasebox}
+I Phase 2/3 blev forskellige perturbationsfamilier allerede undersøgt, blandt
+andet dephasing-lignende og transverse-lignende familier.
+
+Men den centrale historiske cancellation-statistik blev først beregnet
+\emph{inden for én perturbation}, ved at summere de eksterne pathways.
+
+Soft Spaces II gør nu selve perturbationsfamilien til et eksplicit matematisk
+objekt \(\Omega\) og spørger, hvordan operatorresponser varierer og organiserer
+sig på tværs af dette rum.
+\end{phasebox}
+
+% =========================================================
+\section{Hvorfor dette er vigtigt efter Phase 7}
+
+I Phase 7 blev den historiske Soft-Spaces-prominence sammenlignet med standard
+subspace-susceptibilitet som predictor for endelig underrumsrotation.
+
+Susceptibiliteten var klart stærkere i det testede benchmark.
+
+Soft Spaces II's svar på dette er ikke at vælge en ny scalar score vilkårligt.
+I stedet spørger vi:
+
+\[
+\text{Hvordan ser hele responsfeltet }
+\lambda\mapsto A(\lambda)
+\text{ ud?}
+\]
+
+Og:
+
+\[
+\text{Hvordan afhænger denne struktur af }
+\Omega
+\text{ og }
+\mu?
+\]
+
+\begin{phasebox}
+Phase 7 viste, at det ikke var nok at have en historisk cancellation-score,
+hvis opgaven var at forudsige underrumsrotation.
+
+Derfor skal Soft Spaces II undersøge arkitekturen før metrics:
+parameterlandskabet, perturbationsfamilien, responseoperatorerne og deres
+indbyrdes relationer.
+
+Det er præcis her \(\Omega\) og \(\mu\) bliver centrale.
+\end{phasebox}
+
+% =========================================================
+\section{Et konkret eksempel med feltretning}
+
+Antag at et eksternt felt kan roteres i et plan.
+
+Lad
+
+\[
+\lambda=\theta,
+\qquad
+\theta\in[0,2\pi).
+\]
+
+Vi kan definere
+
+\[
+\Delta H(\theta)
+=
+\cos\theta\,V_x
++
+\sin\theta\,V_z.
+\]
+
+Hvis alle retninger er lige sandsynlige, kan vi vælge
+
+\[
+d\mu(\theta)
+=
+\frac{d\theta}{2\pi}.
+\]
+
+Hvis apparatet derimod oftere udsættes for perturbationer nær \(z\)-retningen,
+bør \(\mu\) afspejle dette.
+
+\begin{gymbox}
+Her bliver forskellen mellem \(\Omega\) og \(\mu\) tydelig:
+
+\(\Omega\) fortæller, hvilke retninger der \emph{kan} forekomme.
+
+\(\mu\) fortæller, hvor meget de forskellige retninger \emph{tæller}.
+\end{gymbox}
+
+% =========================================================
+\section{Et konkret eksempel med støj}
+
+Antag en kontrolparameter med idealværdi \(0\), men med tilfældige afvigelser
+
+\[
+\lambda\in\mathbb R.
+\]
+
+Perturbationen kan være
+
+\[
+\Delta H(\lambda)
+=
+\lambda V_0.
+\]
+
+Hvis små afvigelser forekommer oftest, kan en klokkeformet tæthed være fysisk
+begrundet:
+
+\[
+\rho(\lambda)
+=
+\frac{1}{\sqrt{2\pi}\sigma}
+\exp\left(
+-\frac{\lambda^2}{2\sigma^2}
+\right).
+\]
+
+Så er
+
+\[
+d\mu(\lambda)
+=
+\rho(\lambda)d\lambda.
+\]
+
+\begin{warningbox}
+En sådan Gauss-fordeling må kun vælges, hvis den støjmodel faktisk er fysisk
+begrundet eller eksperimentelt understøttet.
+
+Vi må ikke vælge den, fordi den giver ``pænere'' Soft-Spaces-resultater.
+\end{warningbox}
+
+% =========================================================
+\section{Reparameterisering: samme fysik, nye koordinater}
+
+Antag at vi beskriver det samme perturbationsrum med en ny koordinat
+
+\[
+\xi=f(\lambda).
+\]
+
+Hvis dette kun er en ommærkning, skal målet transformeres korrekt sammen med
+koordinatskiftet.
+
+Ellers ændrer vi i praksis ensemblet.
+
+\begin{gymbox}
+Et klassisk eksempel er en cirkel.
+
+Hvis vinklen \(\theta\) er uniform, betyder det lige stor vægt pr. vinkel.
+
+Men hvis vi i stedet bruger \(x=\cos\theta\) og bagefter bare erklærer \(x\)
+uniform, har vi ikke nødvendigvis beholdt den samme fysiske fordeling.
+\end{gymbox}
+
+% =========================================================
+\section{Hvad skal vi fryse før numeriske kørsler?}
+
+Før vi beregner Soft-Spaces-II-observabler i et konkret fysisk ensemble,
+bør følgende fastlægges:
+
+\begin{enumerate}[leftmargin=8mm]
+\item Hvad er \(\Omega\)?
+\item Hvad betyder hver koordinat i \(\lambda\)?
+\item Hvad er den konkrete perturbation \(\Delta H(\lambda)\)?
+\item Hvilke værdier af \(\lambda\) er fysisk tilladte?
+\item Hvad er \(\mu\)?
+\item Hvorfor er netop denne vægtning fysisk eller eksperimentelt begrundet?
+\item Hvilken responsoperator \(A(\lambda)\) bruger vi?
+\item Hvilke ændringer af koordinater skal give samme resultat?
+\end{enumerate}
+
+\begin{statusbox}
+Dette er et vigtigt værn mod efterrationalisering:
+\(\Omega\) og \(\mu\) skal defineres \textbf{før} vi ser de resultater, som
+afhænger af dem.
+\end{statusbox}
+
+% =========================================================
+\section{Første kandidat til et G1-ensemble}
+
+Som et rent analytisk startpunkt kan vi senere bruge
+
+\[
+\Omega=[0,2\pi)
+\]
+
+med
+
+\[
+\Delta H(\theta)
+=
+\cos\theta\,V_1+\sin\theta\,V_2
+\]
+
+og uniformt mål
+
+\[
+d\mu(\theta)
+=
+\frac{d\theta}{2\pi}.
+\]
+
+Denne model har flere fordele:
+
+\begin{itemize}
+\item den er kontinuert,
+\item den er let at visualisere,
+\item perturbationsretningen ændrer sig glat,
+\item normaliseringen af \(\mu\) er klar,
+\item symmetrier kan kontrolleres analytisk,
+\item den kan senere sammenlignes med diskret sampling af de samme vinkler.
+\end{itemize}
+
+\begin{warningbox}
+Dette er kun en \textbf{kandidat til en analytisk testmodel}, ikke endnu et
+fysisk universelt perturbationsensemble.
+\end{warningbox}
+
+% =========================================================
+\section{Hvad kan vi nu sige med høj sikkerhed?}
+
+\begin{enumerate}[leftmargin=8mm]
+\item \(\Omega\) er rummet af tilladte perturbationer eller kontroller.
+\item \(\lambda\) er koordinaten eller parameteren, der vælger et punkt i
+      \(\Omega\).
+\item \(\Delta H(\lambda)\) er den konkrete perturbationsoperator ved dette punkt.
+\item Perturbationsfamilier kan være diskrete eller kontinuerte.
+\item Fysisk forskellige ``klasser'' kan i nogle modeller være forbundet af
+      en glidende kontinuert parameterisering.
+\item \(\mu\) bestemmer vægtningen af perturbationsrummet.
+\item \(\mu\) er en del af den fysiske definition og ikke blot en grafisk
+      tilføjelse.
+\item Historisk indeks \(m\) og nyt parameterindeks \(\lambda\) er ikke det samme.
+\item Den kontinuerte formulering indeholder den diskrete sum som specialtilfælde.
+\end{enumerate}
+
+% =========================================================
+\section{Hvad er stadig åbent?}
+
+\begin{openbox}
+Vi har endnu ikke besluttet, hvilket fysisk ensemble der skal være det
+første egentlige confirmatory Soft-Spaces-II-ensemble.
+
+Det skal først vælges, når vi har afklaret responsoperatoren og de analytiske
+toy-modeller tilstrækkeligt.
+
+Vi skal især undgå at vælge \(\mu\) ud fra, hvilken vægtning der giver den
+stærkeste coherence eller den pæneste REAL-vs-NULL-separation.
+\end{openbox}
+
+% =========================================================
+\section{Næste dokument}
+
+Det naturlige næste dokument er efter denne G0-afklaring:
+
+\begin{center}
+\path{G0_GRAM_KERNEL_AND_COHERENCE_v0_1.tex}
+\end{center}
+
+Her bør vi forklare og udlede
+
+\[
+G(\lambda,\lambda')
+=
+\operatorname{Re}\operatorname{Tr}
+\left[
+A^\dagger(\lambda)A(\lambda')
+\right],
+\]
+
+og
+
+\[
+\kappa(\lambda,\lambda')
+=
+\frac{
+G(\lambda,\lambda')
+}{
+\Frob{A(\lambda)}
+\Frob{A(\lambda')}
+},
+\]
+
+med samme pædagogiske format: pile, vinkler, \(+1\), \(0\), \(-1\),
+matrixeksempler og koblingen tilbage til \(C_\mu\).
+
+% =========================================================
+\section{Kilder og auditgrænse}
+
+Dette dokument bygger på:
+
+\begin{longtable}{p{0.34\textwidth}p{0.52\textwidth}}
+\toprule
+Kilde & Hvad vi bruger den til\\
+\midrule
+\endhead
+
+\path{Soft_Spaces_II_Geometric_and_Continuous_Extensions_White_Paper_v0_2.pdf}
+&
+Arkitekturen \((\Hcal,H,P,\Omega,\mu,\Delta H(\lambda),A(\lambda))\),
+kravet om fysisk meningsfuld parameterisering og vægtning samt
+continuous perturbation-space generalization.
+\\[1mm]
+
+\path{THEORY_LEDGER_v0_2.md}
+&
+Definitionen af \(\Omega\), \(\mu\), \(\Delta H(\lambda)\), de kontinuerte
+integraler samt måleafhængighed og reparameterisering.
+\\[1mm]
+
+\path{Soft_Spaces_Seven_Phase_Synthesis.pdf}
+&
+Historisk Phase-2/3-kontekst, perturbationsfamilier, REAL-vs-NULL-logik og
+Phase-7-resultatet, som motiverer architecture-before-metrics.
+\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+De gymnasiale analogier i dette dokument -- landskab, adresser, lysspektrum og
+pile -- er pædagogiske forklaringer. De erstatter ikke de matematiske
+definitioner.
+
+Hvor vi refererer til de tidligere faser, beskriver vi det afsluttede
+historiske program. Ingen gammel definition, tærskel eller konklusion ændres
+af dette dokument.
+\end{warningbox}
+
+\vfill
+\begin{center}
+\small
+Soft Spaces II -- dansk lærings- og forskningsspor\\
+G0 -- matematisk grundlag
+\end{center}
+
+\end{document}

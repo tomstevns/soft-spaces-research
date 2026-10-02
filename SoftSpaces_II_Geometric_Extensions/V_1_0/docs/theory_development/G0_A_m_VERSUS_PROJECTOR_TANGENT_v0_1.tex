@@ -1,0 +1,1070 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Sprog, typografi og sideopsætning ----------
+\usepackage[margin=2.1cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{microtype}
+
+% ---------- Matematik ----------
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{bm}
+
+% ---------- Tabeller og lister ----------
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+
+% ---------- Figurer ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,shapes.geometric}
+
+% ---------- Farver og bokse ----------
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EEF5FB}
+\definecolor{softgreen}{HTML}{ECF7EF}
+\definecolor{softyellow}{HTML}{FFF7D8}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{softgray}{HTML}{F4F5F6}
+\definecolor{darkgray}{HTML}{4E4E4E}
+
+\newtcolorbox{gymbox}{
+  colback=softblue,colframe=deepblue,
+  title=Forklaring på gymnasieniveau,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{phasebox}{
+  colback=softgray,colframe=darkgray,
+  title=Hvad betyder henvisningen til de tidligere syv faser?,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{statusbox}{
+  colback=softgreen,colframe=green!45!black,
+  title=Status,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{warningbox}{
+  colback=softyellow,colframe=orange!70!black,
+  title=Vigtig præcisering,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{openbox}{
+  colback=softred,colframe=red!55!black,
+  title=Åbent forskningsspørgsmål,fonttitle=\bfseries,
+  breakable,enhanced
+}
+
+% ---------- Navigation ----------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II -- G0}
+\rhead{\small \(A_m\) versus projektortangenten}
+\cfoot{\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+
+% ---------- Hjælpekommandoer ----------
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\braket}[2]{\left\langle#1\,\middle|\,#2\right\rangle}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+
+\begin{document}
+
+% =========================================================
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE G0 -- Historisk \(A_m\) versus projektortangenten \(B(V)\)\par}
+\vspace{0.8cm}
+{\Large Dansk lærings- og forskningsdokument\par}
+
+\vfill
+
+\begin{tcolorbox}[width=0.9\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.}
+At sammenligne to forskellige perturbative objekter:
+\[
+A_m
+\qquad\text{og}\qquad
+B(V)=\left.\frac{dP_\varepsilon}{d\varepsilon}\right|_{\varepsilon=0}.
+\]
+Det første er den historiske Soft-Spaces-byggeklods fra Phase 2/3.
+Det andet er Soft Spaces II's kandidat til at beskrive den førsteordens
+bevægelse af et spektralt underrum.
+
+Dokumentet er bevidst pædagogisk og indeholder mellemregninger, figurer og
+forklaringer på gymnasieniveau. En senere artikelversion kan forkortes og
+oversættes til engelsk.
+\end{tcolorbox}
+
+\vfill
+
+{\large Arbejdsdokument v0.1\par}
+{\large 2. oktober 2026\par}
+\vspace{0.4cm}
+{\small Status: G0 -- matematisk grundlag. Ingen nye empiriske nytteclaims.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =========================================================
+\section{Hovedspørgsmålet}
+
+Vi har nu to matematiske objekter, som begge handler om, hvordan et
+mål-underrum påvirkes af en perturbation \(V=\Delta H\):
+
+\[
+\boxed{A_m}
+\qquad\text{og}\qquad
+\boxed{
+B(V)=
+\left.\frac{dP_\varepsilon}{d\varepsilon}\right|_{\varepsilon=0}
+}.
+\]
+
+De ligner hinanden tematisk, fordi begge bruger Hamiltonianen, mål-underrummet,
+eksterne energitilstande og perturbative koblinger.
+
+Men de er \textbf{ikke det samme objekt}.
+
+Dette dokument skal gøre forskellen så konkret som muligt.
+
+\begin{phasebox}
+Når vi her henviser til ``Phase 2/3'', mener vi den afsluttede del af det
+oprindelige Soft-Spaces-program, hvor den centrale positive observation var en
+reproducerbar REAL-vs-NULL-struktur i perturbativ cancellation/coherence.
+I disse faser blev et lokalt mål-underrum undersøgt gennem bidrag \(A_m\) fra
+eksterne energitilstande, og disse bidrag blev samlet i cancellation-statistikken
+
+\[
+C=
+\frac{\Frob{\sum_m A_m}}
+{\sum_m\Frob{A_m}}.
+\]
+
+De senere faser testede, om denne struktur også gav praktisk nytte.
+Det gjorde den ikke robust nok til at begrunde en generel nyttepåstand.
+Soft Spaces II starter derfor ikke med at ``redde'' den gamle score, men med at
+forstå dens matematiske arkitektur.
+\end{phasebox}
+
+% =========================================================
+\section{Fælles udgangspunkt: Hamiltonian, projektor og perturbation}
+
+Lad \(H\) være en endeligdimensional Hermitisk Hamiltonian:
+
+\[
+H\ket{j}=E_j\ket{j}.
+\]
+
+Vi vælger et mål-underrum \(P\). I den oprindelige Phase 2/3-konstruktion var
+det typisk et lokalt todimensionalt underrum:
+
+\[
+P=
+\ket{k}\bra{k}
++
+\ket{k+1}\bra{k+1}.
+\]
+
+Komplementet er
+
+\[
+Q=I-P.
+\]
+
+En perturbation betegnes
+
+\[
+V=\Delta H.
+\]
+
+Perturbationen ændrer Hamiltonianen til
+
+\[
+H_\varepsilon=H+\varepsilon V,
+\]
+
+hvor \(\varepsilon\) er en lille styrkeparameter.
+
+\begin{gymbox}
+Tænk på \(H\) som systemets ``grundkort''.
+Projektoren \(P\) markerer det område af kortet, vi interesserer os for.
+Perturbationen \(V\) er et lille skub til systemet.
+
+Nu kan man stille to forskellige spørgsmål:
+
+\begin{enumerate}[leftmargin=8mm]
+\item Hvilke \emph{effektive bidrag} fra de ydre energitilstande virker tilbage
+      inde i mål-underrummet?
+\item Hvordan \emph{bevæger selve mål-underrummet sig}, når perturbationen
+      tændes?
+\end{enumerate}
+
+Det første spørgsmål fører historisk til \(A_m\).
+Det andet fører til projektortangenten \(B(V)\).
+\end{gymbox}
+
+% =========================================================
+\section{Det historiske \(A_m\)}
+
+\subsection{Koblingen til en ekstern energitilstand}
+
+For en ekstern tilstand \(\ket{m}\in Q\) defineres koblingsvektoren ind i det
+todimensionale mål-underrum:
+
+\[
+v_m=
+\begin{pmatrix}
+\bra{m}V\ket{k}\\
+\bra{m}V\ket{k+1}
+\end{pmatrix}.
+\]
+
+Den historiske referenceenergi er
+
+\[
+E_{\mathrm{ref}}
+=
+\frac{E_k+E_{k+1}}{2}.
+\]
+
+Vi sætter
+
+\[
+\delta_m=E_{\mathrm{ref}}-E_m,
+\]
+
+og den regulariserede resolventvægt er
+
+\[
+r_m=
+\frac{\delta_m}{\delta_m^2+\eta^2}.
+\]
+
+Den historiske kerneform er
+
+\[
+\boxed{
+A_m
+\propto
+r_m\,\overline{v_m}v_m^T
+}.
+\]
+
+I den identificerede Phase 2-implementering indgik desuden en fælles
+normaliseringsfaktor \(n_V\), så
+
+\[
+A_m^{(25)}
+=
+\frac{r_m}{n_V}
+\,\overline{v_m}v_m^T.
+\]
+
+\begin{phasebox}
+Det er vigtigt at være præcis om, hvad der kommer fra de gamle faser.
+
+I Phase 2/3 var \(m\) \textbf{ikke} en etikette for forskellige
+perturbationer. For én fast perturbation \(V\) løb \(m\) over de eksterne
+energitilstande uden for mål-underrummet.
+
+Først efter denne interne sum blev resultater sammenlignet mellem
+perturbationsfamilier, REAL og NULL samt lokale nabokandidater.
+
+REAL betød i det oprindelige program den strukturerede Hamiltonians egenbasis.
+NULL var en spektrummatchet kontrol, hvor egenbasis blev randomiseret med en
+seedet Haar-unitær transformation. Formålet var altså at teste, om
+perturbationsbidragenes organisation afhang af den fysiske egenbasis og ikke kun
+af energispektret.
+\end{phasebox}
+
+\subsection{Operatorformen}
+
+Den samme byggeklods kan skrives basisuafhængigt som
+
+\[
+\boxed{
+\widetilde A_m
+=
+r_m\,PV\ket{m}\bra{m}VP
+}.
+\]
+
+Summen over alle eksterne tilstande giver
+
+\[
+\Sigma_\eta(V)
+=
+\sum_{m\in Q}\widetilde A_m.
+\]
+
+Dette er en effektiv operator \emph{inde i mål-underrummet}.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.1cm]
+\node[draw,circle,fill=softblue,minimum size=1.0cm] (P1) {\(P\)};
+\node[right=1.0cm of P1,draw,rounded corners,fill=softyellow] (V1) {\(V\)};
+\node[right=1.0cm of V1,draw,circle,minimum size=1.0cm] (m) {\(\ket m\)};
+\node[right=1.0cm of m,draw,rounded corners,fill=softgreen] (r) {\(r_m\)};
+\node[right=1.0cm of r,draw,circle,minimum size=1.0cm] (m2) {\(\bra m\)};
+\node[right=1.0cm of m2,draw,rounded corners,fill=softyellow] (V2) {\(V\)};
+\node[right=1.0cm of V2,draw,circle,fill=softblue,minimum size=1.0cm] (P2) {\(P\)};
+\draw[->,thick] (P1)--(V1);
+\draw[->,thick] (V1)--(m);
+\draw[->,thick] (m)--(r);
+\draw[->,thick] (r)--(m2);
+\draw[->,thick] (m2)--(V2);
+\draw[->,thick] (V2)--(P2);
+\end{tikzpicture}
+
+\small Figur 1. Den historiske \(A_m\)-kanal: ud af \(P\), gennem en ekstern
+tilstand og tilbage til \(P\).
+\end{center}
+
+\begin{gymbox}
+Bemærk at perturbationen \(V\) optræder \textbf{to gange} i \(A_m\):
+én gang på vej ud af mål-underrummet og én gang på vej tilbage.
+
+Det er den første store ledetråd:
+\(A_m\) er kvadratisk i perturbationskoblingen.
+\end{gymbox}
+
+% =========================================================
+\section{Projektortangenten \(B(V)\)}
+
+Nu betragter vi den perturberede Hamiltonian
+
+\[
+H_\varepsilon=H+\varepsilon V.
+\]
+
+Lad \(P_\varepsilon\) være projektoren på det fortsatte, isolerede
+mål-underrum. Projektortangenten defineres som
+
+\[
+\boxed{
+B(V)
+=
+\left.
+\frac{dP_\varepsilon}{d\varepsilon}
+\right|_{\varepsilon=0}
+}.
+\]
+
+Fra
+
+\[
+P_\varepsilon^2=P_\varepsilon
+\]
+
+får vi ved differentiation
+
+\[
+PB+BP=B.
+\]
+
+Hvis \(Q=I-P\), følger
+
+\[
+PBP=0,
+\qquad
+QBQ=0.
+\]
+
+Det betyder, at \(B\) kun har blokke mellem \(P\) og \(Q\).
+
+I energibasis, med \(a\in P\) og \(q\in Q\), fås
+
+\[
+\boxed{
+B_{qa}
+=
+\frac{V_{qa}}{E_a-E_q}
+}.
+\]
+
+\begin{gymbox}
+Her optræder perturbationen \(V\) kun \textbf{én gang}.
+
+Hvis vi gør perturbationen dobbelt så stærk, bliver den førsteordens
+projektorbevægelse dobbelt så stor.
+
+Projektortangenten beskriver derfor selve \emph{hastigheden}, hvormed
+mål-underrummet begynder at dreje væk fra sin oprindelige position.
+\end{gymbox}
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=1.0]
+\draw[->] (-0.4,0) -- (6.5,0);
+\draw[->] (0,-0.4) -- (0,4.0);
+\draw[very thick,deepblue] (0.6,0.7)--(4.7,1.55);
+\node[deepblue] at (4.4,1.0) {\(P\)};
+\draw[very thick,red!65!black] (0.6,0.7)--(4.4,2.25);
+\node[red!65!black] at (4.6,2.45) {\(P_\varepsilon\)};
+\draw[->,thick] (3.0,1.35) arc[start angle=12,end angle=25,radius=1.5];
+\node at (3.3,2.3) {lille rotation};
+\node at (2.1,3.45) {\(B(V)=\left.\dfrac{dP_\varepsilon}{d\varepsilon}\right|_0\)};
+\end{tikzpicture}
+
+\small Figur 2. \(B(V)\) beskriver den lokale bevægelsesretning af
+mål-underrummet.
+\end{center}
+
+% =========================================================
+\section{Den afgørende algebraiske forskel}
+
+De to objekter afhænger forskelligt af perturbationen.
+
+For historisk \(A_m\):
+
+\[
+A_m(cV)
+=
+c^2 A_m(V)
+\]
+
+for reel skalering \(c\), hvis vi ser bort fra den fælles Phase-2-normalisering.
+
+For projektortangenten:
+
+\[
+B(cV)
+=
+c\,B(V).
+\]
+
+Altså:
+
+\[
+\boxed{
+A_m \text{ er kvadratisk i } V,
+\qquad
+B(V) \text{ er lineær i } V.
+}
+\]
+
+Dette alene viser, at de ikke kan være identiske som generelle operatorer.
+
+\begin{gymbox}
+Et meget enkelt billede:
+
+\[
+\text{Hvis }V\to 2V,
+\]
+
+så vokser en lineær respons omtrent som
+
+\[
+2,
+\]
+
+mens en kvadratisk respons vokser omtrent som
+
+\[
+2^2=4.
+\]
+
+Det betyder, at de to objekter svarer på forskellige fysiske spørgsmål.
+\end{gymbox}
+
+% =========================================================
+\section{De lever også i forskellige operatorblokke}
+
+Skriv Hilbert-rummet som
+
+\[
+\Hcal=P\Hcal\oplus Q\Hcal.
+\]
+
+I denne blokopdeling har projektortangenten formen
+
+\[
+B(V)
+=
+\begin{pmatrix}
+0 & X^\dagger\\
+X & 0
+\end{pmatrix},
+\]
+
+hvor \(X\) beskriver koblingen mellem mål-underrummet og dets komplement.
+
+Det historiske, summerede Soft-Spaces-bidrag har derimod formen
+
+\[
+\Sigma_\eta(V)
+=
+\begin{pmatrix}
+S & 0\\
+0 & 0
+\end{pmatrix},
+\]
+
+fordi det virker \emph{inde i} mål-underrummet.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex]
+\node at (0,3.4) {\bfseries Projektortangent \(B(V)\)};
+\draw (0,0) rectangle (4,3);
+\draw (2,0)--(2,3);
+\draw (0,1.5)--(4,1.5);
+\node at (1,2.25) {\(0\)};
+\node at (3,2.25) {\(X^\dagger\)};
+\node at (1,0.75) {\(X\)};
+\node at (3,0.75) {\(0\)};
+\node[below] at (1,0) {\(P\)};
+\node[below] at (3,0) {\(Q\)};
+
+\node at (7,3.4) {\bfseries Historisk \(\Sigma_\eta(V)\)};
+\draw (5,0) rectangle (9,3);
+\draw (7,0)--(7,3);
+\draw (5,1.5)--(9,1.5);
+\node at (6,2.25) {\(S\)};
+\node at (8,2.25) {\(0\)};
+\node at (6,0.75) {\(0\)};
+\node at (8,0.75) {\(0\)};
+\node[below] at (6,0) {\(P\)};
+\node[below] at (8,0) {\(Q\)};
+\end{tikzpicture}
+
+\small Figur 3. De to objekter lever i forskellige blokke af operatorrummet.
+\end{center}
+
+\begin{warningbox}
+Dette er en meget stærk strukturel forskel.
+
+\(B(V)\) beskriver forbindelsen \emph{mellem} mål-underrummet og omgivelserne.
+Det historiske \(\Sigma_\eta(V)\) beskriver et effektivt resultat
+\emph{inde i} mål-underrummet efter en ud-og-tilbage-proces.
+\end{warningbox}
+
+% =========================================================
+\section{2\(\times\)2-modellen: projektortangenten kan eksistere, mens historisk \(A_m\) ikke gør}
+
+Betragt
+
+\[
+H_\varepsilon=
+\begin{pmatrix}
+0 & \varepsilon v\\
+\varepsilon v & \Delta
+\end{pmatrix},
+\qquad
+P=
+\begin{pmatrix}
+1&0\\
+0&0
+\end{pmatrix}.
+\]
+
+Her er mål-underrummet rank 1.
+
+Projektortangenten er
+
+\[
+B(V)
+=
+\begin{pmatrix}
+0 & -v/\Delta\\
+-v/\Delta & 0
+\end{pmatrix}.
+\]
+
+Dermed
+
+\[
+\Frob{B(V)}^2
+=
+\frac{2v^2}{\Delta^2}.
+\]
+
+\begin{gymbox}
+Dette er det simplest mulige eksempel på underrumsbevægelse:
+den laveste energitilstand bliver blandet en lille smule med den øverste.
+
+Men den historiske Phase-2/3-konstruktion var bygget til et lokalt
+\emph{todimensionalt målpar} plus eksterne tilstande.
+I et rent \(2\times2\)-system findes der ingen tredje ekstern tilstand \(m\)
+uden for et todimensionalt målpar.
+
+Derfor er denne model glimrende til at forstå \(B(V)\), men den kan ikke alene
+realiserer den historiske \(A_m\)-sum for et 2D-målpar.
+\end{gymbox}
+
+% =========================================================
+\section{3\(\times\)3-modellen: første sted hvor begge idéer kan sammenlignes}
+
+Lad mål-underrummet være
+
+\[
+P=\operatorname{span}\{\ket{1},\ket{2}\},
+\]
+
+og lad \(\ket{3}\) være ekstern.
+
+Tag
+
+\[
+H=
+\begin{pmatrix}
+E_1&0&0\\
+0&E_2&0\\
+0&0&E_3
+\end{pmatrix},
+\]
+
+og perturbationen
+
+\[
+V=
+\begin{pmatrix}
+0&0&a\\
+0&0&b\\
+a^*&b^*&0
+\end{pmatrix}.
+\]
+
+\subsection{Projektortangenten}
+
+De relevante matrixelementer er
+
+\[
+B_{31}
+=
+\frac{a^*}{E_1-E_3},
+\qquad
+B_{32}
+=
+\frac{b^*}{E_2-E_3}.
+\]
+
+Dermed får \(B(V)\) skematisk formen
+
+\[
+B(V)=
+\begin{pmatrix}
+0&0&\dfrac{a}{E_1-E_3}\\[2mm]
+0&0&\dfrac{b}{E_2-E_3}\\[2mm]
+\dfrac{a^*}{E_1-E_3}&
+\dfrac{b^*}{E_2-E_3}&0
+\end{pmatrix},
+\]
+
+op til det valgte fortegnskonvention.
+
+\subsection{Historisk bidrag}
+
+Koblingsvektoren er
+
+\[
+v_3=
+\begin{pmatrix}
+a^*\\
+b^*
+\end{pmatrix}.
+\]
+
+Det historiske matrixbidrag er derfor
+
+\[
+A_3
+=
+r_3
+\begin{pmatrix}
+|a|^2 & a\,b^*\\
+a^*b & |b|^2
+\end{pmatrix}.
+\]
+
+Nu ses forskellen meget konkret:
+
+\[
+B(V)
+\quad\text{indeholder }a,b,
+\]
+
+mens
+
+\[
+A_3
+\quad\text{indeholder }|a|^2,\ |b|^2,\ ab^*.
+\]
+
+\begin{gymbox}
+\(B(V)\) fortæller: ``I hvilken retning begynder underrummet at bevæge sig?''
+
+\(A_3\) fortæller: ``Hvilket effektivt matrixbidrag inde i målparret skabes
+af den eksterne kanal \(\ket 3\)?''
+
+De bruger de samme fysiske koblinger, men de behandler dem forskelligt.
+\end{gymbox}
+
+% =========================================================
+\section{Hvorfor historisk cancellation kræver mindst to eksterne kanaler}
+
+Med kun én ekstern tilstand har vi kun ét bidrag:
+
+\[
+C=
+\frac{\Frob{A_3}}
+{\Frob{A_3}}
+=1
+\]
+
+så længe \(A_3\neq0\).
+
+For egentlig cancellation skal der være mindst to bidrag,
+
+\[
+A_3,\ A_4,\ldots
+\]
+
+som kan pege forskelligt i matrixrummet.
+
+Det betyder, at en \(4\times4\)-model med et 2D-målpar og to eksterne tilstande
+er den første virkelig illustrative model for den historiske
+cancellation-mekanisme.
+
+\begin{phasebox}
+Dette hænger direkte sammen med, hvad Phase 2/3 faktisk målte.
+Den historiske positive observation handlede ikke blot om, at mål-underrummet
+var følsomt eller ufølsomt.
+
+Den handlede om \textbf{organisationen mellem flere perturbative pathways}:
+om de enkelte \(A_m\)-bidrag tenderede til at forstærke eller udligne hinanden,
+og om denne organisation systematisk var anderledes i REAL end i de
+spektrummatchede NULL-kontroller.
+\end{phasebox}
+
+% =========================================================
+\section{Forbindelsen til susceptibilitet}
+
+Projektortangentens norm er tæt knyttet til standard
+subspace-susceptibilitet:
+
+\[
+\Frob{B(V)}^2
+=
+2
+\sum_{a\in P}
+\sum_{q\in Q}
+\frac{|V_{qa}|^2}{(E_a-E_q)^2}.
+\]
+
+Dette er den type størrelse, som i Phase 7 viste sig at være en meget stærk
+direkte predictor for faktisk endelig underrumsrotation.
+
+\begin{phasebox}
+Phase 7 var den afsluttende teorivendte test i det gamle program.
+
+Her sammenlignede man Soft-Spaces-prominence med en mere direkte,
+standard perturbationsteoretisk størrelse for underrumsbevægelse.
+Den direkte susceptibilitet korrelerede stærkt med den observerede rotation,
+mens Soft-Spaces-prominence ikke gav positiv ekstra out-of-sample
+forklaringskraft oven på susceptibiliteten.
+
+Det resultat er en hovedgrund til, at Soft Spaces II skal sammenligne nye
+geometriske objekter direkte med projektortangent, quantum metric og
+susceptibilitet i stedet for blot at lave nye scores.
+\end{phasebox}
+
+\begin{warningbox}
+At \(B(V)\)-normen er tæt forbundet med susceptibilitet betyder ikke, at hele
+Soft-Spaces-II-programmet allerede er reduceret til susceptibilitet.
+
+Det åbne spørgsmål er, om \emph{relationerne mellem flere responser}
+-- deres retninger, alignment, Gram-kernel og ensembleorganisation --
+indeholder matematisk information, som ikke reducerer trivielt til den fulde
+lokale projektormetrik.
+\end{warningbox}
+
+% =========================================================
+\section{Sammenligning i én tabel}
+
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{p{0.22\textwidth}p{0.31\textwidth}p{0.31\textwidth}}
+\toprule
+Egenskab & Historisk \(A_m\) / \(\Sigma_\eta\) & Projektortangent \(B(V)\)\\
+\midrule
+\endhead
+
+Primært spørgsmål
+&
+Hvordan organiserer eksterne perturbative pathways sig som effektive bidrag
+inde i mål-underrummet?
+&
+Hvordan begynder selve mål-underrummet at bevæge sig?
+\\
+
+Orden i \(V\)
+&
+Kvadratisk i koblingen
+&
+Lineær i \(V\)
+\\
+
+Operatorblok
+&
+\(P\to P\)
+&
+\(P\leftrightarrow Q\)
+\\
+
+Energiafhængighed
+&
+Regulariseret resolventvægt
+\(\delta/(\delta^2+\eta^2)\)
+&
+Førsteordensnævner
+\(1/(E_a-E_q)\)
+\\
+
+Historisk rolle
+&
+Grundlag for cancellation/coherence og REAL-vs-NULL-hotspots
+&
+Ikke det oprindelige Soft-Spaces-objekt
+\\
+
+Standard geometrisk relation
+&
+Ligner effektiv andenordens/Feshbach-type operator
+&
+Direkte tangent til projektormanifolden
+\\
+
+Naturlig størrelse
+&
+Alignment/cancellation mellem flere \(A_m\)
+&
+Norm, principal-angle-bevægelse, susceptibility
+\\
+\bottomrule
+\end{longtable}
+
+% =========================================================
+\section{En vigtig forbindelse: \(A_m\) er bygget af samme koblinger som \(B(V)\)}
+
+Selv om de to objekter ikke er ens, kommer de fra de samme elementære
+matrixkoblinger
+
+\[
+V_{qa}=\bra q V\ket a.
+\]
+
+For \(B(V)\) bruges de lineært:
+
+\[
+B_{qa}\sim
+\frac{V_{qa}}{E_a-E_q}.
+\]
+
+For historisk \(A_m\) bruges de som yderprodukter:
+
+\[
+A_m
+\sim
+r_m
+\begin{pmatrix}
+V_{mk}^*\\
+V_{m,k+1}^*
+\end{pmatrix}
+\begin{pmatrix}
+V_{mk} & V_{m,k+1}
+\end{pmatrix}.
+\]
+
+Det betyder, at Soft-Spaces-cancellation ikke kommer fra et helt fremmed
+fysisk input. Den reorganiserer de samme grundlæggende perturbative
+koblinger på en anden måde.
+
+\begin{gymbox}
+Man kan sammenligne det med at have de samme rå målepunkter, men lave to
+forskellige beregninger på dem.
+
+Den ene beregning spørger efter en \emph{hastighed eller retning}.
+Den anden bygger et \emph{produkt mellem koblinger} og ser derefter på,
+hvordan flere sådanne produkter organiserer sig.
+\end{gymbox}
+
+% =========================================================
+\section{Phase 3 og degenererede underrum}
+
+I den identificerede Phase 3-variant blev degenererede eksterne tilstande
+grupperet som hele energirum.
+
+Hvis \(W_P\) er målgruppens frame og \(W_g\) en ekstern energigruppes frame,
+
+\[
+K_g=W_g^\dagger V W_P,
+\]
+
+og
+
+\[
+A_g^{(30)}
+=
+\frac{\delta_g}{\delta_g^2+\eta^2}
+K_g^\dagger K_g.
+\]
+
+Denne form er vigtig, fordi den undgår at tillægge en arbitrær intern basis i
+et degenereret rum fysisk betydning.
+
+\begin{phasebox}
+I Phase 3 var formålet netop at gøre den tidligere empiriske struktur mere
+matematisk robust og mindre afhængig af tilfældige repræsentationsvalg.
+Derfor er gruppeversionen vigtig for Soft Spaces II: hvis vi vil tale om
+intrinsisk underrumsgeometri, må vores resultater ikke ændre sig blot fordi vi
+roterer basisvektorer inde i det samme degenererede energirum.
+\end{phasebox}
+
+% =========================================================
+\section{Hvad kan allerede konkluderes?}
+
+Vi kan nu konkludere følgende uden nye numeriske eksperimenter:
+
+\begin{enumerate}[leftmargin=8mm]
+\item Det historiske \(A_m\) og projektortangenten \(B(V)\) er
+      \textbf{ikke identiske}.
+\item De har forskellig perturbationsorden:
+      \(A_m\) er kvadratisk, \(B(V)\) lineær.
+\item De lever i forskellige operatorblokke:
+      \(A_m\) inde i \(P\), \(B(V)\) mellem \(P\) og \(Q\).
+\item De bruger de samme grundlæggende koblinger \(V_{qa}\), men organiserer
+      dem forskelligt.
+\item \(B(V)\) er direkte koblet til standard projektorsusceptibilitet og lokal
+      quantum geometry.
+\item Historisk Soft-Spaces-cancellation undersøger organisationen mellem
+      flere effektive pathways, ikke blot den samlede tangentnorm.
+\end{enumerate}
+
+\begin{statusbox}
+Det centrale G0-spørgsmål er derfor blevet skærpet:
+
+Det kan formuleres som to sammenhængende spørgsmål:
+
+\begin{center}
+\emph{Er den historiske pathway-organisation blot en anden omskrivning af
+den fulde projektorgeometri?}
+\end{center}
+
+Eller findes der under fysisk meningsfulde ensembles en særskilt
+operator-alignment-struktur, som ikke reducerer til den samme information?
+\end{statusbox}
+
+% =========================================================
+\section{Hvad er endnu ikke bevist?}
+
+\begin{openbox}
+Dette dokument beviser \textbf{ikke}, at Soft Spaces II indeholder ny fysik.
+
+Det beviser heller ikke, at den historiske cancellation-kerne indeholder
+uafhængig information ud over den fulde quantum metric.
+
+For at afgøre det skal vi bygge analytiske modeller med flere
+perturbationsretninger og flere eksterne kanaler, hvor vi kan holde
+susceptibilitet eller tangentnorm fast og samtidig ændre alignment-strukturen.
+\end{openbox}
+
+% =========================================================
+\section{Næste konkrete arbejdsdokument}
+
+Det naturlige næste dokument er:
+
+\begin{center}
+\path{G0_PHYSICAL_ENSEMBLE_OMEGA_MU_v0_1.tex}
+\end{center}
+
+Her skal vi pædagogisk og matematisk fastlægge:
+
+\begin{enumerate}[leftmargin=8mm]
+\item hvad et perturbationsrum \(\Omega\) konkret er,
+\item hvad parameteren \(\lambda\) repræsenterer,
+\item hvornår en perturbationsfamilie kan være kontinuert,
+\item hvad målet \(\mu\) betyder fysisk,
+\item forskellen mellem uniform vægt, fysisk støjfordeling og
+      eksperimentel sampling,
+\item hvorfor et ``pænt'' valg af \(\mu\) ikke må foretages efter at
+      resultaterne er set.
+\end{enumerate}
+
+% =========================================================
+\section{Kilder og auditgrænse}
+
+Dette dokument bygger på de frosne og allerede identificerede projektkilder:
+
+\begin{longtable}{p{0.34\textwidth}p{0.52\textwidth}}
+\toprule
+Kilde & Hvad vi bruger den til\\
+\midrule
+\endhead
+
+\path{Soft_Spaces_Seven_Phase_Synthesis.pdf}
+&
+Definitionen af det historiske lokale mål-underrum, resolventvægten,
+\(A_q\), cancellation-statistikken, REAL/NULL-logikken samt Phase-7-broen
+til standard subspace susceptibility.
+\\[1mm]
+
+\path{v1_0_Soft_Space_v25_30_harmonized_validation_7q_9q.py}
+&
+Konkret Phase-2-implementering af path-organisation og
+matrix-cancellation, inklusive normalisering.
+\\[1mm]
+
+\path{v30_7_Soft_Spaces_independent_replication.py}
+&
+Phase-3-variant med komplette degenererede energigrupper.
+\\[1mm]
+
+\path{v50_7_frozen_phase23_method_bridge.py}
+&
+Kontrol af den senere tilbagekobling til den frosne Phase-2/3-mekanisme.
+\\[1mm]
+
+\path{THEORY_LEDGER_v0_2.md}
+&
+Definitionen af Soft Spaces II-arkitekturen og kandidatresponsen
+\(B(V)\).
+\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+Henvisninger til ``Phase 1--7'' i teksten er historiske beskrivelser af det
+afsluttede forskningsprogram. De gamle resultater, tærskler og definitioner
+ændres ikke af dette dokument.
+
+Hvor vi bruger en specifik matematisk formel, er den knyttet til de konkrete
+kilder ovenfor. Hvor vi giver en gymnasial forklaring eller analogi, er det en
+pædagogisk fortolkning af den samme matematik -- ikke en ny historisk påstand.
+\end{warningbox}
+
+\vfill
+\begin{center}
+\small
+Soft Spaces II -- dansk lærings- og forskningsspor\\
+G0 -- matematisk grundlag
+\end{center}
+
+\end{document}

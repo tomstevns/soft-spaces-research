@@ -1,0 +1,931 @@
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,shapes.geometric}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EEF5FB}
+\definecolor{softgreen}{HTML}{ECF7EF}
+\definecolor{softyellow}{HTML}{FFF7D8}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{softgray}{HTML}{F4F5F6}
+\definecolor{darkgray}{HTML}{4E4E4E}
+\newtcolorbox{gymbox}{colback=softblue,colframe=deepblue,title=Forklaring på gymnasieniveau,fonttitle=\bfseries,breakable,enhanced}
+\newtcolorbox{phasebox}{colback=softgray,colframe=darkgray,title=Hvordan hænger dette sammen med de tidligere syv faser?,fonttitle=\bfseries,breakable,enhanced}
+\newtcolorbox{statusbox}{colback=softgreen,colframe=green!45!black,title=Status,fonttitle=\bfseries,breakable,enhanced}
+\newtcolorbox{warningbox}{colback=softyellow,colframe=orange!70!black,title=Vigtig præcisering,fonttitle=\bfseries,breakable,enhanced}
+\newtcolorbox{openbox}{colback=softred,colframe=red!55!black,title=Åbent forskningsspørgsmål,fonttitle=\bfseries,breakable,enhanced}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II -- G0}
+\rhead{\small Lavdimensionel analytisk syntese}
+\cfoot{\thepage}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\Hcal}{\mathcal H}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1.7cm}
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE G0 -- Lavdimensionel analytisk syntese\par}
+\vspace{0.8cm}
+{\Large 2\(\times\)2, 3\(\times\)3 og rank-2 4\(\times\)4 som bro til G1\par}
+\vfill
+\begin{tcolorbox}[width=0.91\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.}
+At samle de vigtigste små analytiske modeller i ét dokument, så vi går ind i
+G1 med et klart sæt af kendte resultater, negative kontrolresultater og
+forventninger.
+
+Dokumentet skelner mellem modeller, der allerede er eksakt gennemregnet i
+G0-materialet, historiske Soft-Spaces-resultater, som importeres uændret, og
+en rank-2 4\(\times\)4-model, som whitepaperet kræver som næste analytiske
+testbed, men som endnu ikke behandles som et nyt resultat.
+\end{tcolorbox}
+\vfill
+{\large Arbejdsdokument v0.1\par}
+{\large 2. oktober 2026\par}
+\vspace{0.4cm}
+{\small Status: G0 -- analytisk syntese før G1. Ingen nye empiriske nytteclaims.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Hvorfor samle modellerne nu?}
+
+G0 har indtil nu behandlet de centrale begreber hver for sig:
+\[
+A_m,\quad B(V),\quad \Omega,\mu,\quad G,\kappa,
+\]
+samt invarians, stabilitet, nulmodeller og relationen til quantum metric.
+
+Det næste skridt er ikke endnu en definition. Vi skal nu kunne se, hvordan
+begreberne opfører sig i de mindste modeller, hvor alt kan regnes igennem.
+
+\begin{phasebox}
+Whitepaperet foreskriver netop denne rækkefølge: før store numeriske sweeps
+skal teorien testes i 2\(\times\)2, 3\(\times\)3 og 4\(\times\)4 modeller.
+G1 skal stoppe, hvis de nye størrelser reducerer trivielt til kendt
+susceptibility. G2 må først derefter forsøge syntetisk orthogonality.
+\end{phasebox}
+
+\section{Modelkortet}
+
+\begin{longtable}{p{0.18\textwidth}p{0.27\textwidth}p{0.45\textwidth}}
+\toprule
+Model & Primært formål & Hvad den kan afgøre\\
+\midrule
+\endhead
+2\(\times\)2 &
+Én måltilstand + én ekstern retning &
+Projektortangent, susceptibility, principalvinkel og gap-skalering.\\
+3\(\times\)3 A &
+Én måltilstand + to degenererede eksterne retninger &
+Samme individuelle susceptibility, men kontrollerbar tangent-orientering og ensemble-\(C\).\\
+3\(\times\)3 B &
+Én måltilstand + to eksterne energier på hver sin side &
+Historisk cancellation kan være perfekt samtidig med ikke-nul underrumsbevægelse.\\
+4\(\times\)4 rank-2 &
+To måltilstande + to eksterne tilstande &
+Første lille model, hvor et rank-2 mål, flere eksterne pathways, principal angles og historisk matrix-cancellation kan eksistere samtidig.\\
+\bottomrule
+\end{longtable}
+
+\section{2\(\times\)2: avoided crossing som grundmodel}
+
+Vi starter med
+\[
+H_\varepsilon=
+\begin{pmatrix}
+0 & \varepsilon v\\
+\varepsilon v & \Delta
+\end{pmatrix},
+\qquad \Delta>0.
+\]
+Ved \(\varepsilon=0\) vælger vi
+\[
+P=
+\begin{pmatrix}
+1&0\\
+0&0
+\end{pmatrix}.
+\]
+
+Sæt
+\[
+D_\varepsilon=\sqrt{\Delta^2+4\varepsilon^2v^2}.
+\]
+Den eksakte projektor er
+\[
+P_\varepsilon
+=
+\frac12
+\begin{pmatrix}
+1+\Delta/D_\varepsilon & -2\varepsilon v/D_\varepsilon\\
+-2\varepsilon v/D_\varepsilon & 1-\Delta/D_\varepsilon
+\end{pmatrix}.
+\]
+
+Differentiering ved nul giver
+\[
+\boxed{
+B(v)=
+\begin{pmatrix}
+0&-v/\Delta\\
+-v/\Delta&0
+\end{pmatrix}
+}
+\]
+og dermed
+\[
+\boxed{
+\Frob{B(v)}^2=2\frac{v^2}{\Delta^2}.
+}
+\]
+
+\section{2\(\times\)2: susceptibility og metric}
+
+Susceptibility er
+\[
+\chi=\frac{v^2}{\Delta^2},
+\]
+og det lokale projektormetriske mål er
+\[
+g=\frac12\Tr(B^2)=\frac{v^2}{\Delta^2}.
+\]
+
+Altså
+\[
+\boxed{
+g=\chi,\qquad \Frob{B}^2=2\chi.
+}
+\]
+
+\begin{gymbox}
+Dette er vores første anti-nyheds-kontrol. Vi må ikke tage størrelsen af
+projektortangenten, give den et nyt navn og kalde den ny fysik. I denne model
+er den præcis den kendte susceptibility-information.
+\end{gymbox}
+
+\section{2\(\times\)2: endelig bevægelse og principalvinkel}
+
+Den eksakte projektorafstand opfylder
+\[
+\Frob{P_\varepsilon-P}^2
+=
+1-\frac{\Delta}{D_\varepsilon}
+=
+2\sin^2\theta.
+\]
+
+For lille \(\varepsilon\):
+\[
+\Frob{P_\varepsilon-P}^2
+=
+2\varepsilon^2\frac{v^2}{\Delta^2}
++
+O(\varepsilon^4).
+\]
+
+\begin{statusbox}
+2\(\times\)2-modellen etablerer:
+\[
+\text{kobling + gap}
+\longrightarrow B
+\longrightarrow \chi,g
+\longrightarrow
+\text{førende endelig projektorbevægelse}.
+\]
+\end{statusbox}
+
+\section{Hvad 2\(\times\)2 ikke kan teste}
+
+Hvis mål-underrummet i den historiske Soft-Spaces-konstruktion er et
+todimensionalt målpar, fylder det hele et 2\(\times\)2-system. Der er ingen
+ekstern tilstand \(m\).
+
+\begin{warningbox}
+2\(\times\)2 er en perfekt model for projektortangent og susceptibility, men
+ikke for den fulde historiske Phase-2/3 \(A_m\)-sum med et 2D-målpar.
+\end{warningbox}
+
+\section{3\(\times\)3 model A: fast susceptibility, roterende responsretning}
+
+Vælg
+\[
+H=
+\begin{pmatrix}
+0&0&0\\
+0&\Delta&0\\
+0&0&\Delta
+\end{pmatrix},
+\qquad
+P=\operatorname{diag}(1,0,0),
+\]
+og
+\[
+V_\varphi
+=
+v
+\begin{pmatrix}
+0&\cos\varphi&\sin\varphi\\
+\cos\varphi&0&0\\
+\sin\varphi&0&0
+\end{pmatrix}.
+\]
+
+Projektortangenten er
+\[
+\boxed{
+B_\varphi
+=
+-\frac{v}{\Delta}
+\begin{pmatrix}
+0&\cos\varphi&\sin\varphi\\
+\cos\varphi&0&0\\
+\sin\varphi&0&0
+\end{pmatrix}.
+}
+\]
+
+Sæt \(r=v/\Delta\). For alle \(\varphi\):
+\[
+\Frob{B_\varphi}=\sqrt2\,r,
+\qquad
+\chi_\varphi=r^2.
+\]
+
+\begin{gymbox}
+Vi drejer responsretningen uden at ændre dens længde. Det er som at dreje en
+pil rundt på en cirkel: pilen er lige lang hele tiden, men peger forskelligt.
+\end{gymbox}
+
+\section{3\(\times\)3 model A: to-punktsensemble}
+
+Tag to lige vægtede responser:
+\[
+B_0,\qquad B_\varphi.
+\]
+
+Det parvise indre produkt er
+\[
+\Tr(B_0B_\varphi)=2r^2\cos\varphi.
+\]
+
+Den samlede aktivitet er
+\[
+T=\sqrt2\,r,
+\]
+og den samlede magnitude er
+\[
+M=\sqrt2\,r\left|\cos\frac{\varphi}{2}\right|.
+\]
+
+Derfor
+\[
+\boxed{
+C=\left|\cos\frac{\varphi}{2}\right|.
+}
+\]
+
+Kernel-matricen er
+\[
+\boxed{
+\kappa=
+\begin{pmatrix}
+1&\cos\varphi\\
+\cos\varphi&1
+\end{pmatrix}.
+}
+\]
+
+\section{Tre illustrative vinkler}
+
+For \(\varphi=0\):
+\[
+C=1.
+\]
+
+For \(\varphi=\pi/2\):
+\[
+C=\frac{1}{\sqrt2}.
+\]
+
+For \(\varphi=\pi\):
+\[
+C=0.
+\]
+
+Men i alle tre tilfælde:
+\[
+\chi_\varphi=r^2.
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,scale=0.95]
+\node[font=\bfseries] at (1.7,3.5) {\(\varphi=0\)};
+\draw[->,very thick,deepblue] (0.4,0.7)--(2.5,0.7);
+\draw[->,very thick,deepblue] (0.4,1.5)--(2.5,1.5);
+\node at (1.45,0.1) {\(C=1\)};
+\node[font=\bfseries] at (5.2,3.5) {\(\varphi=\pi/2\)};
+\draw[->,very thick,deepblue] (4.2,0.7)--(6.2,0.7);
+\draw[->,very thick,red!65!black] (4.2,0.7)--(4.2,2.7);
+\node at (5.2,0.1) {\(C=1/\sqrt2\)};
+\node[font=\bfseries] at (8.7,3.5) {\(\varphi=\pi\)};
+\draw[->,very thick,deepblue] (7.7,1.1)--(9.7,1.1);
+\draw[->,very thick,red!65!black] (9.7,2.0)--(7.7,2.0);
+\node at (8.7,0.1) {\(C=0\)};
+\end{tikzpicture}
+
+\small Figur 1. Samme individuelle længde, forskellig ensembleorganisation.
+\end{center}
+
+\section{Eksakt endelig bevægelse i 3\(\times\)3 model A}
+
+Definér
+\[
+\ket{u_\varphi}=\cos\varphi\ket1+\sin\varphi\ket2.
+\]
+
+Kun planet spændt af måltilstanden og \(\ket{u_\varphi}\) blandes. Med
+\[
+D=\sqrt{\Delta^2+4\varepsilon^2v^2}
+\]
+er projektorafstanden
+\[
+\boxed{
+\Frob{P_\varepsilon-P}^2
+=
+1-\frac{\Delta}{\sqrt{\Delta^2+4\varepsilon^2v^2}}.
+}
+\]
+
+Den er uafhængig af \(\varphi\).
+
+\begin{statusbox}
+Individuel susceptibility og individuel endelig subspace-bevægelse kan være
+identiske, mens et ensemble af tangentresponser har forskellig \(C\).
+\end{statusbox}
+
+\section{Hvorfor model A ikke giver ny information ud over fuld metric}
+
+For de to tangentretninger:
+\[
+\Tr(B_0B_\varphi)=2r^2\cos\varphi.
+\]
+
+Dette tværled er netop information, som den fulde flerparameter
+projektormetrik indeholder.
+
+\begin{warningbox}
+Model A viser kun, at diagonal susceptibility alene ikke bestemmer
+ensemble-cancellation. Den viser ikke, at tangent-\(C\) indeholder information
+ud over den fulde quantum metric.
+\end{warningbox}
+
+\section{Historisk rank-1-læsning af model A}
+
+I en historisk rank-1-generaliseret Soft-Spaces-konstruktion ligger de eksterne
+energier på samme side af målenergien. Energivægtene har derfor samme fortegn,
+og for hver enkelt \(V_\varphi\) bliver
+\[
+C_{\mathrm{hist}}=1.
+\]
+
+\begin{statusbox}
+Tangentensemblets \(C\) og historisk path-\(C\) er dermed eksplicit forskellige
+statistikker.
+\end{statusbox}
+
+\section{3\(\times\)3 model B: historisk cancellation uden beskyttelse}
+
+Vælg
+\[
+H=\operatorname{diag}(-\Delta,0,\Delta),
+\qquad
+P=\operatorname{diag}(0,1,0),
+\]
+og
+\[
+V=
+v
+\begin{pmatrix}
+0&1&0\\
+1&0&1\\
+0&1&0
+\end{pmatrix}.
+\]
+
+De to regulariserede historiske bidrag er
+\[
+A_-=
++\frac{\Delta v^2}{\Delta^2+\eta^2},
+\qquad
+A_+=
+-\frac{\Delta v^2}{\Delta^2+\eta^2}.
+\]
+
+Dermed
+\[
+\boxed{
+\Sigma_\eta=0,\qquad C_{\mathrm{hist}}=0.
+}
+\]
+
+Men
+\[
+T_{\mathrm{hist}}
+=
+\frac{2\Delta v^2}{\Delta^2+\eta^2}>0.
+\]
+
+\section{Model B: susceptibility og subspace motion er ikke nul}
+
+Susceptibility er
+\[
+\boxed{
+\chi=\frac{2v^2}{\Delta^2}>0.
+}
+\]
+
+Sæt
+\[
+x=\frac{\varepsilon v}{\Delta}.
+\]
+
+Den perturberede Hamiltonian har en eksakt nuleigenvektor
+\[
+\ket{\psi_\varepsilon}
+=
+\frac{(x,1,-x)^T}{\sqrt{1+2x^2}}.
+\]
+
+Projektorafstanden bliver
+\[
+\boxed{
+\Frob{P_\varepsilon-P}^2
+=
+\frac{4x^2}{1+2x^2}>0
+\qquad (x\neq0).
+}
+\]
+
+\begin{gymbox}
+De to historiske energibidrag udligner hinanden perfekt, men måltilstanden
+blander sig stadig med de ydre tilstande. Energetisk/effective cancellation er
+derfor ikke det samme som ingen underrumsbevægelse.
+\end{gymbox}
+
+\section{Det vigtigste negative kontrolresultat}
+
+Model B giver
+\[
+C_{\mathrm{hist}}=0
+\]
+samtidig med
+\[
+\chi>0
+\]
+og
+\[
+\Frob{P_\varepsilon-P}>0.
+\]
+
+Derfor:
+\[
+\boxed{
+\text{historisk cancellation er ikke i sig selv subspace-beskyttelse.}
+}
+\]
+
+\begin{phasebox}
+Dette passer med den bredere læring fra de tidligere syv faser: Soft Spaces
+kan beskrive reproducerbar perturbativ organisation, men det må ikke automatisk
+oversættes til robust computational, sensing- eller dynamisk beskyttelse.
+Phase 5--7 skilte netop struktur fra praktisk nytte.
+\end{phasebox}
+
+\section{Hvorfor et historisk rank-2 mål kræver 4\(\times\)4}
+
+Den oprindelige Phase-2/3-konstruktion arbejdede typisk med et todimensionalt
+målpar. I dimension tre efterlader et rank-2 mål kun én ekstern tilstand.
+
+Med kun ét ikke-nul historisk bidrag gælder automatisk
+\[
+C=1.
+\]
+
+For egentlig cancellation mellem mindst to eksterne bidrag behøver vi derfor
+\[
+\boxed{
+\dim\Hcal\ge4.
+}
+\]
+
+\section{4\(\times\)4 rank-2: minimal ægte målpar-model}
+
+Whitepaperet kræver en 4\(\times\)4-model med rank-2 mål som den første
+egentlige lille Grassmannian-testbed.
+
+Et generelt startpunkt er
+\[
+H=\operatorname{diag}(E_1,E_2,E_3,E_4),
+\]
+med
+\[
+P=\operatorname{diag}(1,1,0,0),
+\qquad
+Q=\operatorname{diag}(0,0,1,1).
+\]
+
+En perturbation kan skrives
+\[
+V=
+\begin{pmatrix}
+V_{PP} & K^\dagger\\
+K & V_{QQ}
+\end{pmatrix},
+\]
+hvor
+\[
+K=
+\begin{pmatrix}
+V_{31}&V_{32}\\
+V_{41}&V_{42}
+\end{pmatrix}.
+\]
+
+\begin{gymbox}
+Nu har vi to målretninger, to eksterne retninger, mulighed for flere
+principalvinkler, flere historiske pathways og ikke-triviel intern
+matrixstruktur i mål-underrummet.
+\end{gymbox}
+
+\section{Projektortangenten i 4\(\times\)4-modellen}
+
+For \(a=1,2\) og \(q=3,4\):
+\[
+B_{qa}=\frac{V_{qa}}{E_a-E_q}.
+\]
+
+Dermed
+\[
+B=
+\begin{pmatrix}
+0 & X^\dagger\\
+X & 0
+\end{pmatrix},
+\qquad
+X_{qa}=\frac{V_{qa}}{E_a-E_q}.
+\]
+
+Tangentnormen er
+\[
+\Frob{B}^2
+=
+2\sum_{a=1}^2\sum_{q=3}^4
+\frac{|V_{qa}|^2}{(E_a-E_q)^2}.
+\]
+
+Dette er den naturlige rank-2 susceptibility-baseline.
+
+\section{Historiske bidrag i 4\(\times\)4-modellen}
+
+For hver ekstern tilstand \(q=3,4\):
+\[
+v_q=
+\begin{pmatrix}
+V_{q1}\\
+V_{q2}
+\end{pmatrix}.
+\]
+
+Det historisk inspirerede bidrag er
+\[
+A_q=r_q\,\overline v_q v_q^T,
+\]
+med den relevante frosne resolventvægt og normalisering, når den præcise
+historiske variant anvendes.
+
+Nu kan
+\[
+A_3+A_4
+\]
+have ikke-triviel cancellation eller reinforcement inde i et 2D-målrum.
+
+\begin{statusbox}
+4\(\times\)4 er den første lille model, hvor både rank-2 projector geometry og
+historisk matrix-path cancellation kan undersøges side om side uden rank-1
+generalisering.
+\end{statusbox}
+
+\section{Hvad 4\(\times\)4 skal teste i G1}
+
+Før vi koder modellen, bør følgende spørgsmål fryses:
+
+\begin{enumerate}[leftmargin=8mm]
+\item Kan vi holde \(\Frob{B}\) eller hele den lokale metric fast og samtidig ændre historisk \(C\)?
+\item Kan historisk \(C\) ændres uden at ændre gapfordelingen?
+\item Kan principal-angle-bevægelsen holdes fast, mens pathway-organisationen ændres?
+\item Hvis ja: ligger forskellen stadig i kendte metric-tværled?
+\item Hvilke symmetrier giver analytisk lave-rank Gram-kerner?
+\end{enumerate}
+
+\begin{warningbox}
+Dette er G1-testspørgsmål, ikke resultater. G0 fryser kun, hvad modellen skal
+bruges til.
+\end{warningbox}
+
+\section{Sammenligning af de gennemregnede situationer}
+
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{p{0.24\textwidth}p{0.21\textwidth}p{0.23\textwidth}p{0.22\textwidth}}
+\toprule
+Situation & Individuel susceptibility & Cancellation & Subspace-bevægelse\\
+\midrule
+\endhead
+2\(\times\)2 &
+Bestemmes af \(v^2/\Delta^2\) &
+Ikke relevant for historisk rank-2 path-\(C\) &
+Ja, bestemt lokalt af \(B\)\\
+3\(\times\)3 A &
+Samme for alle \(\varphi\) &
+Tangentensemble-\(C\) varierer &
+Samme individuelle endelige bevægelse\\
+3\(\times\)3 B &
+Ikke nul &
+Historisk \(C=0\) &
+Ikke nul\\
+\bottomrule
+\end{longtable}
+
+\section{Hvad modellerne allerede udelukker}
+
+\begin{enumerate}[leftmargin=8mm]
+\item En lav tangentensemble-\(C\) betyder ikke lav individuel susceptibility.
+\item En lav historisk \(C\) betyder ikke nul subspace motion.
+\item Samme individuelle susceptibility betyder ikke samme ensembleorganisation.
+\item Forskellig tangentensembleorganisation betyder ikke automatisk information ud over den fulde metric.
+\item En matematisk cancellation er ikke automatisk fysisk beskyttelse.
+\end{enumerate}
+
+\begin{statusbox}
+Vi ved allerede før G1 præcis hvilke påstande de kommende toy-model-tests
+ikke må bruges til.
+\end{statusbox}
+
+\section{Hvad modellerne endnu ikke afgør}
+
+De små G0-modeller afgør endnu ikke:
+
+\begin{itemize}
+\item om en historisk-inspireret rank-2 kernel kan være matematisk uafhængig af fuld projector geometry,
+\item om en sådan forskel findes under fysisk meningsfulde constraints,
+\item om kernel-spectrum giver mere end en alternativ dekomposition,
+\item om en eventuel matematisk forskel senere har predictive eller praktisk værdi.
+\end{itemize}
+
+\section{G1: forventninger før koden skrives}
+
+\subsection{2\(\times\)2 forventninger}
+
+Koden skal reproducere:
+\[
+B(v),
+\qquad
+\Frob{B}^2=2v^2/\Delta^2,
+\qquad
+\chi=v^2/\Delta^2,
+\]
+og den eksakte projektorafstand.
+
+\subsection{3\(\times\)3 model A}
+
+Koden skal reproducere:
+\[
+\chi_\varphi=r^2,
+\qquad
+C=|\cos(\varphi/2)|,
+\qquad
+\kappa_{12}=\cos\varphi,
+\]
+og \(\varphi\)-uafhængig individuel projektorafstand.
+
+\subsection{3\(\times\)3 model B}
+
+Koden skal reproducere:
+\[
+C_{\mathrm{hist}}=0,
+\qquad
+\chi=2v^2/\Delta^2,
+\]
+og
+\[
+\Frob{P_\varepsilon-P}^2
+=
+\frac{4x^2}{1+2x^2}.
+\]
+
+\subsection{4\(\times\)4}
+
+Koden skal først verificere projector identities, principal angles,
+basisinvarians og analytisk beregnelige specialtilfælde, før der søges efter
+nye mønstre.
+
+\section{Numerisk kode skal kontrollere matematikken}
+
+Whitepaperets rækkefølge er:
+\[
+\text{analytisk model}
+\longrightarrow
+\text{regressionstest}
+\longrightarrow
+\text{numerisk generalisering}.
+\]
+
+Ikke:
+\[
+\text{stor sweep}
+\longrightarrow
+\text{interessant plot}
+\longrightarrow
+\text{efterfølgende teori}.
+\]
+
+\begin{gymbox}
+I G1 skal Python i første omgang opføre sig som en avanceret lommeregner, der
+kontrollerer formler, vi allerede kender. Først bagefter må den bruges til at
+udforske tilfælde, som ikke længere kan regnes bekvemt i hånden.
+\end{gymbox}
+
+\section{Historisk grænse: hvad kommer fra Phase 1--7?}
+
+\begin{phasebox}
+Fra de tidligere syv faser importerer vi den frosne historiske
+cancellation/coherence-konstruktion, REAL-vs-NULL som historisk evidens for
+reproducerbar struktur, erfaringen med degenererede grupper fra Phase 3 og
+Phase-7-resultatet, som gør susceptibility til den rigtige baseline for
+subspace-rotation.
+
+Vi importerer ikke en påstand om, at Soft Spaces giver generel computational,
+sensing- eller hardwarefordel. De lavdimensionelle modeller bruges derfor til
+matematisk afklaring, ikke til at genåbne de gamle application claims.
+\end{phasebox}
+
+\section{G0-syntese: fire forskellige spørgsmål}
+
+\[
+\boxed{\text{1. Hvor stor er responsen?}}
+\]
+Dette måles af normer og susceptibility.
+
+\[
+\boxed{\text{2. Hvordan peger responserne relativt til hinanden?}}
+\]
+Dette måles af Gram-/kernel-struktur.
+
+\[
+\boxed{\text{3. Hvordan summerer effektive historiske pathways inde i målrummet?}}
+\]
+Dette er historisk \(A_m\)-cancellation.
+
+\[
+\boxed{\text{4. Hvor meget flytter selve underrummet sig?}}
+\]
+Dette måles af projector tangent og endelige principal angles.
+
+\begin{warningbox}
+De fire spørgsmål er beslægtede, men ikke identiske. En stor del af Soft
+Spaces II handler netop om at undgå at sammenblande dem.
+\end{warningbox}
+
+\section{Hvad kan vi nu sige med høj sikkerhed?}
+
+\begin{enumerate}[leftmargin=8mm]
+\item 2\(\times\)2-modellen verificerer relationen mellem tangent, susceptibility, gap og endelig lokal rotation.
+\item 3\(\times\)3 model A viser, at ens individuelle susceptibilities kan ledsage forskellig ensembleorganisation.
+\item Den samme model viser, at denne tangentorganisation allerede findes i fuld metric-tværled.
+\item 3\(\times\)3 model B viser historisk cancellation med samtidig ikke-nul susceptibility og ikke-nul subspace motion.
+\item Historisk cancellation må derfor ikke fortolkes som automatisk subspace-beskyttelse.
+\item Et historisk rank-2 mål med mindst to eksterne pathways kræver mindst dimension fire.
+\item 4\(\times\)4 rank-2 er derfor den naturlige minimale G1-model for en direkte sammenligning mellem historisk matrix-cancellation og projector geometry.
+\end{enumerate}
+
+\section{Hvad mangler før G0 kan fryses?}
+
+\begin{openbox}
+Efter denne syntese er der kun et mindre antal G0-opgaver tilbage.
+
+Det vigtigste er nu et kort \textbf{G0 closure/freeze-dokument}, som:
+\begin{itemize}
+\item oplister de definitioner, der er frosset,
+\item oplister de resultater, der er bevist,
+\item markerer kandidater, der stadig ikke er valgt som endelig respons,
+\item angiver de præcise G1-regressionstests,
+\item og registrerer stopbetingelserne.
+\end{itemize}
+
+Selve 4\(\times\)4-beregningerne hører derefter hjemme i G1.
+\end{openbox}
+
+\section{Næste dokument}
+
+Det naturlige næste og sandsynligvis afsluttende hoveddokument i denne
+G0-runde er:
+
+\begin{center}
+\path{G0_CLOSURE_AND_FREEZE_v0_1.tex}
+\end{center}
+
+Derefter kan vi oprette:
+
+\begin{center}
+\path{G1_ANALYTIC_MODELS_PREREG.tex}
+\end{center}
+
+og først derefter begynde den egentlige G1-kode.
+
+\section{Kilder og auditgrænse}
+
+\begin{longtable}{p{0.34\textwidth}p{0.52\textwidth}}
+\toprule
+Kilde & Hvad vi bruger den til\\
+\midrule
+\endhead
+
+\path{THEORY_LEDGER_v0_2.md}
+&
+Den eksakte 2\(\times\)2-model, projektortangent, susceptibility,
+principal-angle-relation og eksemplet med samme individuelle følsomhed men
+forskellig ensembleorganisation.
+\\[1mm]
+
+\path{Soft_Spaces_II_G0_Historical_Bridge_and_3x3_v0_3.md}
+&
+De to gennemregnede 3\(\times\)3-modeller: samme susceptibility/forskellig
+tangentorganisation og historisk cancellation med ikke-nul subspace motion.
+\\[1mm]
+
+\path{Soft_Spaces_II_Geometric_and_Continuous_Extensions_White_Paper_v0_2.pdf}
+&
+Kravet om 2\(\times\)2-, 3\(\times\)3- og rank-2 4\(\times\)4-modeller før
+numeriske application tests samt staged stopbetingelserne.
+\\[1mm]
+
+\path{Soft_Spaces_Seven_Phase_Synthesis.pdf}
+&
+Den historiske claim boundary, Phase-2/3-cancellation og Phase-7-broen til
+standard susceptibility og subspace rotation.
+\\[1mm]
+
+\path{G0_RELATION_TO_QUANTUM_METRIC_AND_SUSCEPTIBILITY_v0_1.tex}
+&
+Den allerede etablerede audit af tangent-Gram-strukturen mod den fulde
+projector metric.
+\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+2\(\times\)2- og de to 3\(\times\)3-resultater gengiver allerede gennemregnet
+G0-materiale.
+
+4\(\times\)4-afsnittene i dette dokument er derimod en \textbf{frossen
+modelskabelon og testplan}, ikke et nyt gennemregnet resultat. De egentlige
+4\(\times\)4-resultater skal først produceres i G1.
+\end{warningbox}
+
+\vfill
+\begin{center}
+\small
+Soft Spaces II -- dansk lærings- og forskningsspor\\
+G0 -- lavdimensionel analytisk syntese
+\end{center}
+
+\end{document}

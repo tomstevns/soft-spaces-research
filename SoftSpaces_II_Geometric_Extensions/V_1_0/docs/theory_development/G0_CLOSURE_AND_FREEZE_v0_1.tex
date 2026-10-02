@@ -1,0 +1,847 @@
+
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,mathtools,bm}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit}
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EEF5FB}
+\definecolor{softgreen}{HTML}{ECF7EF}
+\definecolor{softyellow}{HTML}{FFF7D8}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{softgray}{HTML}{F4F5F6}
+\definecolor{darkgray}{HTML}{4E4E4E}
+\newtcolorbox{gymbox}{colback=softblue,colframe=deepblue,title=Forklaring på gymnasieniveau,fonttitle=\bfseries,breakable,enhanced}
+\newtcolorbox{phasebox}{colback=softgray,colframe=darkgray,title=Forbindelse til de tidligere syv faser,fonttitle=\bfseries,breakable,enhanced}
+\newtcolorbox{statusbox}{colback=softgreen,colframe=green!45!black,title=Frosset G0-status,fonttitle=\bfseries,breakable,enhanced}
+\newtcolorbox{warningbox}{colback=softyellow,colframe=orange!70!black,title=Vigtig præcisering,fonttitle=\bfseries,breakable,enhanced}
+\newtcolorbox{openbox}{colback=softred,colframe=red!55!black,title=Ikke lukket - overføres til næste etape,fonttitle=\bfseries,breakable,enhanced}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II - G0}
+\rhead{\small Closure and Freeze v0.1}
+\cfoot{\thepage}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{1.7cm}
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE G0 - Closure and Freeze\par}
+\vspace{0.8cm}
+{\Large Dansk lærings-, audit- og overgangsdokument\par}
+\vfill
+\begin{tcolorbox}[width=0.91\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.}
+Dette dokument afslutter den første G0-runde ved at fryse det matematiske
+grundlag, som nu er tilstrækkeligt afklaret til at gå videre til G1.
+
+Det gør fire ting:
+\begin{enumerate}[leftmargin=8mm]
+\item registrerer hvilke definitioner der er frosset,
+\item registrerer hvilke resultater der er bevist eller analytisk verificeret,
+\item markerer præcist hvad der stadig er kandidat eller åbent,
+\item fastlægger hvad G1 må og ikke må gøre.
+\end{enumerate}
+
+Dokumentet er en \textbf{theory-lock}, ikke en påstand om, at hele Soft
+Spaces II allerede er bevist eller fysisk valideret.
+\end{tcolorbox}
+\vfill
+{\large Arbejdsdokument v0.1\par}
+{\large 2. oktober 2026\par}
+\vspace{0.4cm}
+{\small Status: afsluttende G0-dokument før G1-preregistrering.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+\section{Hvad betyder closure i G0?}
+
+G0 var defineret som \emph{theory lock}. Whitepaperets stopregel var, at
+programmet skulle standse, hvis der ikke fremkom en sammenhængende invariant
+formulering.
+
+Denne formulering findes nu i en tilstrækkeligt sammenhængende form til, at vi
+kan gå videre.
+
+Det betyder ikke, at alle G0-spørgsmål er fuldstændigt udtømt. Det betyder:
+
+\[
+\boxed{
+\text{Vi har nok matematisk struktur til at fryse G1-testene uden metric shopping.}
+}
+\]
+
+\begin{gymbox}
+Tænk på G0 som tegningerne til et hus. Closure betyder ikke, at huset er bygget.
+Det betyder, at vi stopper med at flytte væggene rundt på tegningen, før vi
+begynder at bygge.
+\end{gymbox}
+
+\section{Den frosne arkitektur}
+
+Soft Spaces II arbejder videre med
+\[
+\boxed{
+\mathfrak A=(\Hcal,H,P,\Omega,\mu,\Delta H(\lambda),A(\lambda)).
+}
+\]
+
+\begin{longtable}{p{0.13\textwidth}p{0.30\textwidth}p{0.47\textwidth}}
+\toprule
+Symbol & Frosset betydning & G0-status\\
+\midrule
+\endhead
+\(\Hcal\) & Endeligdimensionalt Hilbert-rum & Frosset som ambient tilstandsrum.\\
+\(H\) & Hermitisk Hamiltonian & Frosset.\\
+\(P\) & Ortogonal spektralprojektor & Frosset som primært subspace-objekt.\\
+\(\Omega\) & Perturbations-/kontrolrum & Arkitektur frosset; konkret G1-model vælges i preregistrering.\\
+\(\mu\) & Endeligt positivt mål på \(\Omega\) & Nødvendig ensemblekomponent; konkret vægtning begrundes før udfald.\\
+\(\Delta H(\lambda)\) & Hermitisk perturbation & Frosset som parameteriseret perturbationsfelt.\\
+\(A(\lambda)\) & Operatorrespons & Ikke frosset som én universel fysisk respons; historisk gren og projektortangentgren holdes adskilt.\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+Den vigtigste G0-disciplin bevares:
+\[
+A(\lambda)
+\]
+må ikke stiltiende identificeres med de historiske \(A_m\).
+Projektortangenten \(B(V)\) er en særskilt kandidatrespons.
+\end{warningbox}
+
+\section{Historisk evidens forbliver låst}
+
+\begin{phasebox}
+Phase 1-7 ændres ikke af Soft Spaces II. Den historiske evidensbase er fortsat:
+reproducerbar REAL-vs-NULL perturbativ struktur i de testede små Hilbert-rum,
+Phase-2/3 cancellation/coherence som historisk kerneobservable, Phase-3
+formalisering og robusthedskontroller, Phase-4 støj/hardware-proxy og fysisk
+Heron-kanaltest med begrænset scope, molekylær transfer uden robust fordel over
+EN2, sensing-tests uden demonstreret transferable advantage og Phase 7, hvor
+standard subspace susceptibility var langt stærkere for den specifikke
+eigenspace-rotation target.
+
+Soft Spaces II er derfor en ny teoriudvidelse, ikke Phase 8 og ikke en
+retroaktiv redning af gamle application claims.
+\end{phasebox}
+
+\section{G0-A: historisk \(A_m\)}
+
+For de auditerede versioner er den historiske kerneform
+\[
+A_m\propto r_m\,\overline v_m v_m^T,
+\]
+med
+\[
+v_m=
+\begin{pmatrix}
+\bra m V\ket k\\
+\bra m V\ket{k+1}
+\end{pmatrix}
+\]
+og
+\[
+r_m=
+\frac{E_{\mathrm{ref}}-E_m}
+{(E_{\mathrm{ref}}-E_m)^2+\eta^2}.
+\]
+
+Operatorisk:
+\[
+\widetilde A_m=r_mPV\ket m\bra mVP.
+\]
+
+\begin{statusbox}
+\textbf{G0-A: substantielt lukket for de auditerede historiske versioner.}
+
+\(A_m\) er et regulariseret, kvadratisk, effektivt bidrag inde i mål-underrummet.
+Det er ikke projektorens førsteordensafledte.
+\end{statusbox}
+
+\begin{warningbox}
+Closure betyder ikke audit af hvert eneste historiske script eller hver
+outputhash. Den gælder den matematiske mekanisme i de konkret auditerede
+versioner.
+\end{warningbox}
+
+\section{G0-B: historisk respons versus projektortangent}
+
+Projektortangenten er
+\[
+B(V)=
+\left.\frac{dP(H+\varepsilon V)}{d\varepsilon}\right|_{\varepsilon=0}.
+\]
+
+I energibasis:
+\[
+B_{qa}=\frac{V_{qa}}{E_a-E_q},
+\qquad a\in P,\ q\in Q.
+\]
+
+\begin{longtable}{p{0.27\textwidth}p{0.31\textwidth}p{0.31\textwidth}}
+\toprule
+Egenskab & Historisk \(A_m\) & Projektortangent \(B(V)\)\\
+\midrule
+\endhead
+Orden i \(V\) & Kvadratisk & Lineær\\
+Operatorblok & \(P\to P\) & \(P\leftrightarrow Q\)\\
+Primært spørgsmål & Effektive pathways i mål & Bevægelse af mål-underrummet\\
+\(V\to -V\) & Samme kvadratiske kerneform & Fortegn skifter\\
+Standardrelation & Effektiv-operator-lignende & Projektorperturbation / susceptibility\\
+\bottomrule
+\end{longtable}
+
+\begin{statusbox}
+\textbf{G0-B: lukket som adskillelse.}
+De to konstruktioner beholdes som to forskellige grene.
+\end{statusbox}
+
+\section{De to frosne analysegrene}
+
+\subsection{Historisk gren}
+\[
+\Sigma_\eta(V)=\sum_m A_m(V)
+\]
+med frosne historiske regulariseringer, grupperinger og normaliseringer
+angivet eksplicit.
+
+\subsection{Projektorgeometrisk gren}
+\[
+B(V)=\left.\frac{dP_\varepsilon}{d\varepsilon}\right|_0
+\]
+med susceptibility, principal angles og full metric som obligatoriske
+baselines.
+
+\begin{warningbox}
+Et resultat i den ene gren må ikke beskrives som et resultat i den anden uden
+en eksplicit afledt bro.
+\end{warningbox}
+
+\section{G0-C: fysisk ensemble \(\Omega,\mu\)}
+
+G0 har fastlagt, at \(\Omega\) er rummet af tilladte perturbationer eller
+kontroller, \(\lambda\in\Omega\) er parameteradressen,
+\(\Delta H(\lambda)\) er den konkrete operator, og \(\mu\) er den fysiske
+eller statistiske vægtning.
+
+Den diskrete historiske sum er et specialtilfælde med atomart/tællemål.
+
+\begin{statusbox}
+\textbf{G0-C: konceptuelt lukket, konkret ensemble ikke universelt frosset.}
+
+Arkitekturen og reglerne for \(\Omega,\mu\) er fastlagt. Det første egentlige
+G1-ensemble skal fryses i
+\path{G1_ANALYTIC_MODELS_PREREG_v0_1.tex}, fordi det er modelspecifikt.
+\end{statusbox}
+
+\section{Frosne sammenfatningsstørrelser}
+
+For en integrabel operatorfamilie:
+\[
+S_\mu=\int_\Omega A(\lambda)\,d\mu(\lambda),
+\]
+\[
+M_\mu=\Frob{S_\mu},
+\]
+\[
+T_\mu=\int_\Omega\Frob{A(\lambda)}\,d\mu(\lambda),
+\]
+og for \(T_\mu>0\),
+\[
+C_\mu=\frac{M_\mu}{T_\mu}.
+\]
+
+\begin{statusbox}
+Når \(C_\mu\) bruges, rapporteres \(M_\mu\), \(T_\mu\) og \(C_\mu\) sammen.
+En høj eller lav \(C_\mu\) må ikke fortolkes isoleret, hvis \(T_\mu\) næsten er nul.
+\end{statusbox}
+
+\section{Frosne grundresultater for \(M,T,C\)}
+
+Ved trekantsuligheden:
+\[
+0\le M_\mu\le T_\mu.
+\]
+
+Hvis \(T_\mu>0\):
+\[
+\boxed{0\le C_\mu\le1.}
+\]
+
+Ved global skalering
+\[
+A(\lambda)\to cA(\lambda)
+\]
+bevares \(C_\mu\), mens \(M_\mu\) og \(T_\mu\) skalerer med \(|c|\).
+
+Ved konstant reskalering af målet
+\[
+d\mu\to b\,d\mu,\qquad b>0,
+\]
+bevares \(C_\mu\), mens \(M_\mu,T_\mu\) skalerer med \(b\).
+
+\section{Gram-kernel og coherence}
+
+Det reelle Frobenius-indreprodukt er
+\[
+(X,Y)=\Ree\Tr(X^\dagger Y).
+\]
+
+Den unormaliserede Gram-kernel er
+\[
+\boxed{
+G(\lambda,\lambda')
+=
+\Ree\Tr[A^\dagger(\lambda)A(\lambda')].
+}
+\]
+
+Den normaliserede kernel er
+\[
+\boxed{
+\kappa(\lambda,\lambda')
+=
+\frac{G(\lambda,\lambda')}
+{\Frob{A(\lambda)}\Frob{A(\lambda')}}.
+}
+\]
+
+\begin{statusbox}
+\(G\) bevarer amplitude + alignment. \(\kappa\) beskriver normaliseret
+orientation. Soft Spaces II fryser begge.
+\end{statusbox}
+
+\section{Kernel-identiteter}
+
+Vi har
+\[
+\boxed{
+M_\mu^2
+=
+\iint G(\lambda,\lambda')
+\,d\mu(\lambda)d\mu(\lambda').
+}
+\]
+
+Med
+\[
+d\nu(\lambda)
+=
+\frac{\Frob{A(\lambda)}}{T_\mu}d\mu(\lambda)
+\]
+får vi
+\[
+\boxed{
+C_\mu^2
+=
+\iint \kappa(\lambda,\lambda')
+\,d\nu(\lambda)d\nu(\lambda').
+}
+\]
+
+\begin{warningbox}
+\(C_\mu^2\) er et amplitudevægtet gennemsnit af \(\kappa\), ikke generelt et
+uvægtet gennemsnit.
+\end{warningbox}
+
+\section{Positivitet og nulrespons}
+
+For reelle \(c_i\):
+\[
+\sum_{ij}c_ic_jG(\lambda_i,\lambda_j)
+=
+\Frob{\sum_i c_iA(\lambda_i)}^2
+\ge0.
+\]
+
+Dermed er \(G\) positiv semidefinit.
+
+Ved \(A(\lambda)=0\) er den geometriske vinkel udefineret. En
+beregningskonvention må bruges, men skal mærkes som konvention.
+
+\section{Invarians}
+
+Ved én fælles ambient unitær transformation
+\[
+A(\lambda)\to UA(\lambda)U^\dagger
+\]
+bevares
+\[
+M,\quad T,\quad C,\quad G,\quad\kappa.
+\]
+
+En intern basisrotation i samme mål-underrum ændrer ikke projektoren \(P\).
+
+En \(\lambda\)-afhængig basis kræver derimod en transportregel, hvis
+operatorer ved forskellige parametre skal sammenlignes.
+
+\section{G0-D: relation til full quantum metric}
+
+For projektortangenten:
+\[
+\Frob{B(V)}^2
+=
+2\sum_{a\in P}\sum_{q\in Q}
+\frac{|V_{qa}|^2}{(E_a-E_q)^2}.
+\]
+
+Dermed
+\[
+\boxed{\Frob{B(V)}^2=2\chi_U(V).}
+\]
+
+For en flerparameterfamilie:
+\[
+g_{\alpha\beta}
+=
+\frac12\Tr[
+(\partial_\alpha P)(\partial_\beta P)
+].
+\]
+
+Hvis \(A=B\), er den lokale Gram-geometri for tangentresponserne direkte
+bestemt af den fulde projektormetrik.
+
+\begin{statusbox}
+\textbf{G0-D: lukket for projektortangentgrenen på lokalt metric-niveau.}
+
+En ny tangentnorm eller lokal tangent-Gram-kernel kan ikke alene hævdes at
+være ny geometri. Den historisk-inspirerede rank-2-grens fulde relation til
+standardgeometrien fortsætter i G1/G2.
+\end{statusbox}
+
+\section{G0-E: stabilitet}
+
+Lad
+\[
+\varepsilon_A
+=
+\int
+\Frob{\widetilde A(\lambda)-A(\lambda)}
+\,d\mu(\lambda).
+\]
+
+Så:
+\[
+\Frob{\widetilde S_\mu-S_\mu}\le\varepsilon_A,
+\]
+\[
+|\widetilde M_\mu-M_\mu|\le\varepsilon_A,
+\]
+\[
+|\widetilde T_\mu-T_\mu|\le\varepsilon_A.
+\]
+
+Hvis
+\[
+T_\mu\ge\tau>\varepsilon_A,
+\]
+så
+\[
+|\widetilde C_\mu-C_\mu|
+\le
+\frac{2\varepsilon_A}{\tau-\varepsilon_A}.
+\]
+
+\begin{statusbox}
+\textbf{G0-E: et minimumssæt af stabilitetsgrænser er etableret og fryses.}
+
+Skarpere Kato/Davis-Kahan-, kernel-spectrum- eller transportbounds er videre
+arbejde, ikke en betingelse for at starte G1.
+\end{statusbox}
+
+\section{G0-F: nulmodeller}
+
+\begin{longtable}{p{0.25\textwidth}p{0.29\textwidth}p{0.36\textwidth}}
+\toprule
+Null/audit & Bevarer & Tester\\
+\midrule
+\endhead
+Gauge-null & Samme projektor/subspace & Basis-/gaugeartefakter.\\
+Parameter-shuffle & Marginal operatorfordeling & Relationen mellem \(\lambda\) og responsen.\\
+Norm-matched orientation-null & Punktvise response-normer & Alignment ud over amplitude.\\
+Susceptibility-matched null & Susceptibility og gapstruktur & Information ud over standard projektorgeometri.\\
+Measure-perturbation audit & Operatorfeltet & Afhængighed af \(\mu\).\\
+\bottomrule
+\end{longtable}
+
+\begin{statusbox}
+\textbf{G0-F: konceptuelt lukket.}
+Konkrete generatorer, tolerancer og seeds fryses i den relevante
+preregistrering før confirmatory kørsler.
+\end{statusbox}
+
+\section{Vigtig shuffle-stopregel}
+
+En permutation af en responsliste med ens vægte ændrer ikke automatisk
+\[
+M,\quad T,\quad C,
+\]
+og bevarer kernel-matricens spectrum under samtidig række-/søjlepermutation.
+
+Derfor:
+\[
+\boxed{
+\text{parameter-shuffle er kun meningsfuld, hvis endpointet bruger parameterplaceringen.}
+}
+\]
+
+\section{Lavdimensionelle analytiske resultater}
+
+\subsection{2\(\times\)2}
+\[
+B(v)=
+\begin{pmatrix}
+0&-v/\Delta\\
+-v/\Delta&0
+\end{pmatrix},
+\qquad
+\Frob{B}^2=2v^2/\Delta^2,
+\qquad
+\chi=v^2/\Delta^2.
+\]
+
+\subsection{3\(\times\)3 model A}
+Med roterende perturbationsretning \(\varphi\) kan individuel susceptibility
+holdes fast, mens
+\[
+C=\left|\cos\frac{\varphi}{2}\right|
+\]
+ændres. Denne forskel ligger dog allerede i den fulde metrics tværled.
+
+\subsection{3\(\times\)3 model B}
+Historisk cancellation kan være perfekt:
+\[
+C_{\mathrm{hist}}=0,
+\]
+samtidig med
+\[
+\chi>0
+\]
+og ikke-nul projektorbevægelse.
+
+\begin{statusbox}
+Disse resultater er nu G1-regression targets. De skal reproduceres af kode;
+de skal ikke genopdages.
+\end{statusbox}
+
+\section{Rank-2 4\(\times\)4 er flyttet til G1}
+
+For et rank-2 mål
+\[
+P=\operatorname{diag}(1,1,0,0)
+\]
+og to eksterne tilstande findes samtidig flere principal angles, to historiske
+eksterne pathways, ikke-triviel \(2\times2\) effective matrix-cancellation og
+fuld rank-2 projector geometry.
+
+\begin{statusbox}
+4\(\times\)4 er ikke et manglende G0-bevis. Det er den første egentlige
+G1-model.
+\end{statusbox}
+
+\section{Hvad er ikke frosset som videnskabeligt resultat?}
+
+Efter G0 må følgende ikke hævdes:
+
+\begin{enumerate}[leftmargin=8mm]
+\item Soft Spaces II har fundet ny fysik.
+\item Kernel-spectrum er en ny fysisk invariant.
+\item Lav \(C\) betyder et beskyttet underrum.
+\item Høj \(C\) betyder robusthed.
+\item Tangent-\(C\) er uafhængig af den fulde quantum metric.
+\item Historisk \(A_m\)-coherence giver ekstra predictive information.
+\item Continuous \(\Omega\) giver i sig selv ny fysisk betydning.
+\item En 4\(\times\)4-model har allerede passeret en orthogonality-test.
+\item Soft Spaces II har computational eller hardware advantage.
+\end{enumerate}
+
+\section{Hvad må G1 nu gøre?}
+
+G1 er:
+\[
+\boxed{\text{Exact toy models}}
+\]
+
+G1 må:
+\begin{itemize}
+\item implementere de frosne G0-definitioner,
+\item verificere eksakte 2\(\times\)2- og 3\(\times\)3-resultater,
+\item implementere rank-2 4\(\times\)4-modellen,
+\item kontrollere principal angles, projectors og metric,
+\item kontrollere historisk cancellation i samme model,
+\item sammenligne med susceptibility og full metric.
+\end{itemize}
+
+G1 må ikke begynde med H4, LiH, IBM-hardware, store random-Pauli sweeps eller
+en ny application-score.
+
+\section{Frosne G1-regressionstests}
+
+\subsection{R1 - 2\(\times\)2 tangent}
+Numerisk \(B\) skal matche den analytiske afledte.
+
+\subsection{R2 - 2\(\times\)2 norm}
+\[
+\Frob{B}^2=2v^2/\Delta^2.
+\]
+
+\subsection{R3 - principalvinkel}
+Numerisk projektorafstand skal matche den eksakte formel.
+
+\subsection{R4 - 3\(\times\)3 rotation}
+\[
+\chi_\varphi=r^2,\qquad
+\kappa_{12}=\cos\varphi,\qquad
+C=|\cos(\varphi/2)|.
+\]
+
+\subsection{R5 - 3\(\times\)3 historisk cancellation}
+\[
+C_{\mathrm{hist}}=0
+\]
+i den symmetriske historiske kontrolmodel, samtidig med ikke-nul
+projektorbevægelse.
+
+\subsection{R6 - gauge}
+Intern frame-rotation må ikke ændre projector-intrinsic outputs.
+
+\subsection{R7 - 4\(\times\)4 baseline}
+Rank-2 projector identities og principal-angle-identiteter skal verificeres,
+før nogen ny Soft-Spaces-feature analyseres.
+
+\section{Frosne stopbetingelser for G1}
+
+G1 skal stoppe eller nedgradere claimet, hvis:
+\begin{enumerate}[leftmargin=8mm]
+\item nye størrelser reducerer trivielt til susceptibility eller full metric,
+\item resultater afhænger af vilkårlig intern basis,
+\item 4\(\times\)4-koden ikke reproducerer analytiske specialtilfælde,
+\item en påstået coherence-effekt forsvinder, når amplitude/gap matches,
+\item en forskel kun kan skabes ved en ikke-fysisk parameterisering,
+\item nye metrics introduceres efter outcomes for at redde et negativt resultat.
+\end{enumerate}
+
+\begin{statusbox}
+Et negativt G1-resultat er tilladt og videnskabeligt meningsfuldt. Det kan
+give en ren closure: den testede gren reducerer til etableret
+perturbationsgeometri.
+\end{statusbox}
+
+\section{Hvad overføres eksplicit til G1/G2?}
+
+\begin{openbox}
+\begin{itemize}
+\item Kan en rank-2 historisk-inspireret operatororganisation ændres, mens
+      full projector metric holdes fast?
+\item Kan det gøres under fysisk meningsfulde constraints?
+\item Kan en susceptibility-matched null bevare gap/normer og stadig ødelægge
+      Soft-Spaces-kernelstruktur?
+\item Findes der en ikke-triviel kernelstruktur, som ikke blot er en spectral
+      decomposition af kendt tangentgeometri?
+\item Kan en sådan matematisk forskel senere give held-out information?
+\end{itemize}
+\end{openbox}
+
+De første tre hører til G1/G2. Det sidste predictive spørgsmål hører først til G3.
+
+\section{Dokumenthierarki efter G0}
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=0.9cm]
+\node[draw,rounded corners,fill=softgray,text width=7.4cm,align=center] (wp)
+{Whitepaper v0.2\\program og claim boundary};
+\node[below=of wp,draw,rounded corners,fill=softgray,text width=7.4cm,align=center] (ledger)
+{THEORY LEDGER v0.2\\formelle definitioner og åbne punkter};
+\node[below=of ledger,draw,rounded corners,fill=softblue,text width=7.4cm,align=center] (dev)
+{G0 theory development\\pædagogiske udledninger og audits};
+\node[below=of dev,draw,rounded corners,fill=softgreen,text width=7.4cm,align=center] (freeze)
+{G0 CLOSURE AND FREEZE v0.1\\theory lock};
+\node[below=of freeze,draw,rounded corners,fill=softyellow,text width=7.4cm,align=center] (g1)
+{G1 ANALYTIC MODELS PREREG\\næste frosne protokol};
+\draw[->,thick] (wp)--(ledger);
+\draw[->,thick] (ledger)--(dev);
+\draw[->,thick] (dev)--(freeze);
+\draw[->,thick] (freeze)--(g1);
+\end{tikzpicture}
+
+\small Figur 1. Dokumentflow fra program til frossen G1-protokol.
+\end{center}
+
+\section{Anbefalet filplacering}
+
+Dette dokument placeres i:
+\begin{center}
+\path{SoftSpaces_II_Geometric_Extensions/V_1_0/docs/theory_development/}
+\end{center}
+
+Den kommende preregistrering placeres i:
+\begin{center}
+\path{SoftSpaces_II_Geometric_Extensions/V_1_0/docs/preregistration/}
+\end{center}
+
+Filnavn:
+\begin{center}
+\path{G1_ANALYTIC_MODELS_PREREG_v0_1.tex}
+\end{center}
+
+\section{Foreslået statusopdatering af Theory Ledger}
+
+\begin{longtable}{p{0.12\textwidth}p{0.25\textwidth}p{0.49\textwidth}}
+\toprule
+ID & Ny status & Bemærkning\\
+\midrule
+\endhead
+G0-A & Substantielt lukket & Historiske \(A_m\) rekonstrueret for auditerede versioner.\\
+G0-B & Lukket som adskillelse & Historisk effektiv operator og projektortangent er to grene.\\
+G0-C & Konceptuelt lukket & Ensemblearkitektur frosset; konkret G1-\(\Omega,\mu\) preregistreres modelspecifikt.\\
+G0-D & Delvist lukket & Tangentens lokale Gram-geometri reducerer til full metric; historisk rank-2 relation fortsætter i G1/G2.\\
+G0-E & Minimum lukket & Basale Lipschitz-/measure-bounds etableret; skarpere bounds er videre arbejde.\\
+G0-F & Konceptuelt lukket & Null-taxonomy frosset; generatorer/tolerancer preregistreres senere.\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+Dette dokument ændrer ikke automatisk
+\path{THEORY_LEDGER_v0_2.md}. En fremtidig
+\path{THEORY_LEDGER_v0_3.md} bør laves som eksplicit ny version.
+\end{warningbox}
+
+\section{G0's samlede videnskabelige konklusion}
+
+\begin{center}
+\begin{tcolorbox}[width=0.92\textwidth,colback=softgreen,colframe=green!45!black]
+Soft Spaces II har nu en sammenhængende operator- og projektorbaseret
+arkitektur med klare ensemble-, kernel-, invarians-, stabilitets- og
+null-model-regler.
+
+Projektortangentens norm og lokale Gram-geometri er allerede forankret i
+standard susceptibility og quantum metric.
+
+Den historiske Soft-Spaces-cancellation er en anden operatororganisation og
+kan ikke identificeres med projektortangenten; samtidig viser analytiske
+kontroller, at cancellation ikke i sig selv betyder subspace-beskyttelse.
+
+Det videnskabelige spørgsmål er derfor nu tilstrækkeligt skarpt til G1:
+kan en rank-2 historisk-inspireret organisation demonstreres som matematisk
+distinkt fra den fulde standardprojektorgeometri under frosne, fysisk
+meningsfulde kontroller?
+\end{tcolorbox}
+\end{center}
+
+\section{Beslutning}
+
+\begin{statusbox}
+\textbf{G0 THEORY LOCK: PASS TIL NÆSTE ETAPE.}
+
+PASS betyder kun:
+\begin{itemize}
+\item arkitekturen er sammenhængende nok til at teste,
+\item de vigtigste invarians- og baselineproblemer er identificeret,
+\item historisk og ny respons er adskilt,
+\item tests og stopbetingelser kan fryses før outcome-producing G1-kode.
+\end{itemize}
+
+Det betyder \textbf{ikke}, at Soft Spaces II har demonstreret ny geometri,
+ny fysik eller nytte.
+\end{statusbox}
+
+\section{Næste dokument}
+
+Det næste dokument bør nu være:
+
+\begin{center}
+\fbox{\texttt{G1\_ANALYTIC\_MODELS\_PREREG\_v0\_1.tex}}
+\end{center}
+
+Det skal være kortere og mere protokolpræget end G0-dokumenterne og fryse:
+\begin{itemize}
+\item 2\(\times\)2-, 3\(\times\)3- og 4\(\times\)4-modeller,
+\item parameterområder,
+\item eksakte regression targets,
+\item primære observabler og baselines,
+\item null-kontroller og tolerancer,
+\item stopbetingelser,
+\item outputfiler og hashes.
+\end{itemize}
+
+Først derefter bør den egentlige G1-kode skrives eller køres confirmatory.
+
+\section{Kilder og auditgrænse}
+
+\begin{longtable}{p{0.34\textwidth}p{0.52\textwidth}}
+\toprule
+Kilde & Rolle i closure-dokumentet\\
+\midrule
+\endhead
+\path{Soft_Spaces_II_Geometric_and_Continuous_Extensions_White_Paper_v0_2.pdf}
+& G0-theory-lock, staged stopbetingelser, repository boundary og G1-filer.\\
+\path{THEORY_LEDGER_v0_2.md}
+& Arkitekturen, definitionerne, G0-A--F, invarians og oprindelige åbne punkter.\\
+\path{Soft_Spaces_Seven_Phase_Synthesis.pdf}
+& Historisk claim boundary og Phase-7-baseline mod susceptibility.\\
+\path{Soft_Spaces_II_G0_Historical_Bridge_and_3x3_v0_3.md}
+& Historisk \(A_m\)-rekonstruktion og 3\(\times\)3-kontrolmodeller.\\
+\path{G0_REKONSTRUKTION_HISTORISK_A_m_v0_1.tex}
+& Pædagogisk rekonstruktion af historisk byggeklods.\\
+\path{G0_A_m_VERSUS_PROJECTOR_TANGENT_v0_1.tex}
+& Adskillelsen mellem historisk effektiv operator og projektortangent.\\
+\path{G0_PHYSICAL_ENSEMBLE_OMEGA_MU_v0_1.tex}
+& Ensemble- og measure-fortolkningen.\\
+\path{G0_GRAM_KERNEL_AND_COHERENCE_v0_1.tex}
+& Gram-kernel, normaliseret coherence og kernel-identiteter.\\
+\path{G0_INVARIANCE_AND_REPARAMETRIZATION_v0_1.tex}
+& Basisinvarians, reparameterisering og measure-reweighting.\\
+\path{G0_STABILITY_BOUNDS_AND_MEASURE_PERTURBATIONS_v0_1.tex}
+& Minimumssættet af stabilitetsgrænser.\\
+\path{G0_NULL_MODELS_AND_IDENTIFIABILITY_v0_1.tex}
+& Null-taxonomy og identifiabilitetsregler.\\
+\path{G0_RELATION_TO_QUANTUM_METRIC_AND_SUSCEPTIBILITY_v0_1.tex}
+& Audit mod susceptibility og full quantum metric.\\
+\path{G0_LOW_DIMENSIONAL_ANALYTIC_SUMMARY_v0_1.tex}
+& 2\(\times\)2/3\(\times\)3-syntese og 4\(\times\)4-G1-skabelon.\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+Dette closure-dokument er en syntese og statusfrysning. Fremtidige ændringer
+skal ske som ny version, ikke ved lydløs overskrivning af denne freeze.
+\end{warningbox}
+
+\vfill
+\begin{center}
+\small
+Soft Spaces II - dansk lærings- og forskningsspor\\
+G0 - Closure and Freeze v0.1
+\end{center}
+
+\end{document}

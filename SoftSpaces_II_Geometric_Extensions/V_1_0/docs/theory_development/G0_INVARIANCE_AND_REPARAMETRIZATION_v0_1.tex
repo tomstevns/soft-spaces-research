@@ -1,0 +1,1382 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Sprog, typografi og sideopsætning ----------
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{microtype}
+
+% ---------- Matematik ----------
+\usepackage{amsmath,amssymb,mathtools,bm}
+
+% ---------- Tabeller og lister ----------
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+
+% ---------- Figurer ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,shapes.geometric}
+
+% ---------- Farver og bokse ----------
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EEF5FB}
+\definecolor{softgreen}{HTML}{ECF7EF}
+\definecolor{softyellow}{HTML}{FFF7D8}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{softgray}{HTML}{F4F5F6}
+\definecolor{darkgray}{HTML}{4E4E4E}
+
+\newtcolorbox{gymbox}{
+  colback=softblue,colframe=deepblue,
+  title=Forklaring på gymnasieniveau,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{phasebox}{
+  colback=softgray,colframe=darkgray,
+  title=Hvordan hænger dette sammen med de tidligere syv faser?,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{statusbox}{
+  colback=softgreen,colframe=green!45!black,
+  title=Status,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{warningbox}{
+  colback=softyellow,colframe=orange!70!black,
+  title=Vigtig præcisering,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{openbox}{
+  colback=softred,colframe=red!55!black,
+  title=Åbent forskningsspørgsmål,fonttitle=\bfseries,
+  breakable,enhanced
+}
+
+% ---------- Navigation ----------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II -- G0}
+\rhead{\small Invarians og reparameterisering}
+\cfoot{\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+
+% ---------- Hjælpekommandoer ----------
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ree}{\operatorname{Re}}
+
+\begin{document}
+
+% =========================================================
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE G0 -- Invarians og reparameterisering\par}
+\vspace{0.8cm}
+{\Large Dansk lærings- og forskningsdokument\par}
+
+\vfill
+
+\begin{tcolorbox}[width=0.90\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.}
+At afklare, hvilke dele af Soft-Spaces-II-arkitekturen der beskriver
+\emph{fysik}, og hvilke der blot afhænger af, hvordan vi vælger koordinater
+eller basis.
+
+Vi undersøger især:
+
+\[
+H\mapsto UHU^\dagger,\qquad
+P\mapsto UPU^\dagger,\qquad
+A(\lambda)\mapsto UA(\lambda)U^\dagger,
+\]
+
+intern basisrotation i mål-underrummet, \(\lambda\)-afhængige basisvalg,
+reparameterisering af \(\Omega\) og fysisk reweighting af målet \(\mu\).
+\end{tcolorbox}
+
+\vfill
+{\large Arbejdsdokument v0.1\par}
+{\large 2. oktober 2026\par}
+\vspace{0.4cm}
+{\small Status: G0 -- matematisk grundlag. Ingen nye empiriske nytteclaims.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =========================================================
+\section{Hvorfor er invarians så vigtig?}
+
+Når vi beskriver et kvantesystem, bruger vi ofte matricer.
+Men en matrix afhænger af den basis, vi har valgt.
+
+Den fysiske tilstand eller det fysiske underrum bør derimod ikke ændre sig,
+bare fordi vi vælger en anden matematisk ``målestok'' eller et andet
+koordinatsystem.
+
+Det centrale spørgsmål er derfor:
+
+\begin{center}
+\emph{Hvilke Soft-Spaces-II-størrelser ændrer sig kun i deres
+repræsentation, og hvilke ændrer deres faktiske værdi?}
+\end{center}
+
+\begin{gymbox}
+Tænk på et kort over Danmark.
+
+Du kan tegne kortet med nord opad eller rotere hele kortet 30 grader.
+Byerne har fået nye koordinater på papiret, men den fysiske afstand mellem
+København og Roskilde er ikke ændret.
+
+En god fysisk størrelse bør på samme måde ikke ændre værdi, blot fordi vi
+roterer hele vores basis på en konsistent måde.
+\end{gymbox}
+
+% =========================================================
+\section{Tre forskellige typer af ændringer}
+
+Det er vigtigt at holde tre forskellige situationer adskilt.
+
+\subsection{Fælles basisændring i hele Hilbert-rummet}
+
+Her ændrer vi kun repræsentationen af hele systemet med én fast unitær
+operator \(U\).
+
+\subsection{Intern basisrotation i mål-underrummet}
+
+Her ændrer vi kun de basisvektorer, vi bruger til at beskrive det samme
+mål-underrum \(P\).
+
+\subsection{Fysisk ændring af ensemblet}
+
+Her ændrer vi faktisk vægtene \(\mu\), perturbationsfamilien eller systemets
+fysiske indhold.
+
+\begin{warningbox}
+De to første kan være rene beskrivelser af den samme fysik.
+
+Den tredje er normalt et \textbf{nyt fysisk eller statistisk problem} og må
+ikke kaldes invarians.
+\end{warningbox}
+
+% =========================================================
+\section{Fælles ambient unitær transformation}
+
+Lad \(U\) være unitær:
+
+\[
+U^\dagger U=UU^\dagger=I.
+\]
+
+Vi transformerer hele arkitekturen konsistent:
+
+\[
+H' = UHU^\dagger,
+\]
+
+\[
+P' = UPU^\dagger,
+\]
+
+\[
+V' = UVU^\dagger,
+\]
+
+og for en kovariant responsoperator
+
+\[
+A'(\lambda)
+=
+UA(\lambda)U^\dagger.
+\]
+
+Dette er en ændring af basis i det omgivende Hilbert-rum.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.6cm]
+\node[draw,rounded corners,fill=softblue,minimum width=3.4cm] (old) {\(H,P,V,A\)};
+\node[right=2.2cm of old,draw,rounded corners,fill=softgreen,minimum width=4.0cm] (new) {\(UHU^\dagger,UPU^\dagger,UVU^\dagger,UAU^\dagger\)};
+\draw[->,very thick] (old)--node[above]{samme \(U\)}(new);
+\node[below=0.6cm of old,text width=3cm,align=center]{én repræsentation};
+\node[below=0.6cm of new,text width=3cm,align=center]{en anden repræsentation};
+\end{tikzpicture}
+
+\small Figur 1. Hele systemet transformeres med samme unitære basisændring.
+\end{center}
+
+% =========================================================
+\section{Hvorfor Frobenius-normen bevares}
+
+For en operator \(X\) er
+
+\[
+\Frob{X}^2
+=
+\Tr(X^\dagger X).
+\]
+
+Efter transformation
+
+\[
+X'=UXU^\dagger
+\]
+
+får vi
+
+\[
+\Frob{X'}^2
+=
+\Tr
+\left[
+(UXU^\dagger)^\dagger
+(UXU^\dagger)
+\right].
+\]
+
+Da
+
+\[
+(UXU^\dagger)^\dagger
+=
+UX^\dagger U^\dagger,
+\]
+
+får vi
+
+\[
+\Frob{X'}^2
+=
+\Tr
+\left[
+UX^\dagger U^\dagger U X U^\dagger
+\right].
+\]
+
+Brug
+
+\[
+U^\dagger U=I
+\]
+
+og cyklisk invarians af trace:
+
+\[
+\Frob{X'}^2
+=
+\Tr(X^\dagger X)
+=
+\Frob{X}^2.
+\]
+
+Altså
+
+\[
+\boxed{
+\Frob{UXU^\dagger}
+=
+\Frob{X}
+}.
+\]
+
+\begin{gymbox}
+En unitær transformation svarer til en rotation eller en kompleks generalisering
+af en rotation.
+
+Rotationer ændrer ikke længder.
+Derfor ændres Frobenius-længden heller ikke.
+\end{gymbox}
+
+% =========================================================
+\section{Det indre produkt bevares også}
+
+For to operatorer \(X\) og \(Y\) bruger vi
+
+\[
+(X,Y)
+=
+\Ree\Tr(X^\dagger Y).
+\]
+
+Efter samme unitære transformation:
+
+\[
+X'=UXU^\dagger,
+\qquad
+Y'=UYU^\dagger.
+\]
+
+Da
+
+\[
+\Ree\Tr[(X')^\dagger Y']
+=
+\Ree\Tr
+\left[
+UX^\dagger YU^\dagger
+\right],
+\]
+
+giver trace-invariansen
+
+\[
+\boxed{
+(X',Y')=(X,Y)
+}.
+\]
+
+Derfor bevares også Gram-kernen:
+
+\[
+\boxed{
+G'(\lambda,\lambda')
+=
+G(\lambda,\lambda')
+}.
+\]
+
+Og når responserne er ikke-nul:
+
+\[
+\boxed{
+\kappa'(\lambda,\lambda')
+=
+\kappa(\lambda,\lambda')
+}.
+\]
+
+% =========================================================
+\section{Hvad sker der med \(M_\mu,T_\mu,C_\mu\)?}
+
+Vi har
+
+\[
+S_\mu
+=
+\int_\Omega A(\lambda)\,d\mu(\lambda).
+\]
+
+Efter en fælles unitær transformation:
+
+\[
+S'_\mu
+=
+\int_\Omega
+UA(\lambda)U^\dagger
+\,d\mu(\lambda).
+\]
+
+Da \(U\) ikke afhænger af \(\lambda\),
+
+\[
+S'_\mu
+=
+U
+\left(
+\int_\Omega A(\lambda)\,d\mu(\lambda)
+\right)
+U^\dagger
+=
+US_\mu U^\dagger.
+\]
+
+Dermed
+
+\[
+M'_\mu
+=
+\Frob{S'_\mu}
+=
+M_\mu.
+\]
+
+Desuden
+
+\[
+T'_\mu
+=
+\int_\Omega
+\Frob{UA(\lambda)U^\dagger}
+\,d\mu
+=
+T_\mu.
+\]
+
+Så
+
+\[
+\boxed{
+M'_\mu=M_\mu,\qquad
+T'_\mu=T_\mu,\qquad
+C'_\mu=C_\mu.
+}
+\]
+
+\begin{statusbox}
+Ved én fælles, fast ambient unitær basisændring bevares
+\[
+M_\mu,\quad T_\mu,\quad C_\mu,\quad G,\quad \kappa.
+\]
+
+Dette er en vigtig minimal invarianskontrol for Soft Spaces II.
+\end{statusbox}
+
+% =========================================================
+\section{Intern basisrotation i mål-underrummet}
+
+Antag at mål-underrummet har rang \(r\) og beskrives med en ortonormal frame
+
+\[
+W=
+\begin{pmatrix}
+\ket{w_1}&\cdots&\ket{w_r}
+\end{pmatrix}.
+\]
+
+Projektoren er
+
+\[
+P=WW^\dagger.
+\]
+
+Vælg nu en unitær \(r\times r\)-matrix \(U_r\) og definér en ny frame
+
+\[
+W'=WU_r.
+\]
+
+Så
+
+\[
+P'
+=
+W'U_r^0(W')^\dagger
+=
+WU_rU_r^\dagger W^\dagger
+=
+WW^\dagger
+=
+P.
+\]
+
+Mere direkte:
+
+\[
+\boxed{
+W\to WU_r
+\quad\Longrightarrow\quad
+P\text{ ændres ikke}.
+}
+\]
+
+\begin{gymbox}
+Forestil dig et todimensionalt bordplan i et tredimensionalt rum.
+
+Du kan tegne to forskellige sæt koordinatakser \emph{inde på selve bordet}.
+Bordplanet er stadig præcis det samme.
+
+Projektoren \(P\) beskriver bordplanet.
+De enkelte basisvektorer i \(W\) er blot koordinatakser på bordet.
+\end{gymbox}
+
+% =========================================================
+\section{Hvorfor projektortangenten er intern-basis-uafhængig}
+
+Projektortangenten er
+
+\[
+B(V)
+=
+\left.
+\frac{dP_\varepsilon}{d\varepsilon}
+\right|_{\varepsilon=0}.
+\]
+
+Da \(P_\varepsilon\) beskriver selve underrummet og ikke en bestemt frame,
+er \(B(V)\) uafhængig af en ren intern basisrotation i mål-underrummet.
+
+Det er en stærk grund til at bruge projektorer i stedet for individuelle
+basisvektorer, når vi ønsker intrinsic subspace geometry.
+
+\begin{phasebox}
+Dette er en direkte videreførelse af et problem, som blev vigtigt i Phase 3.
+
+I de tidligere faser fandtes degenererede eller næsten degenererede
+energirum. Hvis man behandler hver basisvektor i et degenereret rum som fysisk
+unik, kan resultatet afhænge af et vilkårligt basisvalg.
+
+Den identificerede Phase-3-variant grupperede derfor komplette degenererede
+energirum og brugte gruppebidrag som \(K_g^\dagger K_g\).
+Soft Spaces II går et skridt videre ved at gøre projektoren \(P\), ikke en
+arbitrær intern frame, til det primære geometriske objekt.
+\end{phasebox}
+
+% =========================================================
+\section{Hvad med det historiske \(A_m\)?}
+
+For en rank-2 frame kan det historiske bidrag skrives som
+
+\[
+A_m
+=
+r_m\,\overline v_m v_m^T.
+\]
+
+Hvis vi roterer frame-koordinaterne inde i mål-underrummet, ændres matrixen
+\(A_m\) som repræsentation.
+
+Men den tilhørende ambient operator
+
+\[
+\widetilde A_m
+=
+r_m
+PV\ket m\bra m VP
+\]
+
+er defineret direkte med projektoren \(P\) og ændres ikke af, hvilken intern
+frame vi bruger til at skrive dens matrix.
+
+\begin{gymbox}
+Det er forskellen mellem:
+
+\begin{itemize}
+\item selve den fysiske operator i underrummet, og
+\item de tal, vi skriver i en bestemt koordinatbasis for underrummet.
+\end{itemize}
+
+Matrixens enkelte tal kan ændre sig, mens operatorens geometriske indhold er
+det samme.
+\end{gymbox}
+
+% =========================================================
+\section{Hvorfor én fælles basis er anderledes end en \(\lambda\)-afhængig basis}
+
+Indtil nu har vi brugt den samme \(U\) for alle \(\lambda\).
+
+Men antag nu, at vi vælger
+
+\[
+U=U(\lambda),
+\]
+
+så hvert punkt i perturbationsrummet får sin egen basis.
+
+Så transformeres
+
+\[
+A(\lambda)
+\to
+A'(\lambda)
+=
+U(\lambda)
+A(\lambda)
+U^\dagger(\lambda).
+\]
+
+For to forskellige punkter \(\lambda\) og \(\lambda'\) bliver Gram-leddet
+
+\[
+\Tr
+\left[
+(A'(\lambda))^\dagger A'(\lambda')
+\right].
+\]
+
+Her optræder både \(U(\lambda)\) og \(U(\lambda')\).
+
+De kan ikke generelt annulleres.
+
+Derfor gælder ikke automatisk
+
+\[
+G'(\lambda,\lambda')=G(\lambda,\lambda').
+\]
+
+\begin{warningbox}
+Hvis hvert \(\lambda\)-punkt har sin egen bevægelige frame, skal vi først
+definere, hvordan operatorer ved forskellige punkter skal sammenlignes.
+
+Det er et \textbf{transportproblem}, ikke blot en almindelig basisinvarians.
+\end{warningbox}
+
+% =========================================================
+\section{Intuition: hvorfor transport er nødvendig}
+
+Forestil dig, at to observatører står på forskellige steder på Jordens
+overflade.
+
+Hver observatør har sine egne lokale akser: ``nord'', ``øst'' og ``op''.
+
+Hvis de vil sammenligne to pile direkte, må de aftale, hvordan den ene pils
+koordinater transporteres til den andens sted.
+
+På samme måde skal et \(\lambda\)-afhængigt operatorfelt have en regel for
+parallel transport eller en anden fælles identifikation, før parvise vinkler
+kan gives intrinsic betydning.
+
+\begin{gymbox}
+Dette er grunden til, at ``vi vælger bare en ny basis ved hvert punkt'' ikke er
+en uskyldig operation, når vi undersøger en kernel mellem forskellige punkter.
+\end{gymbox}
+
+% =========================================================
+\section{Reparameterisering af perturbationsrummet}
+
+Antag at det samme fysiske punkt kan beskrives med en ny koordinat
+
+\[
+\xi=f(\lambda).
+\]
+
+Dette er en ren ommærkning, hvis \(f\) er en passende invertibel
+koordinattransformation.
+
+Hvis
+
+\[
+\widetilde A(\xi)
+=
+A(f^{-1}(\xi)),
+\]
+
+og målet transformeres som pushforward
+
+\[
+\widetilde\mu
+=
+f_\ast\mu,
+\]
+
+så beskriver vi det samme fysiske ensemble.
+
+Da gælder for en integrabel funktion/operator \(F\)
+
+\[
+\int_{\widetilde\Omega}
+F(\xi)\,d\widetilde\mu(\xi)
+=
+\int_\Omega
+F(f(\lambda))\,d\mu(\lambda).
+\]
+
+For operatorfeltet betyder det
+
+\[
+\int_{\widetilde\Omega}
+\widetilde A(\xi)\,d\widetilde\mu(\xi)
+=
+\int_\Omega
+A(\lambda)\,d\mu(\lambda).
+\]
+
+\begin{statusbox}
+En ren reparameterisering ændrer ikke fysikken, hvis
+\textbf{operatorfelt og mål transformeres sammen}.
+\end{statusbox}
+
+% =========================================================
+\section{Et konkret eksempel: vinkel versus \(x=\cos\theta\)}
+
+Lad
+
+\[
+\theta\in[0,\pi]
+\]
+
+med uniformt vinkelmål
+
+\[
+d\mu(\theta)
+=
+\frac{d\theta}{\pi}.
+\]
+
+Sæt
+
+\[
+x=\cos\theta.
+\]
+
+Da er
+
+\[
+dx=-\sin\theta\,d\theta.
+\]
+
+Derfor er et uniformt mål i \(\theta\) \textbf{ikke} det samme som et uniformt
+mål i \(x\).
+
+Hvis vi blot vælger
+
+\[
+d\widetilde\mu(x)\propto dx,
+\]
+
+har vi ændret ensemblet.
+
+\begin{gymbox}
+Forestil dig punkter jævnt fordelt i vinkel rundt på en halvcirkel.
+
+Når du projicerer dem ned på en vandret akse, ligger punkterne ikke jævnt
+fordelt på aksen.
+
+Derfor er ``uniform'' altid et udsagn om en bestemt parameterisering.
+\end{gymbox}
+
+% =========================================================
+\section{Reparameterisering versus fysisk reweighting}
+
+Ved fysisk reweighting ændrer vi målet til
+
+\[
+d\mu'(\lambda)
+=
+w(\lambda)\,d\mu(\lambda),
+\qquad
+w(\lambda)\ge0.
+\]
+
+Dette er ikke nødvendigvis en koordinatændring.
+
+Nu får vi
+
+\[
+S_{\mu'}
+=
+\int_\Omega
+w(\lambda)A(\lambda)\,d\mu(\lambda),
+\]
+
+og
+
+\[
+T_{\mu'}
+=
+\int_\Omega
+w(\lambda)\Frob{A(\lambda)}\,d\mu(\lambda).
+\]
+
+Hvis \(w\) ikke er konstant, ændres
+
+\[
+C_{\mu'}
+\]
+
+generelt.
+
+\begin{warningbox}
+Fysisk reweighting ændrer, hvilke perturbationer der tæller mest.
+
+Det er derfor normalt et \textbf{nyt ensemble}, ikke blot en ny måde at skrive
+det gamle ensemble på.
+\end{warningbox}
+
+% =========================================================
+\section{Den særlige rolle for konstant reskalering af \(\mu\)}
+
+Hvis
+
+\[
+d\mu'=b\,d\mu,
+\qquad b>0,
+\]
+
+så
+
+\[
+S_{\mu'}=bS_\mu,
+\]
+
+\[
+M_{\mu'}=bM_\mu,
+\]
+
+\[
+T_{\mu'}=bT_\mu.
+\]
+
+Derfor
+
+\[
+\boxed{
+C_{\mu'}=C_\mu.
+}
+\]
+
+Men \(M\) og \(T\) ændres.
+
+\begin{gymbox}
+Hvis alle observationer får præcis samme ekstra vægt, ændrer vi den samlede
+skala, men ikke forholdet mellem ``resultant'' og ``samlet aktivitet''.
+
+Derfor bevares \(C\), men ikke \(M\) og \(T\).
+\end{gymbox}
+
+% =========================================================
+\section{Global reskalering af responsoperatorerne}
+
+Hvis
+
+\[
+A'(\lambda)=cA(\lambda),
+\]
+
+med den samme ikke-nul konstant \(c\) for alle \(\lambda\), gælder
+
+\[
+M'_\mu=|c|M_\mu,
+\qquad
+T'_\mu=|c|T_\mu,
+\]
+
+så
+
+\[
+\boxed{
+C'_\mu=C_\mu.
+}
+\]
+
+For Gram-kernen:
+
+\[
+G'(\lambda,\lambda')
+=
+|c|^2G(\lambda,\lambda'),
+\]
+
+mens
+
+\[
+\boxed{
+\kappa'(\lambda,\lambda')
+=
+\kappa(\lambda,\lambda')
+}.
+\]
+
+\begin{statusbox}
+Dette viser igen forskellen mellem amplitude og organisation:
+
+\[
+G,M,T
+\]
+
+indeholder skala, mens
+
+\[
+\kappa,C
+\]
+
+er normaliserede organisationsmål.
+\end{statusbox}
+
+% =========================================================
+\section{Hvad hvis skalaen afhænger af \(\lambda\)?}
+
+Antag
+
+\[
+A'(\lambda)
+=
+c(\lambda)A(\lambda).
+\]
+
+Hvis \(c(\lambda)>0\), bevarer hvert par sin normaliserede retning:
+
+\[
+\kappa'(\lambda,\lambda')
+=
+\kappa(\lambda,\lambda').
+\]
+
+Men vægtningen i den samlede \(C_\mu\)-konstruktion ændres, fordi større
+\(|c(\lambda)|\) giver større bidrag til \(T_\mu\) og det amplitudevægtede mål.
+
+Hvis \(c(\lambda)\) kan skifte fortegn, kan også \(\kappa\) skifte tegn mellem
+punkter.
+
+\begin{warningbox}
+Lokal reskalering er derfor ikke det samme som én global reskalering.
+
+Det kan ændre den samlede organisation betydeligt.
+\end{warningbox}
+
+% =========================================================
+\section{Gram-kernen under reparameterisering}
+
+Hvis \(\xi=f(\lambda)\) blot er en ommærkning, definerer vi
+
+\[
+\widetilde A(\xi)
+=
+A(f^{-1}(\xi)).
+\]
+
+Så er
+
+\[
+\widetilde G(\xi,\xi')
+=
+G(f^{-1}(\xi),f^{-1}(\xi')).
+\]
+
+Kernelens \emph{talværdier mellem tilsvarende fysiske punkter} er de samme.
+
+Men kernel-integraloperatorens vægtning afhænger samtidig af det transformerede
+mål.
+
+\begin{gymbox}
+Et landkort kan få nye koordinatnavne, men afstanden mellem de samme to byer
+er den samme.
+
+Hvis vi derimod også ændrer, hvor tæt befolkningen er vægtet på kortet, har vi
+ændret et andet fysisk spørgsmål.
+\end{gymbox}
+
+% =========================================================
+\section{Historisk REAL/NULL og basisinvarians}
+
+I det oprindelige Phase-2/3-program var NULL-kontrollen ikke blot en
+koordinatændring af REAL.
+
+NULL bevarede det relevante energispektrum, men erstattede den strukturerede
+egenbasis med en seedet Haar-randomiseret basis.
+
+Det ændrede derfor relationen mellem perturbationsoperatorerne og
+Hamiltonianens egenstruktur.
+
+\begin{phasebox}
+Dette punkt er vigtigt:
+
+Hvis NULL blot havde været
+\[
+H_{\mathrm{NULL}}=U H_{\mathrm{REAL}}U^\dagger
+\]
+\emph{samtidig med}, at alle perturbationer og alle andre fysiske objekter også
+blev transformeret med samme \(U\), ville en intrinsic Soft-Spaces-størrelse
+ikke burde ændre sig.
+
+Den historiske REAL-vs-NULL-test var derimod konstrueret til at ændre den
+relevante basisstruktur i forhold til perturbationerne, mens spektret blev
+matchet.
+
+Det var derfor en reel strukturkontrol, ikke blot et koordinatskift.
+\end{phasebox}
+
+% =========================================================
+\section{Phase 3: hvorfor degenereret grouping er en invariansbeskyttelse}
+
+For en ekstern degenereret gruppe \(g\) med frame \(W_g\) blev der i den
+identificerede Phase-3-variant brugt
+
+\[
+K_g=W_g^\dagger V W_P,
+\]
+
+og
+
+\[
+A_g
+=
+r_gK_g^\dagger K_g.
+\]
+
+Hvis vi roterer den eksterne frame
+
+\[
+W_g\to W_gU_g,
+\]
+
+så bliver
+
+\[
+K_g\to U_g^\dagger K_g.
+\]
+
+Dermed
+
+\[
+K_g^\dagger K_g
+\to
+K_g^\dagger U_gU_g^\dagger K_g
+=
+K_g^\dagger K_g.
+\]
+
+Altså er gruppebidraget invariant.
+
+\begin{gymbox}
+Det er et meget konkret eksempel på, hvorfor man nogle gange bør summere eller
+gruppere et helt degenereret underrum, før man tager en norm.
+
+Ellers kan resultatet afhænge af, hvordan vi tilfældigt har valgt akser inde i
+det samme fysiske underrum.
+\end{gymbox}
+
+% =========================================================
+\section{En kompakt invarians-tabel}
+
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{p{0.32\textwidth}p{0.19\textwidth}p{0.39\textwidth}}
+\toprule
+Transformation & Bevares? & Bemærkning\\
+\midrule
+\endhead
+
+Fælles fast ambient \(U\)
+&
+Ja
+&
+\(M,T,C,G,\kappa\) bevares, når hele familien transformeres konsistent.
+\\
+
+Intern frame-rotation i samme \(P\)
+&
+Ja, for intrinsic projektorobjekter
+&
+\(P\) og projektortangenten er frame-uafhængige.
+\\
+
+\(\lambda\)-afhængig basis \(U(\lambda)\)
+&
+Ikke automatisk
+&
+Parvise sammenligninger kræver transportregel.
+\\
+
+Ren reparameterisering \(\xi=f(\lambda)\)
+&
+Ja
+&
+Kun hvis operatorfelt og mål transformeres sammen.
+\\
+
+Konstant reskalering af \(\mu\)
+&
+\(C,\kappa\): ja
+&
+\(M,T,G\)-integraler skalerer.
+\\
+
+Ikke-konstant reweighting \(w(\lambda)\)
+&
+Generelt nej
+&
+Et nyt fysisk/statistisk ensemble.
+\\
+
+Global \(A\to cA\)
+&
+\(C,\kappa\): ja
+&
+\(M,T,G\) skalerer.
+\\
+
+Lokal \(A\to c(\lambda)A\)
+&
+Ikke generelt
+&
+Ændrer samlet amplitudevægtning; fortegn kan også ændre \(\kappa\).
+\\
+\bottomrule
+\end{longtable}
+
+% =========================================================
+\section{Hvorfor dette er en videnskabelig stop-gate}
+
+Hvis en foreslået Soft-Spaces-II-observabel ændrer sig under en ren,
+konsistent basisændring, er der tre muligheder:
+
+\begin{enumerate}[leftmargin=8mm]
+\item observablen er ikke intrinsic,
+\item der mangler en transport- eller gauge-regel,
+\item basisvalget er faktisk fysisk fikseret og skal begrundes eksplicit.
+\end{enumerate}
+
+\begin{warningbox}
+Vi må ikke kalde en basisafhængig effekt ``ny geometri'', før vi har vist, at
+den ikke blot er et koordinat- eller gauge-artefakt.
+\end{warningbox}
+
+% =========================================================
+\section{Forholdet til quantum metric}
+
+For en projektorfamilie \(P(\theta)\) er en standard lokal metric
+
+\[
+g_{\alpha\beta}
+=
+\frac12
+\Tr
+\left[
+(\partial_\alpha P)(\partial_\beta P)
+\right].
+\]
+
+Denne størrelse er bygget direkte af projektoren og er invariant under interne
+basisrotationer i mål-underrummet.
+
+Derfor er den en naturlig baseline for Soft Spaces II.
+
+\begin{phasebox}
+Phase 7 viste allerede, at en standard perturbationsteoretisk størrelse tæt
+forbundet med projektorbevægelse forklarede den testede underrumsrotation
+meget bedre end den historiske Soft-Spaces-prominence.
+
+Soft Spaces II skal derfor være mindst lige så strengt med gauge- og
+basisinvarians som den etablerede projektorgeometri, den sammenlignes med.
+\end{phasebox}
+
+% =========================================================
+\section{Hvad med en bevægelig frame og holonomi?}
+
+Hvis vi senere vælger en glat frame \(W(\lambda)\) i et degenereret underrum,
+kan en ikke-Abelsk forbindelse defineres som
+
+\[
+\mathcal A_\alpha
+=
+iW^\dagger\partial_\alpha W.
+\]
+
+Denne størrelse ændrer sig under gauge-rotationer af framen, men dens
+transportegenskaber kan organiseres på en konsistent geometrisk måde.
+
+Soft Spaces II-whitepaperet placerer dette som en \emph{senere} mulighed,
+ikke som udgangspunkt.
+
+\begin{warningbox}
+Vi bør ikke introducere holonomi nu for at gøre teorien mere avanceret.
+
+Det er kun relevant, hvis de tidligere G0--G3-trin viser, at transport mellem
+bevægelige frames faktisk er nødvendigt for det fysiske spørgsmål.
+\end{warningbox}
+
+% =========================================================
+\section{Et lille eksempel på ren ommærkning}
+
+Lad
+
+\[
+\Omega=[0,1]
+\]
+
+og
+
+\[
+A(\lambda)=\lambda X
+\]
+
+for en fast operator \(X\).
+
+Vælg ny koordinat
+
+\[
+\xi=\lambda^2.
+\]
+
+Så
+
+\[
+\lambda=\sqrt{\xi}.
+\]
+
+Det samme operatorfelt bliver
+
+\[
+\widetilde A(\xi)=\sqrt{\xi}\,X.
+\]
+
+Hvis det gamle mål var
+
+\[
+d\mu=d\lambda,
+\]
+
+så er
+
+\[
+d\lambda
+=
+\frac{1}{2\sqrt{\xi}}\,d\xi.
+\]
+
+Det korrekte transformerede mål er derfor
+
+\[
+d\widetilde\mu(\xi)
+=
+\frac{1}{2\sqrt{\xi}}\,d\xi.
+\]
+
+Da beskriver de to koordinatsystemer samme ensemble.
+
+Hvis vi i stedet vælger
+
+\[
+d\widetilde\mu=d\xi,
+\]
+
+har vi ændret vægtningen og dermed ensemblet.
+
+% =========================================================
+\section{Hvad skal fryses før confirmatory analyser?}
+
+Før en analyse, hvor invarians er en del af claimet, bør vi eksplicit angive:
+
+\begin{enumerate}[leftmargin=8mm]
+\item hvilken ambient basisændring observablen skal være invariant under,
+\item hvilke interne gauge-rotationer der er tilladte,
+\item om operatorerne lever i én fælles ambient identifikation,
+\item om en \(\lambda\)-afhængig frame kræver transport,
+\item hvordan \(\mu\) transformeres under koordinatskift,
+\item hvilke reweightings der betragtes som nye fysiske ensembler,
+\item hvilke outputstørrelser der må ændre skala,
+\item hvilke outputstørrelser der forventes at være dimensionsløse og
+      invariant.
+\end{enumerate}
+
+\begin{statusbox}
+Disse regler skal skrives ned \textbf{før} resultaterne ses.
+
+Ellers kan man utilsigtet vælge den transformation eller vægtning, der giver
+den pæneste konklusion.
+\end{statusbox}
+
+% =========================================================
+\section{Hvad kan vi nu sige med høj sikkerhed?}
+
+\begin{enumerate}[leftmargin=8mm]
+\item En fælles fast ambient unitær transformation bevarer
+      Frobenius-norm og Frobenius-indreprodukt.
+\item Derfor bevares \(M_\mu,T_\mu,C_\mu,G,\kappa\) under den samme
+      transformation af hele operatorfamilien.
+\item Projektoren \(P\) er invariant under intern frame-rotation
+      \(W\to WU_r\).
+\item Projektortangenten er derfor intern-basis-uafhængig som operator.
+\item En \(\lambda\)-afhængig basis kræver en transportregel, hvis operatorer
+      ved forskellige punkter skal sammenlignes.
+\item En ren reparameterisering bevarer integralerne, hvis mål og operatorfelt
+      transformeres sammen.
+\item Ikke-konstant fysisk reweighting af \(\mu\) ændrer generelt \(C_\mu\).
+\item Global skala af hele operatorfamilien ændrer \(M,T,G\), men ikke
+      \(C,\kappa\).
+\item Phase-3-gruppering af degenererede rum har en konkret
+      basisinvariansfordel.
+\end{enumerate}
+
+% =========================================================
+\section{Hvad er stadig åbent?}
+
+\begin{openbox}
+De vigtigste åbne spørgsmål er:
+
+\begin{itemize}
+\item Skal Soft Spaces II nogensinde sammenligne operatorer i
+      \(\lambda\)-afhængige frames?
+\item Hvis ja, hvilken fysisk transportregel er den rigtige?
+\item Hvilke af de historiske \(A_m\)-baserede størrelser kan formuleres helt
+      projector-invariant i general rank?
+\item Hvor stabile er \(M,T,C,G,\kappa\) under små perturbationer af
+      operatorfeltet og af målet \(\mu\)?
+\end{itemize}
+
+Det sidste spørgsmål leder direkte til næste G0-dokument.
+\end{openbox}
+
+% =========================================================
+\section{Næste dokument}
+
+Det naturlige næste dokument er:
+
+\begin{center}
+\path{G0_STABILITY_BOUNDS_AND_MEASURE_PERTURBATIONS_v0_1.tex}
+\end{center}
+
+Det bør gennemgå:
+
+\begin{itemize}
+\item trekantsulighed og simple Lipschitz-grænser,
+\item stabilitet af \(M_\mu\) og \(T_\mu\),
+\item hvorfor \(C_\mu\) kan blive ustabil, når \(T_\mu\) er lille,
+\item perturbationer af \(\mu\),
+\item forskellen mellem matematisk stabilitet og fysisk robusthed,
+\item konkrete numeriske eksempler med små ændringer.
+\end{itemize}
+
+% =========================================================
+\section{Kilder og auditgrænse}
+
+Dette dokument bygger på de allerede frosne projektkilder:
+
+\begin{longtable}{p{0.34\textwidth}p{0.52\textwidth}}
+\toprule
+Kilde & Hvad vi bruger den til\\
+\midrule
+\endhead
+
+\path{THEORY_LEDGER_v0_2.md}
+&
+Ambient unitær covariance, intern basisinvarians, behovet for transport ved
+\(\lambda\)-afhængige basisvalg, reparameterisering og fysisk reweighting af
+\(\mu\).
+\\[1mm]
+
+\path{Soft_Spaces_II_Geometric_and_Continuous_Extensions_White_Paper_v0_2.pdf}
+&
+Projektor/Grassmannian-formuleringen, gauge-krav, measure dependence,
+reparameteriseringskrav og den senere mulighed for geometric transport.
+\\[1mm]
+
+\path{Soft_Spaces_Seven_Phase_Synthesis.pdf}
+&
+Historisk REAL-vs-NULL-definition og Phase-7-broen til standard
+subspace-susceptibility.
+\\[1mm]
+
+\path{Soft_Spaces_II_G0_Historical_Bridge_and_3x3_v0_3.md}
+&
+Den konkrete Phase-3-gruppering af degenererede energirum og dens
+basisinvariansmæssige betydning.
+\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+De pædagogiske kort-, bordplan- og Jord-analogier er forklaringsværktøjer.
+De erstatter ikke de matematiske invariansudsagn.
+
+Henvisninger til Phase 1--7 beskriver det historisk afsluttede program.
+Ingen gamle definitioner, tærskler eller konklusioner ændres her.
+\end{warningbox}
+
+\vfill
+\begin{center}
+\small
+Soft Spaces II -- dansk lærings- og forskningsspor\\
+G0 -- matematisk grundlag
+\end{center}
+
+\end{document}

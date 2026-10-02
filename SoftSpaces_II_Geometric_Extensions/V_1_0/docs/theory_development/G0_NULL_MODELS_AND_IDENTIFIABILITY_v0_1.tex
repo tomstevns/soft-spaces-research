@@ -1,0 +1,1090 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Sprog, typografi og sideopsætning ----------
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{microtype}
+
+% ---------- Matematik ----------
+\usepackage{amsmath,amssymb,mathtools,bm}
+
+% ---------- Tabeller og lister ----------
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+
+% ---------- Figurer ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,shapes.geometric}
+
+% ---------- Farver og bokse ----------
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EEF5FB}
+\definecolor{softgreen}{HTML}{ECF7EF}
+\definecolor{softyellow}{HTML}{FFF7D8}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{softgray}{HTML}{F4F5F6}
+\definecolor{darkgray}{HTML}{4E4E4E}
+
+\newtcolorbox{gymbox}{
+  colback=softblue,colframe=deepblue,
+  title=Forklaring på gymnasieniveau,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{phasebox}{
+  colback=softgray,colframe=darkgray,
+  title=Hvordan hænger dette sammen med de tidligere syv faser?,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{statusbox}{
+  colback=softgreen,colframe=green!45!black,
+  title=Status,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{warningbox}{
+  colback=softyellow,colframe=orange!70!black,
+  title=Vigtig præcisering,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{openbox}{
+  colback=softred,colframe=red!55!black,
+  title=Åbent forskningsspørgsmål,fonttitle=\bfseries,
+  breakable,enhanced
+}
+
+% ---------- Navigation ----------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II -- G0}
+\rhead{\small Nulmodeller og identifiabilitet}
+\cfoot{\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+
+% ---------- Hjælpekommandoer ----------
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ree}{\operatorname{Re}}
+
+\begin{document}
+
+% =========================================================
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE G0 -- Nulmodeller og identifiabilitet\par}
+\vspace{0.8cm}
+{\Large Dansk lærings- og forskningsdokument\par}
+
+\vfill
+
+\begin{tcolorbox}[width=0.91\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.}
+At præcisere, hvad en nulmodel skal ødelægge, hvad den skal bevare, og hvilket
+videnskabeligt spørgsmål den derfor faktisk tester.
+
+Dokumentet tager udgangspunkt i de nulmodeller, der allerede er foreslået i
+Soft Spaces II-whitepaperet:
+\begin{itemize}
+\item gauge-null,
+\item parameter-shuffle-null,
+\item norm-matched orientation-null,
+\item susceptibility-matched null,
+\item measure-perturbation audit.
+\end{itemize}
+
+Derudover forklarer dokumentet begrebet \emph{identifiabilitet}: hvornår en
+observeret Soft-Spaces-II-struktur kan tilskrives den egenskab, vi tror vi
+tester, frem for en bevaret eller skjult konfunderende struktur.
+\end{tcolorbox}
+
+\vfill
+{\large Arbejdsdokument v0.1\par}
+{\large 2. oktober 2026\par}
+\vspace{0.4cm}
+{\small Status: G0 -- matematisk grundlag. Ingen nye empiriske nytteclaims.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =========================================================
+\section{Hvad er en nulmodel?}
+
+En nulmodel er ikke blot ``noget tilfældigt''.
+
+En god nulmodel konstrueres, så den:
+
+\begin{enumerate}[leftmargin=8mm]
+\item \textbf{bevarer} bestemte egenskaber,
+\item \textbf{ødelægger} en bestemt struktur,
+\item og dermed tester, om vores observerede signal afhænger af netop den
+      struktur.
+\end{enumerate}
+
+\begin{gymbox}
+Forestil dig, at du vil vide, om en bestemt melodi skyldes rækkefølgen af tonerne
+eller blot hvilke toner der indgår.
+
+En mulig nulmodel kunne bevare alle tonerne, men blande deres rækkefølge.
+
+Hvis melodien forsvinder, var rækkefølgen vigtig.
+Hvis den ikke forsvinder, testede du måske ikke det rigtige.
+\end{gymbox}
+
+% =========================================================
+\section{Hvorfor identifiabilitet er lige så vigtig som stabilitet}
+
+I det foregående dokument undersøgte vi stabilitet:
+ændrer resultatet sig kun lidt, når input ændres lidt?
+
+Identifiabilitet spørger noget andet:
+
+\begin{center}
+\emph{Hvis vi ser en bestemt struktur, kan vi så identificere, hvilken fysisk
+eller geometrisk egenskab der faktisk producerede den?}
+\end{center}
+
+En størrelse kan være meget stabil og stadig være ikke-identificerbar.
+
+For eksempel kan to forskellige mekanismer give samme \(C_\mu\), samme
+kernel-spektrum eller samme susceptibility.
+
+\begin{warningbox}
+Stabilitet siger:
+\[
+\text{``resultatet ændrer sig ikke voldsomt.''}
+\]
+
+Identifiabilitet siger:
+\[
+\text{``resultatet kan knyttes til den mekanisme, vi påstår at teste.''}
+\]
+
+Det er to forskellige krav.
+\end{warningbox}
+
+% =========================================================
+\section{Det centrale designprincip: bevar én ting, ødelæg én anden}
+
+For hver nulmodel bør vi skrive en lille kontrakt:
+
+\[
+\boxed{
+\text{Bevarer: } X
+\qquad
+\text{Ødelægger: } Y
+\qquad
+\text{Tester: } Z
+}
+\]
+
+Hvis vi ikke kan udfylde alle tre felter klart, er nulmodellen sandsynligvis
+for uklar til en confirmatory test.
+
+\begin{statusbox}
+Dette er den konkrete G0-F-opgave i Theory Ledger:
+\textbf{præcisér hvilket objekt hver nulmodel ændrer eller bevarer.}
+\end{statusbox}
+
+% =========================================================
+\section{Nulmodel 1: gauge-null}
+
+Whitepaperets første foreslåede nulmodel er en \textbf{gauge-null}:
+
+\begin{center}
+rotér basis inde i det samme projektor-underrum.
+\end{center}
+
+Hvis \(W\) er en frame for mål-underrummet og
+
+\[
+W\to WU_r,
+\]
+
+med unitær \(U_r\), så er projektoren
+
+\[
+P=WW^\dagger
+\]
+
+uændret.
+
+En intrinsic observable bør derfor også være uændret.
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=2cm]
+\node[draw,rounded corners,fill=softblue,minimum width=3.0cm] (a) {Frame \(W\)};
+\node[right=2.0cm of a,draw,rounded corners,fill=softgreen,minimum width=3.0cm] (b) {Frame \(WU_r\)};
+\draw[->,thick] (a)--node[above]{intern rotation}(b);
+\node[below=0.8cm of a] {\(P=WW^\dagger\)};
+\node[below=0.8cm of b] {\(P=WU_rU_r^\dagger W^\dagger\)};
+\node[below=1.55cm of $(a)!0.5!(b)$] {\(\Rightarrow\) samme fysiske underrum};
+\end{tikzpicture}
+
+\small Figur 1. Gauge-null ændrer basisrepræsentationen, ikke selve underrummet.
+\end{center}
+
+\subsection{Hvad bevarer den?}
+
+Gauge-null bevarer blandt andet:
+
+\[
+P,
+\]
+
+projektorens rang, mål-underrummet og alle intrinsic projektorbaserede
+afstande.
+
+\subsection{Hvad ødelægger den?}
+
+Den ændrer koordinatrepræsentationen inde i underrummet.
+
+\subsection{Hvad tester den?}
+
+Den tester, om vores observable er afhængig af et vilkårligt internt basisvalg.
+
+\begin{warningbox}
+Gauge-null er egentlig mere en \textbf{invarianskontrol} end en statistisk
+nulmodel.
+
+Hvis en påstået intrinsic observable ændrer sig her, er problemet
+repræsentationsafhængighed, ikke mangel på statistisk signifikans.
+\end{warningbox}
+
+% =========================================================
+\section{Historisk forbindelse: Phase 3 og degenererede rum}
+
+\begin{phasebox}
+I det historiske Phase-3-arbejde blev degenererede energitilstande i en
+identificeret variant behandlet som komplette energigrupper.
+
+Det var vigtigt, fordi en individuel basisvektor inde i et degenereret rum
+ikke er fysisk privilegeret.
+
+Et gruppebidrag af typen
+\[
+K_g^\dagger K_g
+\]
+bevares under intern unitær rotation af den degenererede gruppe.
+
+Gauge-null i Soft Spaces II gør dette princip eksplicit:
+vi skal kunne skelne fysisk underrumsstruktur fra artefakter af et vilkårligt
+basisvalg.
+\end{phasebox}
+
+% =========================================================
+\section{Nulmodel 2: parameter-shuffle-null}
+
+Whitepaperet foreslår en parameter-shuffle-null, som skal ødelægge den lokale
+forbindelse
+
+\[
+\lambda
+\longleftrightarrow
+A(\lambda),
+\]
+
+mens den marginale fordeling af operatorresponser bevares.
+
+Diskret kan vi have punkter
+
+\[
+\lambda_1,\ldots,\lambda_N
+\]
+
+med responser
+
+\[
+A_1,\ldots,A_N.
+\]
+
+En permutation \(\pi\) danner
+
+\[
+A_{\mathrm{shuffle}}(\lambda_i)
+=
+A_{\pi(i)}.
+\]
+
+\subsection{Hvad bevarer den?}
+
+Hvis vægtene er ens, bevares selve multiset'et
+
+\[
+\{A_1,\ldots,A_N\}.
+\]
+
+Derfor bevares automatisk mange globale størrelser, blandt andet
+
+\[
+M,\qquad T,\qquad C.
+\]
+
+Gram-matricen ændres kun ved samtidig permutation af rækker og søjler, så dens
+eigenvalues bevares også.
+
+\subsection{Hvad ødelægger den?}
+
+Den ødelægger relationen mellem parameterplacering og operatorrespons.
+
+\subsection{Hvad tester den?}
+
+Den kan teste:
+
+\begin{itemize}
+\item lokal glathed,
+\item naboorganisation,
+\item parameterafhængige kernel-mønstre,
+\item geometrisk placering af kernel-eigenfunctions.
+\end{itemize}
+
+\begin{warningbox}
+Theory Ledger understreger dette meget eksplicit:
+
+En ren permutation med ens vægte er \textbf{ikke automatisk en nulmodel for
+global cancellation \(C\)}.
+
+Hvis \(C\) ikke bruger parameteretiketterne, kan en shuffle ikke ændre \(C\).
+\end{warningbox}
+
+% =========================================================
+\section{Et konkret shuffle-eksempel}
+
+Antag
+
+\[
+A_1=B,\qquad A_2=B,\qquad A_3=-B,\qquad A_4=-B.
+\]
+
+Med ens vægte er
+
+\[
+\sum_i A_i=0,
+\]
+
+så
+
+\[
+C=0.
+\]
+
+Hvis vi permuterer rækkefølgen til
+
+\[
+B,-B,B,-B,
+\]
+
+er summen stadig nul.
+
+Så:
+
+\[
+C_{\mathrm{før}}=C_{\mathrm{efter}}=0.
+\]
+
+Men hvis \(\lambda_i\) ligger på en fysisk linje, har naboorganisationen ændret
+sig.
+
+\begin{gymbox}
+Det svarer til fire kort på et bord.
+
+Hvis du kun spørger, hvilke fire kort du har, betyder rækkefølgen intet.
+
+Hvis du spørger, om røde kort ligger ved siden af røde kort, er rækkefølgen
+pludselig afgørende.
+\end{gymbox}
+
+% =========================================================
+\section{Nulmodel 3: norm-matched orientation-null}
+
+Whitepaperet foreslår at bevare
+
+\[
+\Frob{A(\lambda)}
+\]
+
+men randomisere operatorretningen.
+
+Skriv
+
+\[
+A(\lambda)
+=
+a(\lambda)\,U_A(\lambda),
+\]
+
+hvor
+
+\[
+a(\lambda)=\Frob{A(\lambda)}
+\]
+
+og
+
+\[
+\Frob{U_A(\lambda)}=1.
+\]
+
+En norm-matched orientation-null konstruerer
+
+\[
+A_{\mathrm{null}}(\lambda)
+=
+a(\lambda)\,\widetilde U(\lambda),
+\]
+
+hvor \(\widetilde U(\lambda)\) er randomiseret efter en på forhånd specificeret
+regel.
+
+\subsection{Hvad bevarer den?}
+
+Den bevarer punktvis amplitude:
+
+\[
+\Frob{A_{\mathrm{null}}(\lambda)}
+=
+\Frob{A(\lambda)}.
+\]
+
+Dermed bevares også
+
+\[
+T_\mu
+\]
+
+for samme mål \(\mu\).
+
+\subsection{Hvad ødelægger den?}
+
+Den ødelægger den oprindelige operatoralignment.
+
+\subsection{Hvad tester den?}
+
+Den tester, om et observeret coherence-signal skyldes \textbf{retning} frem for
+blot responsstyrke.
+
+\begin{gymbox}
+Forestil dig en samling pile, hvor hver pil beholder sin længde, men får en ny
+tilfældig retning.
+
+Så har vi bevaret ``hvor meget respons'', men ødelagt ``hvordan responserne
+peger i forhold til hinanden''.
+\end{gymbox}
+
+% =========================================================
+\section{En vigtig designbeslutning: hvilket operatorrum randomiserer vi i?}
+
+``Randomiser retningen'' er ikke i sig selv en fuld matematisk definition.
+
+Vi skal beslutte:
+
+\begin{itemize}
+\item skal operatoren forblive Hermitisk?
+\item skal den forblive i en bestemt blokstruktur?
+\item skal den bevare trace?
+\item skal den bevare rank?
+\item skal den bevare symmetrier?
+\item skal den komme fra en fysisk mulig perturbation?
+\end{itemize}
+
+\begin{warningbox}
+Hvis nulmodellen randomiserer ind i et meget større operatorrum end det fysisk
+tilladte, kan forskellen blive triviel.
+
+Så tester vi ikke ``coherence versus ingen coherence'', men snarere
+``fysisk struktureret operator versus urealistisk tilfældig matrix''.
+\end{warningbox}
+
+% =========================================================
+\section{Nulmodel 4: susceptibility-matched null}
+
+Whitepaperets mest direkte baseline mod Phase 7 er en
+\textbf{susceptibility-matched null}.
+
+Her forsøger vi at matche standardstørrelser som
+
+\[
+\chi
+\]
+
+og spektralgapfordelingen, mens vi ændrer den Soft-Spaces-relaterede
+operatoralignment.
+
+For projektortangenten gælder skematisk
+
+\[
+\Frob{B(V)}^2
+=
+2\chi.
+\]
+
+Hvis to ensembler har samme individuelle tangentnormer, men forskellige
+parvise orienteringer, kan vi spørge, om Soft-Spaces-kernen stadig adskiller
+dem.
+
+\subsection{Hvad bevarer den?}
+
+Ideelt:
+
+\begin{itemize}
+\item susceptibility-distribution,
+\item gap-distribution,
+\item eventuelt individuelle response-normer.
+\end{itemize}
+
+\subsection{Hvad ødelægger den?}
+
+Den skal ændre den parvise alignment-struktur uden at ændre de matchede
+standardbaselines.
+
+\subsection{Hvad tester den?}
+
+Den tester, om Soft-Spaces-II-strukturen indeholder information ud over
+konventionel projektorfølsomhed.
+
+\begin{phasebox}
+Dette er direkte motiveret af Phase 7.
+
+I Phase 7 viste standard subspace-susceptibilitet sig at være en stærk
+predictor for endelig underrumsrotation. Den historiske Soft-Spaces-prominence
+gav ikke positiv ekstra out-of-sample forklaringskraft i det testede benchmark.
+
+Derfor er det ikke nok i Soft Spaces II at vise, at en ny kernel varierer.
+Vi skal vise, at den varierer på en måde, som ikke blot følger af den samme
+susceptibility- eller gapstruktur.
+\end{phasebox}
+
+% =========================================================
+\section{Det simple \(B,B\) versus \(B,-B\)-eksempel}
+
+Theory Ledger indeholder allerede et vigtigt kontrol-eksempel.
+
+Familie 1:
+
+\[
+B,\quad B.
+\]
+
+Familie 2:
+
+\[
+B,\quad -B.
+\]
+
+Hver individuel perturbation har samme susceptibility, fordi
+
+\[
+\Frob{B}^2
+=
+\Frob{-B}^2.
+\]
+
+Men
+
+\[
+C_+=1,
+\qquad
+C_-=0.
+\]
+
+Det viser, at individuelle response-normer alene ikke bestemmer den samlede
+cancellation.
+
+\begin{warningbox}
+Men eksemplet beviser \textbf{ikke} uafhængighed af den fulde quantum metric.
+
+Hvis de to perturbationsretninger indgår i et flerparameterproblem, indeholder
+den fulde metric også tværled, som kan kode deres relative orientering.
+
+Dette er derfor et pædagogisk separations-eksempel, ikke et novelty-bevis.
+\end{warningbox}
+
+% =========================================================
+\section{Nulmodel 5: measure-perturbation audit}
+
+Whitepaperet foreslår også en measure-perturbation audit.
+
+Her ændrer vi
+
+\[
+\mu
+\]
+
+inden for en på forhånd fastlagt fysisk plausibel familie.
+
+Eksempel:
+
+\[
+d\mu_\alpha(\lambda)
+=
+w_\alpha(\lambda)d\mu_0(\lambda),
+\]
+
+hvor \(\alpha\) ligger i et preregistreret interval.
+
+\subsection{Hvad bevarer den?}
+
+Operatorfeltet
+
+\[
+A(\lambda)
+\]
+
+kan holdes helt fast.
+
+\subsection{Hvad ændrer den?}
+
+Den relative vægt mellem forskellige perturbationsregioner.
+
+\subsection{Hvad tester den?}
+
+Den tester, hvor stærkt konklusionen afhænger af det valgte ensemblemål.
+
+\begin{warningbox}
+Dette er egentlig en \textbf{audit} snarere end en klassisk null.
+
+Formålet er ikke nødvendigvis at få signalet til at forsvinde.
+Formålet er at dokumentere measure dependence uden at vælge den vægtning, der
+ser bedst ud efterfølgende.
+\end{warningbox}
+
+% =========================================================
+\section{En samlet oversigt over de fem source-baserede nulls}
+
+\renewcommand{\arraystretch}{1.35}
+\begin{longtable}{p{0.22\textwidth}p{0.24\textwidth}p{0.25\textwidth}p{0.20\textwidth}}
+\toprule
+Null/audit & Bevarer & Ødelægger/ændrer & Tester\\
+\midrule
+\endhead
+
+Gauge-null
+&
+Projektor, fysisk underrum
+&
+Intern frame
+&
+Gauge-/basisinvarians
+\\
+
+Parameter-shuffle
+&
+Marginal responsfordeling
+&
+\(\lambda\)-respons-relation
+&
+Parameterorganisation
+\\
+
+Norm-matched orientation
+&
+\(\|A(\lambda)\|_F\)
+&
+Operatorretning
+&
+Coherence ud over amplitude
+\\
+
+Susceptibility-matched
+&
+Susceptibility og gapstruktur
+&
+Alignment, hvis muligt
+&
+Information ud over standard geometri
+\\
+
+Measure perturbation
+&
+Operatorfeltet
+&
+Vægtningen \(\mu\)
+&
+Measure dependence
+\\
+\bottomrule
+\end{longtable}
+
+% =========================================================
+\section{Identifiabilitet som en ``kontrastkontrakt''}
+
+For en kandidatfeature \(F\) kan vi tænke identifiabilitet som:
+
+\[
+F_{\mathrm{REAL}}
+\neq
+F_{\mathrm{NULL}}
+\]
+
+under en nulmodel, der har bevaret alle de vigtigste kendte forklaringer og kun
+ødelagt den hypothese, vi vil teste.
+
+Det er idealet.
+
+I praksis er dette svært, fordi nulmodeller sjældent ændrer præcis én ting.
+
+\begin{gymbox}
+Hvis du vil undersøge, om sukker gør en kage sød, nytter det ikke at lave en
+kontrolkage, hvor du både fjerner sukker, smør og vanilje.
+
+Så ved du ikke, hvilken ændring der forklarede forskellen.
+
+En god nulmodel prøver at ændre så lidt som muligt.
+\end{gymbox}
+
+% =========================================================
+\section{Identifiabilitetsniveauer}
+
+Det er nyttigt at skelne mellem mindst fire niveauer.
+
+\subsection{Niveau 1: repræsentations-identifiabilitet}
+
+Er signalet uafhængigt af basis/gauge?
+
+Hvis nej, er det måske et repræsentationsartefakt.
+
+\subsection{Niveau 2: amplitude-identifiabilitet}
+
+Består signalet, når response-normerne matches?
+
+Hvis nej, var ``coherence'' måske blot en konsekvens af amplitude.
+
+\subsection{Niveau 3: standard-geometri-identifiabilitet}
+
+Består signalet, når susceptibility, gap og fuld projektormetrik kontrolleres?
+
+Hvis nej, er det måske blot en omformulering af kendt geometri.
+
+\subsection{Niveau 4: fysisk transfer-identifiabilitet}
+
+Består effekten i mindst to fysisk forskellige Hamiltonianfamilier uden
+retuning?
+
+Dette sidste niveau hører først hjemme senere i programmet.
+
+% =========================================================
+\section{Hvorfor global \(C\) ikke kan identificere parameterorganisation}
+
+Vi har
+
+\[
+C_\mu
+=
+\frac{
+\Frob{\int A(\lambda)d\mu(\lambda)}
+}{
+\int\Frob{A(\lambda)}d\mu(\lambda)
+}.
+\]
+
+Denne størrelse bruger operatorerne og vægtene, men ikke nødvendigvis den
+topologiske eller geometriske naborelation mellem parametrene.
+
+Derfor kan to helt forskellige parameterarrangementer have samme \(C_\mu\).
+
+\begin{statusbox}
+Hvis vi vil teste lokal eller kontinuerlig organisation i \(\Omega\), skal vi
+bruge et objekt, der faktisk indeholder \(\lambda\)-relationen:
+
+for eksempel lokal kernelstruktur, derivatives, neighborhoods eller
+kernel-eigenfunctions som funktioner af parameteren.
+\end{statusbox}
+
+% =========================================================
+\section{Hvorfor kernel-spectrum alene heller ikke identificerer alt}
+
+Som tidligere vist kan
+
+\[
+K_+
+=
+\begin{pmatrix}
+1&1\\
+1&1
+\end{pmatrix}
+\]
+
+og
+
+\[
+K_-
+=
+\begin{pmatrix}
+1&-1\\
+-1&1
+\end{pmatrix}
+\]
+
+have samme eigenvalues
+
+\[
+\{2,0\}.
+\]
+
+Men deres eigenvectors er forskellige.
+
+Derfor kan kernel-spectrum alene miste information om:
+
+\begin{itemize}
+\item fortegnsstruktur,
+\item parameterlokalisering,
+\item eigenfunction-organisation,
+\item relation til \(\mu\).
+\end{itemize}
+
+\begin{warningbox}
+``Samme spektrum'' betyder ikke automatisk ``samme fysiske struktur''.
+\end{warningbox}
+
+% =========================================================
+\section{Forslag: bevaringsvektor for hver nulmodel}
+
+Til kommende kode bør hver nulmodel ledsages af en eksplicit
+\emph{bevaringsvektor}.
+
+Eksempel:
+
+\[
+\mathcal B_{\mathrm{null}}
+=
+(
+\text{spectrum},
+\text{gap},
+\text{norms},
+\text{measure},
+\text{projector rank},
+\text{symmetry}
+).
+\]
+
+For hvert element markeres:
+
+\[
+\text{bevares},
+\qquad
+\text{ændres},
+\qquad
+\text{ikke kontrolleret}.
+\]
+
+\begin{gymbox}
+Det er som en kontrol-liste før et eksperiment.
+
+Hvis vi bagefter ser en forskel, kan vi se præcis hvilke egenskaber der også
+blev ændret og derfor kunne være alternative forklaringer.
+\end{gymbox}
+
+% =========================================================
+\section{Hvad bør en confirmatory null-test rapportere?}
+
+For hver nulmodel bør vi mindst rapportere:
+
+\begin{enumerate}[leftmargin=8mm]
+\item nulmodellens præcise generator,
+\item hvilke egenskaber der bevares eksakt,
+\item hvilke der kun bevares statistisk,
+\item hvilke der bevidst ødelægges,
+\item hvilke der ændres utilsigtet,
+\item frø/seeds og antal null-realiseringer,
+\item kontrol af de påståede matching-betingelser,
+\item primær feature og primært endpoint,
+\item eventuelle negative resultater uden efterfølgende redesign.
+\end{enumerate}
+
+% =========================================================
+\section{Historisk læring fra REAL-vs-NULL}
+
+\begin{phasebox}
+I de oprindelige Phase 2/3-eksperimenter blev REAL sammenlignet med en
+spektrummatchet NULL, hvor eigenbasis blev randomiseret.
+
+Det var videnskabeligt nyttigt, fordi energispektret blev holdt fast, mens
+basisstrukturen i forhold til perturbationerne blev ændret.
+
+Men Soft Spaces II stiller nu et mere præcist spørgsmål:
+\emph{hvilken del af den observerede struktur skyldes amplitude, gap,
+susceptibility, alignment, parameterorganisation eller measure choice?}
+
+Derfor behøver det nye program flere specialiserede nulls i stedet for én
+universel REAL/NULL-kontrol.
+\end{phasebox}
+
+% =========================================================
+\section{En foreslået rækkefølge for null-tests}
+
+I en senere confirmatory analyse er en rationel rækkefølge:
+
+\begin{enumerate}[leftmargin=8mm]
+\item \textbf{Gauge-null:} fjern repræsentationsartefakter.
+\item \textbf{Norm-matched orientation-null:} isolér alignment fra amplitude.
+\item \textbf{Susceptibility-matched null:} isolér kandidaten fra kendt
+      projektorgeometri.
+\item \textbf{Parameter-shuffle:} test relationen mellem respons og
+      parameterplacering, hvis den aktuelle feature bruger den relation.
+\item \textbf{Measure audit:} test robusthed over en preregistreret fysisk
+      familie af \(\mu\).
+\end{enumerate}
+
+\begin{warningbox}
+Denne rækkefølge er en \textbf{G0-designanbefaling}, ikke et resultat fra
+Phase 1--7.
+\end{warningbox}
+
+% =========================================================
+\section{Stopbetingelser: et nulresultat kan være en succes}
+
+Soft Spaces II-whitepaperet er eksplicit om stopbetingelser.
+
+Hvis en ny feature reducerer trivielt til kendt susceptibility eller
+projektorgeometri, skal vi ikke fortsætte med nye metrics for at redde idéen.
+
+Hvis en parameterorganisation forsvinder under en korrekt null, er det et
+nyttigt resultat.
+
+Hvis ingen fysisk meningsfuld susceptibility-matched konstruktion kan skabe
+den påståede separation, kan det også være et vigtigt negativt fund.
+
+\begin{statusbox}
+Målet med nulls er ikke at ``få Soft Spaces til at vinde''.
+
+Målet er at finde ud af, præcis hvilken struktur -- hvis nogen -- der er
+identificerbar.
+\end{statusbox}
+
+% =========================================================
+\section{Hvad kan vi nu sige med høj sikkerhed?}
+
+På baggrund af whitepaperet, Theory Ledger og de allerede gennemgåede G0-trin
+kan vi nu fastslå:
+
+\begin{enumerate}[leftmargin=8mm]
+\item En nulmodel skal specificeres ved, hvad den bevarer og hvad den ødelægger.
+\item Gauge-null tester basis/gauge-invarians.
+\item Parameter-shuffle tester kun parametertilordning, hvis den analyserede
+      feature faktisk bruger denne tilordning.
+\item En ren shuffle med ens vægte ændrer ikke automatisk \(M,T,C\) eller
+      kernel-spectrum.
+\item Norm-matched orientation-null kan skille amplitude fra alignment.
+\item Susceptibility-matched null er nødvendig for at teste information ud over
+      standard projektorgeometri.
+\item Measure-perturbation audit tester afhængigheden af \(\mu\), ikke
+      nødvendigvis fraværet af struktur.
+\item Identifiabilitet kræver, at alternative forklaringer kontrolleres
+      eksplicit.
+\item Et negativt null-resultat kan være en legitim matematisk closure.
+\end{enumerate}
+
+% =========================================================
+\section{Hvad er stadig åbent?}
+
+\begin{openbox}
+G0-F er nu konceptuelt præciseret, men endnu ikke implementeret.
+
+Før G1/G2 skal vi stadig fastlægge:
+
+\begin{itemize}
+\item den konkrete randomiseringsfordeling for orientation-null,
+\item hvilke operatorrestriktioner nullen skal bevare,
+\item den præcise matching-tolerance for susceptibility/gaps,
+\item hvilke parameterfeatures der gør shuffle-null meningsfuld,
+\item den preregistrerede familie af plausible mål \(\mu\),
+\item hvordan null-kvalitet måles før hovedfeature sammenlignes.
+\end{itemize}
+\end{openbox}
+
+% =========================================================
+\section{Næste dokument}
+
+Det naturlige næste G0-dokument er:
+
+\begin{center}
+\path{G0_RELATION_TO_QUANTUM_METRIC_AND_SUSCEPTIBILITY_v0_1.tex}
+\end{center}
+
+Det bør samle den vigtigste baseline-audit:
+
+\begin{itemize}
+\item projektortangent \(B(V)\),
+\item tangentnorm og susceptibility,
+\item fuld flerparameter Gram/metric-tensor,
+\item tværled mellem perturbationsretninger,
+\item hvilke Soft-Spaces-kernelobjekter der allerede ligger i standard
+      quantum geometry,
+\item hvad der eventuelt stadig kan være uafhængigt.
+\end{itemize}
+
+% =========================================================
+\section{Kilder og auditgrænse}
+
+Dette dokument bygger direkte på følgende projektkilder:
+
+\begin{longtable}{p{0.34\textwidth}p{0.52\textwidth}}
+\toprule
+Kilde & Hvad vi bruger den til\\
+\midrule
+\endhead
+
+\path{Soft_Spaces_II_Geometric_and_Continuous_Extensions_White_Paper_v0_2.pdf}
+&
+De fem foreslåede null/audit-typer, kravet om null-equivalences før
+kvantitative gates, og staged stopbetingelserne.
+\\[1mm]
+
+\path{THEORY_LEDGER_v0_2.md}
+&
+G0-F-opgaven, den præcise advarsel om parameter-shuffle, invarians,
+kernel-spectrum-eksemplet og relationen til susceptibility.
+\\[1mm]
+
+\path{Soft_Spaces_Seven_Phase_Synthesis.pdf}
+&
+Historisk REAL-vs-NULL-logik og Phase-7-resultatet, som gør
+susceptibility-matching til en central baseline i det nye program.
+\\[1mm]
+
+\path{G0_INVARIANCE_AND_REPARAMETRIZATION_v0_1.tex}
+&
+Den allerede etablerede skelnen mellem gaugeændringer, reparameterisering og
+fysisk reweighting.
+\\[1mm]
+
+\path{G0_STABILITY_BOUNDS_AND_MEASURE_PERTURBATIONS_v0_1.tex}
+&
+Den allerede etablerede skelnen mellem matematisk stabilitet og
+identifiabilitet.
+\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+De fem hoved-nulltyper kommer direkte fra Soft Spaces II-whitepaperet.
+Begreber som ``identifiabilitetsniveauer'', ``bevaringsvektor'' og den
+foreslåede rækkefølge af null-tests er nye G0-organiseringsforslag i dette
+arbejdsdokument. De er ikke historiske resultater fra Phase 1--7.
+\end{warningbox}
+
+\vfill
+\begin{center}
+\small
+Soft Spaces II -- dansk lærings- og forskningsspor\\
+G0 -- matematisk grundlag
+\end{center}
+
+\end{document}

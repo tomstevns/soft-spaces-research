@@ -1,0 +1,1406 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Sprog, typografi og sideopsætning ----------
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{microtype}
+
+% ---------- Matematik ----------
+\usepackage{amsmath,amssymb,mathtools,bm}
+
+% ---------- Tabeller og lister ----------
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+
+% ---------- Figurer ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,shapes.geometric}
+
+% ---------- Farver og bokse ----------
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EEF5FB}
+\definecolor{softgreen}{HTML}{ECF7EF}
+\definecolor{softyellow}{HTML}{FFF7D8}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{softgray}{HTML}{F4F5F6}
+\definecolor{darkgray}{HTML}{4E4E4E}
+
+\newtcolorbox{gymbox}{
+  colback=softblue,colframe=deepblue,
+  title=Forklaring på gymnasieniveau,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{phasebox}{
+  colback=softgray,colframe=darkgray,
+  title=Hvordan hænger dette sammen med de tidligere syv faser?,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{statusbox}{
+  colback=softgreen,colframe=green!45!black,
+  title=Status,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{warningbox}{
+  colback=softyellow,colframe=orange!70!black,
+  title=Vigtig præcisering,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{openbox}{
+  colback=softred,colframe=red!55!black,
+  title=Åbent forskningsspørgsmål,fonttitle=\bfseries,
+  breakable,enhanced
+}
+
+% ---------- Navigation ----------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II -- G0}
+\rhead{\small Stabilitetsgrænser og målperturbationer}
+\cfoot{\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+
+% ---------- Hjælpekommandoer ----------
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ree}{\operatorname{Re}}
+\newcommand{\TV}{\operatorname{TV}}
+
+\begin{document}
+
+% =========================================================
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE G0 -- Stabilitetsgrænser og perturbationer af målet \(\mu\)\par}
+\vspace{0.8cm}
+{\Large Dansk lærings- og forskningsdokument\par}
+
+\vfill
+
+\begin{tcolorbox}[width=0.91\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.}
+At undersøge, hvor meget Soft-Spaces-II-størrelserne kan ændre sig, når
+operatorfeltet eller ensemblevægten ændres en lille smule.
+
+Vi fokuserer på
+\[
+S_\mu,\qquad M_\mu,\qquad T_\mu,\qquad C_\mu,
+\]
+og på perturbationer af både
+\[
+A(\lambda)
+\quad\text{og}\quad
+\mu.
+\]
+
+Målet er ikke at bevise hardware-robusthed eller praktisk nytte, men at etablere
+enkle matematiske kontinuitets- og stabilitetsgrænser, som senere simulationer
+kan holdes op imod.
+\end{tcolorbox}
+
+\vfill
+{\large Arbejdsdokument v0.1\par}
+{\large 2. oktober 2026\par}
+\vspace{0.4cm}
+{\small Status: G0 -- matematisk grundlag. Ingen nye empiriske nytteclaims.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =========================================================
+\section{Hvorfor stabilitet er et selvstændigt spørgsmål}
+
+En matematisk størrelse kan være veldefineret uden at være stabil.
+
+Hvis en meget lille ændring i input kan skabe en meget stor ændring i output,
+er størrelsen dårligt konditioneret til den pågældende situation.
+
+For Soft Spaces II er der især to slags små ændringer:
+
+\begin{enumerate}[leftmargin=8mm]
+\item operatorfeltet ændres:
+\[
+A(\lambda)\longrightarrow \widetilde A(\lambda),
+\]
+\item ensemblemålet ændres:
+\[
+\mu\longrightarrow \widetilde\mu.
+\]
+\end{enumerate}
+
+\begin{gymbox}
+Forestil dig en vægt med to næsten lige store lodder.
+
+Hvis resultatet er forskellen mellem de to, kan en meget lille ændring i ét
+lod få fortegnet til at skifte.
+
+Problemet er ikke, at vægten er forkert. Problemet er, at situationen er
+følsom.
+
+Stabilitetsanalyse spørger derfor:
+\emph{Hvor følsomt er resultatet over for små ændringer?}
+\end{gymbox}
+
+% =========================================================
+\section{De grundlæggende størrelser}
+
+Vi antager, at \(A(\lambda)\) er Frobenius-integrabel over et endeligt positivt
+mål \(\mu\).
+
+Definér
+
+\[
+S_\mu
+=
+\int_\Omega A(\lambda)\,d\mu(\lambda),
+\]
+
+\[
+M_\mu
+=
+\Frob{S_\mu},
+\]
+
+\[
+T_\mu
+=
+\int_\Omega
+\Frob{A(\lambda)}
+\,d\mu(\lambda),
+\]
+
+og for \(T_\mu>0\),
+
+\[
+C_\mu
+=
+\frac{M_\mu}{T_\mu}.
+\]
+
+Fra trekantsuligheden har vi
+
+\[
+0\le M_\mu\le T_\mu,
+\]
+
+og derfor
+
+\[
+0\le C_\mu\le1.
+\]
+
+\begin{statusbox}
+Disse størrelser er allerede defineret i Theory Ledger og whitepaperet.
+Det nye i dette dokument er at udlede enkle fejl- og stabilitetsgrænser omkring
+dem.
+\end{statusbox}
+
+% =========================================================
+\section{Første stabilitetsmål: fejl i operatorfeltet}
+
+Lad
+
+\[
+A(\lambda)
+\]
+
+være det oprindelige operatorfelt og
+
+\[
+\widetilde A(\lambda)
+\]
+
+et perturberet felt.
+
+Definér punktvis fejl
+
+\[
+E(\lambda)
+=
+\widetilde A(\lambda)-A(\lambda).
+\]
+
+Den samlede \(L^1(\mu)\)-fejl i Frobenius-normen er
+
+\[
+\boxed{
+\varepsilon_A
+=
+\int_\Omega
+\Frob{E(\lambda)}
+\,d\mu(\lambda).
+}
+\]
+
+Dette er et naturligt mål for den samlede operatorfejl over ensemblet.
+
+\begin{gymbox}
+Hvis hver perturbation \(\lambda\) giver en lille matrixfejl, så summerer
+\(\varepsilon_A\) alle disse lokale fejl med den samme vægt \(\mu\), som
+selve Soft-Spaces-funktionalen bruger.
+\end{gymbox}
+
+% =========================================================
+\section{Stabilitet af den samlede operator \(S_\mu\)}
+
+Vi har
+
+\[
+\widetilde S_\mu-S_\mu
+=
+\int_\Omega
+\left(
+\widetilde A(\lambda)-A(\lambda)
+\right)
+d\mu(\lambda).
+\]
+
+Altså
+
+\[
+\widetilde S_\mu-S_\mu
+=
+\int_\Omega E(\lambda)\,d\mu(\lambda).
+\]
+
+Ved trekantsuligheden:
+
+\[
+\Frob{\widetilde S_\mu-S_\mu}
+\le
+\int_\Omega
+\Frob{E(\lambda)}
+\,d\mu(\lambda).
+\]
+
+Derfor
+
+\[
+\boxed{
+\Frob{\widetilde S_\mu-S_\mu}
+\le
+\varepsilon_A.
+}
+\]
+
+\begin{gymbox}
+Den samlede operator kan altså ikke flytte sig mere end den samlede
+integrerede operatorfejl.
+
+Det er en meget direkte Lipschitz-egenskab med konstant \(1\).
+\end{gymbox}
+
+% =========================================================
+\section{Stabilitet af \(M_\mu\)}
+
+Vi bruger den omvendte trekantsulighed:
+
+\[
+\left|
+\Frob{X}-\Frob{Y}
+\right|
+\le
+\Frob{X-Y}.
+\]
+
+Med
+
+\[
+X=\widetilde S_\mu,
+\qquad
+Y=S_\mu
+\]
+
+får vi
+
+\[
+|\widetilde M_\mu-M_\mu|
+\le
+\Frob{\widetilde S_\mu-S_\mu}.
+\]
+
+Dermed
+
+\[
+\boxed{
+|\widetilde M_\mu-M_\mu|
+\le
+\varepsilon_A.
+}
+\]
+
+\begin{statusbox}
+\(M_\mu\) er altså 1-Lipschitz med hensyn til den integrerede
+Frobenius-fejl i operatorfeltet.
+\end{statusbox}
+
+% =========================================================
+\section{Stabilitet af \(T_\mu\)}
+
+Vi har
+
+\[
+\widetilde T_\mu-T_\mu
+=
+\int_\Omega
+\left(
+\Frob{\widetilde A(\lambda)}
+-
+\Frob{A(\lambda)}
+\right)
+d\mu(\lambda).
+\]
+
+Ved omvendt trekantsulighed punktvis:
+
+\[
+\left|
+\Frob{\widetilde A(\lambda)}
+-
+\Frob{A(\lambda)}
+\right|
+\le
+\Frob{E(\lambda)}.
+\]
+
+Derfor
+
+\[
+\boxed{
+|\widetilde T_\mu-T_\mu|
+\le
+\varepsilon_A.
+}
+\]
+
+\begin{gymbox}
+Det betyder, at både ``resultantens størrelse'' \(M_\mu\) og den samlede
+aktivitet \(T_\mu\) er stabile i præcis samme simple forstand.
+\end{gymbox}
+
+% =========================================================
+\section{Hvorfor forholdet \(C_\mu=M_\mu/T_\mu\) er mere følsomt}
+
+For
+
+\[
+C_\mu=\frac{M_\mu}{T_\mu}
+\]
+
+har vi et forhold mellem to størrelser.
+
+For to positive nævnere \(T,\widetilde T>0\),
+
+\[
+\left|
+\frac{\widetilde M}{\widetilde T}
+-
+\frac{M}{T}
+\right|
+\le
+\frac{|\widetilde M-M|}{\widetilde T}
++
+\frac{M\,|\widetilde T-T|}{T\widetilde T}.
+\]
+
+Da
+
+\[
+M\le T,
+\]
+
+får vi
+
+\[
+|\widetilde C-C|
+\le
+\frac{|\widetilde M-M|+|\widetilde T-T|}
+{\widetilde T}.
+\]
+
+Med de to tidligere grænser:
+
+\[
+\boxed{
+|\widetilde C_\mu-C_\mu|
+\le
+\frac{2\varepsilon_A}{\widetilde T_\mu}
+}
+\]
+
+så længe \(\widetilde T_\mu>0\).
+
+Hvis desuden
+
+\[
+T_\mu\ge\tau>0
+\]
+
+og
+
+\[
+\varepsilon_A<\tau,
+\]
+
+har vi
+
+\[
+\widetilde T_\mu
+\ge
+T_\mu-\varepsilon_A
+\ge
+\tau-\varepsilon_A,
+\]
+
+og dermed
+
+\[
+\boxed{
+|\widetilde C_\mu-C_\mu|
+\le
+\frac{2\varepsilon_A}
+{\tau-\varepsilon_A}.
+}
+\]
+
+\begin{warningbox}
+Dette er en central pointe:
+
+Selv om \(M_\mu\) og \(T_\mu\) hver især er stabile, kan forholdet \(C_\mu\)
+blive følsomt, hvis nævneren \(T_\mu\) er meget lille.
+
+Derfor bør enhver praktisk brug af \(C_\mu\) ledsages af information om
+\(T_\mu\).
+\end{warningbox}
+
+% =========================================================
+\section{Et simpelt taleksempel}
+
+Antag først
+
+\[
+T=10,
+\qquad
+M=5,
+\]
+
+så
+
+\[
+C=0.5.
+\]
+
+Hvis både \(M\) og \(T\) ændres med højst \(0.1\), er den relative påvirkning
+lille.
+
+Men antag i stedet
+
+\[
+T=0.02,
+\qquad
+M=0.01,
+\]
+
+så igen
+
+\[
+C=0.5.
+\]
+
+En absolut ændring på blot \(0.01\) er nu enorm i forhold til nævneren.
+
+\begin{gymbox}
+Samme \(C=0.5\) kan altså komme fra et stærkt fysisk respons eller fra næsten
+nul aktivitet.
+
+Det er endnu en grund til, at Soft Spaces II bevarer \(M\), \(T\) og \(C\)
+samtidigt i stedet for kun at gemme den normaliserede ratio.
+\end{gymbox}
+
+% =========================================================
+\section{Relativ stabilitet når \(T_\mu\) er godt adskilt fra nul}
+
+Hvis der findes en nedre aktivitetsgrænse
+
+\[
+T_\mu\ge\tau>0,
+\]
+
+og fejlbudgettet opfylder
+
+\[
+\varepsilon_A\le \alpha\tau
+\]
+
+for en \(0<\alpha<1\), så er
+
+\[
+\widetilde T_\mu\ge(1-\alpha)\tau.
+\]
+
+Dermed
+
+\[
+|\widetilde C_\mu-C_\mu|
+\le
+\frac{2\alpha}{1-\alpha}.
+\]
+
+For eksempel:
+
+\[
+\alpha=0.01
+\quad\Rightarrow\quad
+|\widetilde C-C|
+\lesssim 0.0202.
+\]
+
+\[
+\alpha=0.05
+\quad\Rightarrow\quad
+|\widetilde C-C|
+\lesssim 0.1053.
+\]
+
+\begin{warningbox}
+Denne grænse er konservativ.
+
+Den fortæller, hvad der \emph{højst} kan ske ud fra norminformation alene.
+Det faktiske udsving kan være meget mindre.
+\end{warningbox}
+
+% =========================================================
+\section{Punktvis ensartet fejl som specialtilfælde}
+
+Antag at
+
+\[
+\Frob{\widetilde A(\lambda)-A(\lambda)}
+\le\delta
+\]
+
+for næsten alle \(\lambda\).
+
+Hvis
+
+\[
+\mu(\Omega)=m_\Omega,
+\]
+
+så
+
+\[
+\varepsilon_A
+\le
+\delta\,m_\Omega.
+\]
+
+Dermed
+
+\[
+|\widetilde M-M|
+\le
+\delta\,m_\Omega,
+\]
+
+og
+
+\[
+|\widetilde T-T|
+\le
+\delta\,m_\Omega.
+\]
+
+Hvis \(\mu\) er et sandsynlighedsmål,
+
+\[
+\mu(\Omega)=1,
+\]
+
+reduceres dette til
+
+\[
+|\widetilde M-M|\le\delta,
+\qquad
+|\widetilde T-T|\le\delta.
+\]
+
+% =========================================================
+\section{Nu perturbérer vi selve målet \(\mu\)}
+
+Indtil nu holdt vi \(\mu\) fast.
+
+Nu antager vi, at operatorfeltet \(A\) er det samme, men at ensemblevægten
+ændres:
+
+\[
+\mu\longrightarrow\widetilde\mu.
+\]
+
+Så
+
+\[
+S_\mu
+=
+\int A\,d\mu,
+\qquad
+S_{\widetilde\mu}
+=
+\int A\,d\widetilde\mu.
+\]
+
+Forskellen er
+
+\[
+S_{\widetilde\mu}-S_\mu
+=
+\int_\Omega
+A(\lambda)\,
+d(\widetilde\mu-\mu)(\lambda).
+\]
+
+For at få en enkel grænse antager vi først, at
+
+\[
+\Frob{A(\lambda)}
+\le L
+\]
+
+på hele \(\Omega\).
+
+% =========================================================
+\section{Total variation som mål for ændringen i \(\mu\)}
+
+Lad
+
+\[
+\|\widetilde\mu-\mu\|_{\TV}
+\]
+
+betegne total variation-normen for det signerede mål
+\(\widetilde\mu-\mu\).
+
+Med den konvention
+
+\[
+\left|
+\int f\,d(\widetilde\mu-\mu)
+\right|
+\le
+\|f\|_\infty
+\|\widetilde\mu-\mu\|_{\TV}
+\]
+
+får vi
+
+\[
+\boxed{
+\Frob{S_{\widetilde\mu}-S_\mu}
+\le
+L
+\|\widetilde\mu-\mu\|_{\TV}.
+}
+\]
+
+Derfor
+
+\[
+\boxed{
+|M_{\widetilde\mu}-M_\mu|
+\le
+L
+\|\widetilde\mu-\mu\|_{\TV}.
+}
+\]
+
+Og tilsvarende
+
+\[
+\boxed{
+|T_{\widetilde\mu}-T_\mu|
+\le
+L
+\|\widetilde\mu-\mu\|_{\TV}.
+}
+\]
+
+\begin{gymbox}
+Total variation måler groft sagt, hvor meget sandsynligheds- eller vægtmasse
+der er flyttet.
+
+Hvis operatorresponsen aldrig er større end \(L\), kan en lille flytning af
+vægtmassen kun ændre de samlede integraler proportionalt med \(L\).
+\end{gymbox}
+
+% =========================================================
+\section{Stabilitet af \(C_\mu\) under målperturbation}
+
+Sæt
+
+\[
+\varepsilon_\mu
+=
+L
+\|\widetilde\mu-\mu\|_{\TV}.
+\]
+
+Da gælder
+
+\[
+|M_{\widetilde\mu}-M_\mu|
+\le\varepsilon_\mu,
+\]
+
+\[
+|T_{\widetilde\mu}-T_\mu|
+\le\varepsilon_\mu.
+\]
+
+Hvis
+
+\[
+T_\mu\ge\tau>0
+\]
+
+og
+
+\[
+\varepsilon_\mu<\tau,
+\]
+
+får vi derfor samme type ratio-grænse:
+
+\[
+\boxed{
+|C_{\widetilde\mu}-C_\mu|
+\le
+\frac{2\varepsilon_\mu}
+{\tau-\varepsilon_\mu}.
+}
+\]
+
+\begin{warningbox}
+Igen er nævnerens afstand fra nul afgørende.
+
+Det er ikke nok at sige, at ``målet ændrede sig kun lidt''.
+Vi skal også vide, om ensemblets samlede aktivitet \(T_\mu\) er stor nok til,
+at ratioen er velkonditioneret.
+\end{warningbox}
+
+% =========================================================
+\section{Et diskret eksempel på vægtændring}
+
+Antag to operatorer
+
+\[
+A_1=B,
+\qquad
+A_2=-B.
+\]
+
+Med lige vægte
+
+\[
+w_1=w_2=\frac12
+\]
+
+får vi
+
+\[
+S=0,
+\qquad
+C=0.
+\]
+
+Ændr vægtene en smule:
+
+\[
+w_1=\frac12+\delta,
+\qquad
+w_2=\frac12-\delta.
+\]
+
+Så
+
+\[
+S
+=
+2\delta B.
+\]
+
+Mens
+
+\[
+T
+=
+\Frob{B}
+\]
+
+for normaliserede samlede vægte.
+
+Dermed
+
+\[
+C
+=
+2|\delta|.
+\]
+
+\begin{gymbox}
+Et perfekt cancellation-punkt er altså følsomt over for asymmetrisk
+reweighting.
+
+Det er ikke mærkeligt:
+perfekt cancellation kræver præcis balance.
+\end{gymbox}
+
+% =========================================================
+\section{Men små \(C\)-ændringer og fysisk robusthed er ikke det samme}
+
+Matematisk stabilitet betyder:
+
+\begin{center}
+små ændringer i det definerede input giver kontrollerede ændringer i det
+definerede output.
+\end{center}
+
+Fysisk robusthed kan derimod betyde mange forskellige ting:
+
+\begin{itemize}
+\item lav følsomhed over for hardwarestøj,
+\item lav leakage,
+\item stabil energigap,
+\item stabil underdynamik,
+\item stabil klassifikation eller ranking,
+\item reproducerbarhed på tværs af modeller.
+\end{itemize}
+
+\begin{warningbox}
+En Lipschitz-grænse for \(C_\mu\) er \textbf{ikke} dokumentation for
+hardware-robusthed, decoherence-beskyttelse eller computational advantage.
+\end{warningbox}
+
+% =========================================================
+\section{Relation til de tidligere syv faser}
+
+\begin{phasebox}
+De tidligere faser brugte flere forskellige former for robusthed:
+
+\textbf{Phase 2} testede blandt andet reproducerbarhed på tværs af seed-blokke,
+perturbationsfamilier og lokale kontroller.
+
+\textbf{Phase 3} arbejdede videre med formalisering, basisrobusthed og
+uafhængig replikation.
+
+\textbf{Phase 4} undersøgte hardware- og støjproxyer, hvor strukturen i nogle
+tests overlevede betydelig simuleret eller fysisk støj.
+
+\textbf{Phase 5--7} viste samtidig, at strukturel robusthed ikke automatisk
+gav molekylær nytte, sensing-nytte eller ekstra predictive information ud over
+standard perturbationsteori.
+
+Derfor bruger vi her ordet \emph{stabilitet} i en smallere matematisk betydning:
+kontinuitet af de nye Soft-Spaces-II-funktionaler under kontrollerede ændringer
+af \(A\) og \(\mu\).
+\end{phasebox}
+
+% =========================================================
+\section{Kombineret fejl i både \(A\) og \(\mu\)}
+
+Lad både operatorfelt og mål ændres:
+
+\[
+(A,\mu)
+\longrightarrow
+(\widetilde A,\widetilde\mu).
+\]
+
+Vi kan splitte forskellen:
+
+\[
+S_{\widetilde A,\widetilde\mu}
+-
+S_{A,\mu}
+=
+\left(
+\int \widetilde A\,d\widetilde\mu
+-
+\int A\,d\widetilde\mu
+\right)
++
+\left(
+\int A\,d\widetilde\mu
+-
+\int A\,d\mu
+\right).
+\]
+
+Den første del er operatorfejl under det nye mål.
+Den anden del er målfejl for det gamle operatorfelt.
+
+Hvis
+
+\[
+\int
+\Frob{\widetilde A-A}
+\,d\widetilde\mu
+\le
+\varepsilon_A
+\]
+
+og
+
+\[
+\Frob{A(\lambda)}\le L,
+\]
+
+får vi
+
+\[
+\boxed{
+\Frob{
+S_{\widetilde A,\widetilde\mu}
+-
+S_{A,\mu}
+}
+\le
+\varepsilon_A
++
+L
+\|\widetilde\mu-\mu\|_{\TV}.
+}
+\]
+
+Den samme øvre grænse gælder for ændringen i \(M\).
+
+For \(T\) får vi tilsvarende en kombineret trekantsgrænse.
+
+\begin{gymbox}
+Fejlbudgettet kan altså opdeles i to dele:
+
+\[
+\text{fejl i responsen}
++
+\text{fejl i vægtningen}.
+\]
+
+Det er nyttigt, fordi de to dele senere kan estimeres på forskellige måder.
+\end{gymbox}
+
+% =========================================================
+\section{Stabilitet af Gram-kernen \(G\)}
+
+Lad
+
+\[
+G(\lambda,\lambda')
+=
+\Ree\Tr[
+A^\dagger(\lambda)A(\lambda')
+].
+\]
+
+Skriv
+
+\[
+\widetilde A=A+E.
+\]
+
+Da
+
+\[
+\widetilde G-G
+=
+\Ree\Tr[
+E^\dagger A'
++
+A^\dagger E'
++
+E^\dagger E'
+],
+\]
+
+hvor prim betyder evaluering ved \(\lambda'\).
+
+Ved Cauchy--Schwarz:
+
+\[
+|\widetilde G-G|
+\le
+\Frob{E(\lambda)}\Frob{A(\lambda')}
++
+\Frob{A(\lambda)}\Frob{E(\lambda')}
++
+\Frob{E(\lambda)}\Frob{E(\lambda')}.
+\]
+
+Hvis
+
+\[
+\Frob{A(\lambda)}\le L
+\]
+
+og
+
+\[
+\Frob{E(\lambda)}\le\delta
+\]
+
+uniformt, fås
+
+\[
+\boxed{
+|\widetilde G-G|
+\le
+2L\delta+\delta^2.
+}
+\]
+
+\begin{statusbox}
+Den unormaliserede Gram-kernel er altså kontinuert under små operatorfejl.
+\end{statusbox}
+
+% =========================================================
+\section{Hvorfor \(\kappa\) igen kræver en norm-floorkontrol}
+
+Den normaliserede kernel er
+
+\[
+\kappa(\lambda,\lambda')
+=
+\frac{G(\lambda,\lambda')}
+{\Frob{A(\lambda)}\Frob{A(\lambda')}}.
+\]
+
+Hvis en af normerne nærmer sig nul, bliver normaliseringen følsom.
+
+Derfor bør en stabilitetsanalyse af \(\kappa\) enten:
+
+\begin{enumerate}[leftmargin=8mm]
+\item arbejde på et domæne med
+\[
+\Frob{A(\lambda)}\ge a_0>0,
+\]
+eller
+\item eksplicit bruge nulrespons-konventionen og behandle punkter nær nul
+      særskilt.
+\end{enumerate}
+
+\begin{warningbox}
+Det er den samme strukturelle type problem som for \(C=M/T\):
+normaliserede retninger bliver dårligt konditionerede, når amplituden er meget
+lille.
+\end{warningbox}
+
+% =========================================================
+\section{Hvorfor ``nær nul'' kan være fysisk vigtig information}
+
+Det ville være fristende bare at fjerne alle punkter med lille
+\(\Frob{A(\lambda)}\).
+
+Men et lille respons kan være fysisk meningsfuldt.
+
+Derfor bør vi ikke automatisk beskære sådanne punkter.
+
+I stedet kan vi holde separate størrelser:
+
+\[
+\text{amplitude}
+\quad\text{og}\quad
+\text{retning},
+\]
+
+og markere, hvor retningsmålet er dårligt konditioneret.
+
+\begin{gymbox}
+Hvis en pil har næsten længde nul, er dens retning praktisk talt meningsløs.
+
+Det betyder ikke, at nul-længden er irrelevant.
+Tværtimod kan det være et vigtigt fysisk signal.
+\end{gymbox}
+
+% =========================================================
+\section{En enkel condition-number-inspiration}
+
+For ratioen
+
+\[
+C=\frac{M}{T}
+\]
+
+kan man intuitivt betragte
+
+\[
+\frac{1}{T}
+\]
+
+som en del af konditioneringen.
+
+Jo mindre \(T\) er, desto mere kan absolutte fejl blive forstærket.
+
+Dette er ikke nødvendigvis en fuld klassisk condition number, men det giver en
+praktisk diagnostik:
+
+\[
+\boxed{
+T_\mu \text{ skal rapporteres sammen med } C_\mu.
+}
+\]
+
+Hvis en numerisk analyse kun viser \(C_\mu\), skjules vigtig information om
+stabiliteten.
+
+% =========================================================
+\section{Et forslag til stabilitetsrapportering i senere G-faser}
+
+For hver analyse med \(C_\mu\) bør vi senere rapportere mindst:
+
+\begin{itemize}
+\item \(M_\mu\),
+\item \(T_\mu\),
+\item \(C_\mu\),
+\item minimum eller relevante kvantiler af \(\Frob{A(\lambda)}\),
+\item estimeret operatorfejl \(\varepsilon_A\),
+\item eventuel usikkerhed i \(\mu\),
+\item et stabilitetsinterval eller en perturbationssweep.
+\end{itemize}
+
+\begin{statusbox}
+Dette gør det muligt at skelne mellem
+\emph{en robust organiseret struktur}
+og
+\emph{en høj normaliseret score skabt af næsten nul aktivitet}.
+\end{statusbox}
+
+% =========================================================
+\section{Et muligt analytisk testdesign}
+
+Før numeriske produktionskørsler kan vi bruge et simpelt familieeksempel:
+
+\[
+A_\epsilon(\theta)
+=
+A_0(\theta)
++
+\epsilon E(\theta),
+\qquad
+\theta\in[0,2\pi).
+\]
+
+Med uniformt mål
+
+\[
+d\mu(\theta)=\frac{d\theta}{2\pi}.
+\]
+
+Vi kan så undersøge analytisk eller numerisk:
+
+\[
+|M_\epsilon-M_0|,
+\]
+
+\[
+|T_\epsilon-T_0|,
+\]
+
+\[
+|C_\epsilon-C_0|
+\]
+
+som funktion af \(\epsilon\), og kontrollere om de observerede afvigelser
+ligger under de udledte grænser.
+
+Dette er en matematisk regressionstest, ikke en ny empirisk fysikclaim.
+
+% =========================================================
+\section{Stabilitet versus identifiabilitet}
+
+Der er endnu et vigtigt skel.
+
+En størrelse kan være stabil, men stadig være redundant.
+
+Eksempel:
+
+Hvis en Soft-Spaces-II-kernel er en glat og stabil funktion af den fulde
+quantum metric, er den matematisk stabil, men den giver måske ingen ny
+uafhængig information.
+
+\begin{warningbox}
+Stabilitet er derfor en nødvendig egenskab for et godt objekt, men ikke en
+tilstrækkelig betingelse for videnskabelig nyhed.
+\end{warningbox}
+
+% =========================================================
+\section{Hvad kan vi nu sige med høj sikkerhed?}
+
+Under de anførte antagelser kan vi bevise:
+
+\begin{enumerate}[leftmargin=8mm]
+\item
+\[
+\Frob{\widetilde S_\mu-S_\mu}
+\le
+\varepsilon_A.
+\]
+
+\item
+\[
+|\widetilde M_\mu-M_\mu|
+\le
+\varepsilon_A.
+\]
+
+\item
+\[
+|\widetilde T_\mu-T_\mu|
+\le
+\varepsilon_A.
+\]
+
+\item Hvis \(T_\mu\ge\tau>\varepsilon_A\), så
+\[
+|\widetilde C_\mu-C_\mu|
+\le
+\frac{2\varepsilon_A}{\tau-\varepsilon_A}.
+\]
+
+\item Hvis \(\Frob{A}\le L\), så små ændringer i målet i total variation giver
+\[
+|M_{\widetilde\mu}-M_\mu|
+\le
+L\|\widetilde\mu-\mu\|_{\TV},
+\]
+og tilsvarende for \(T\).
+
+\item Den samme ratio-idé giver en \(C\)-grænse, når \(T\) er adskilt fra nul.
+
+\item Gram-kernen opfylder ved uniform fejl \(\delta\):
+\[
+|\widetilde G-G|
+\le
+2L\delta+\delta^2.
+\]
+
+\item Normaliserede størrelser \(C\) og \(\kappa\) kræver særlige
+      nævner-/normgulve for god konditionering.
+\end{enumerate}
+
+% =========================================================
+\section{Hvad er stadig åbent?}
+
+\begin{openbox}
+G0-E er ikke fuldt lukket endnu.
+
+Det næste niveau kræver blandt andet:
+
+\begin{itemize}
+\item skarpere bounds for konkrete valg af \(A(\lambda)\),
+\item stabilitet af projektortangenten i forhold til spektralgabet,
+\item sammenkobling med Kato/Davis--Kahan-type bounds,
+\item eventuelt Wasserstein- eller transportbaserede mål for ændringer i
+      \(\mu\), når \(\lambda\)-geometrien er fysisk vigtig,
+\item stabilitet af kernel-eigenvalues og eigenfunctions,
+\item konkrete null-modeller, der kan skelne robust struktur fra trivielle
+      konsekvenser af normalisering.
+\end{itemize}
+\end{openbox}
+
+% =========================================================
+\section{Næste dokument}
+
+Det naturlige næste dokument er:
+
+\begin{center}
+\path{G0_NULL_MODELS_AND_IDENTIFIABILITY_v0_1.tex}
+\end{center}
+
+Det bør definere mindst tre forskellige null-typer:
+
+\begin{itemize}
+\item basis-randomisering,
+\item parameter-shuffle med præcis angivelse af, hvad den faktisk ødelægger,
+\item amplitude-/orientation-preserving nulls,
+\end{itemize}
+
+og forklare forskellen mellem:
+
+\[
+\text{``er strukturen stabil?''}
+\]
+
+og
+
+\[
+\text{``er strukturen identificerbar som noget ikke-trivielt?''}
+\]
+
+% =========================================================
+\section{Kilder og auditgrænse}
+
+Dette dokument bygger på:
+
+\begin{longtable}{p{0.34\textwidth}p{0.52\textwidth}}
+\toprule
+Kilde & Hvad vi bruger den til\\
+\midrule
+\endhead
+
+\path{THEORY_LEDGER_v0_2.md}
+&
+Definitionerne af \(S_\mu,M_\mu,T_\mu,C_\mu,G,\kappa\), de grundlæggende
+integrabilitetsantagelser samt det åbne G0-E-punkt om stabilitetsgrænser.
+\\[1mm]
+
+\path{Soft_Spaces_II_Geometric_and_Continuous_Extensions_White_Paper_v0_2.pdf}
+&
+Architecture-before-metrics, kravet om matematiske resultater før simulation,
+measure dependence og den videnskabelige grænse mellem formel struktur og
+empiriske robusthedsclaims.
+\\[1mm]
+
+\path{Soft_Spaces_Seven_Phase_Synthesis.pdf}
+&
+Historisk kontekst for de forskellige typer robusthed, som blev undersøgt i
+Phase 2--7, og hvorfor strukturel robusthed ikke må forveksles med generel
+praktisk nytte.
+\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+De konkrete Lipschitz- og total-variation-grænser i dette dokument er
+\textbf{nye G0-udledninger} fra de allerede definerede Soft-Spaces-II-objekter.
+De skal ikke tilskrives de tidligere syv faser.
+
+Henvisningerne til Phase 1--7 bruges kun til at forklare, hvordan ordet
+``robusthed'' tidligere blev anvendt i andre, mere empiriske betydninger.
+\end{warningbox}
+
+\vfill
+\begin{center}
+\small
+Soft Spaces II -- dansk lærings- og forskningsspor\\
+G0 -- matematisk grundlag
+\end{center}
+
+\end{document}

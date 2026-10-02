@@ -1,0 +1,1098 @@
+
+\documentclass[11pt,a4paper]{article}
+
+% ---------- Sprog, typografi og sideopsætning ----------
+\usepackage[margin=2.05cm]{geometry}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\setsansfont{Latin Modern Sans}
+\setmonofont{Latin Modern Mono}
+\usepackage{polyglossia}
+\setdefaultlanguage{danish}
+\usepackage{microtype}
+
+% ---------- Matematik ----------
+\usepackage{amsmath,amssymb,mathtools,bm}
+
+% ---------- Tabeller og lister ----------
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+
+% ---------- Figurer ----------
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,decorations.pathreplacing,shapes.geometric}
+
+% ---------- Farver og bokse ----------
+\usepackage{xcolor}
+\usepackage[most]{tcolorbox}
+\definecolor{deepblue}{HTML}{17365D}
+\definecolor{softblue}{HTML}{EEF5FB}
+\definecolor{softgreen}{HTML}{ECF7EF}
+\definecolor{softyellow}{HTML}{FFF7D8}
+\definecolor{softred}{HTML}{FDECEC}
+\definecolor{softgray}{HTML}{F4F5F6}
+\definecolor{darkgray}{HTML}{4E4E4E}
+
+\newtcolorbox{gymbox}{
+  colback=softblue,colframe=deepblue,
+  title=Forklaring på gymnasieniveau,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{phasebox}{
+  colback=softgray,colframe=darkgray,
+  title=Hvordan hænger dette sammen med de tidligere syv faser?,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{statusbox}{
+  colback=softgreen,colframe=green!45!black,
+  title=Status,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{warningbox}{
+  colback=softyellow,colframe=orange!70!black,
+  title=Vigtig præcisering,fonttitle=\bfseries,
+  breakable,enhanced
+}
+\newtcolorbox{openbox}{
+  colback=softred,colframe=red!55!black,
+  title=Åbent forskningsspørgsmål,fonttitle=\bfseries,
+  breakable,enhanced
+}
+
+% ---------- Navigation ----------
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{\small Soft Spaces II -- G0}
+\rhead{\small Quantum metric og susceptibility}
+\cfoot{\thepage}
+
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color{deepblue}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\large\bfseries\color{deepblue}}{\thesubsection}{0.7em}{}
+
+% ---------- Hjælpekommandoer ----------
+\newcommand{\ket}[1]{\left|#1\right\rangle}
+\newcommand{\bra}[1]{\left\langle#1\right|}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Frob}[1]{\left\lVert #1\right\rVert_F}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ree}{\operatorname{Re}}
+
+\begin{document}
+
+% =========================================================
+\begin{titlepage}
+\centering
+\vspace*{1.8cm}
+
+{\Huge\bfseries\color{deepblue} Soft Spaces II\par}
+\vspace{0.5cm}
+{\LARGE G0 -- Relation til quantum metric og susceptibility\par}
+\vspace{0.8cm}
+{\Large Dansk lærings- og forskningsdokument\par}
+
+\vfill
+
+\begin{tcolorbox}[width=0.91\textwidth,colback=softblue,colframe=deepblue]
+\textbf{Formål.}
+At gennemføre G0-D-auditten af relationen mellem Soft-Spaces-II's
+projektorbaserede respons, Gram-kernel og de etablerede størrelser
+\emph{subspace susceptibility}, \emph{quantum metric} og
+\emph{principal-angle geometry}.
+
+Dokumentet skal især afklare:
+\begin{itemize}
+\item hvad der allerede er standard perturbationsgeometri,
+\item hvad Soft-Spaces-kernen måler oven på individuelle normer,
+\item hvorfor flerparameter-tværled er afgørende,
+\item og hvad der faktisk skal være tilbage, før vi kan tale om en
+matematisk selvstændig Soft-Spaces-II-struktur.
+\end{itemize}
+\end{tcolorbox}
+
+\vfill
+{\large Arbejdsdokument v0.1\par}
+{\large 2. oktober 2026\par}
+\vspace{0.4cm}
+{\small Status: G0 -- matematisk grundlag. Ingen nye empiriske nytteclaims.\par}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% =========================================================
+\section{Hvorfor dette dokument er centralt}
+
+Soft Spaces II kan ikke vurderes isoleret.
+
+Hvis den nye matematik blot omskriver allerede kendt projektorgeometri med nye
+symboler, er det vigtigt at opdage det tidligt.
+
+Whitepaperet gør derfor dette til en eksplicit stopregel:
+nye geometriske størrelser skal sammenlignes med
+\begin{itemize}
+\item spektralgab,
+\item resolvent-/Kato-tangent,
+\item projector susceptibility,
+\item quantum metric,
+\item principal-angle geometry.
+\end{itemize}
+
+\begin{gymbox}
+Det er ikke et problem, hvis noget viser sig at være kendt fysik.
+
+Det ville tværtimod være et godt resultat at kunne sige præcist:
+``Soft-Spaces-størrelsen er denne kendte geometriske størrelse i en anden
+repræsentation.''
+
+Problemet ville være at kalde noget nyt, før vi har udført denne kontrol.
+\end{gymbox}
+
+% =========================================================
+\section{Historisk motivation: hvad lærte Phase 7?}
+
+I det afsluttede Phase-7-program blev den endelige rotation af et lokalt
+underrum målt med principalvinkler.
+
+Den direkte subspace-susceptibility var
+
+\[
+\chi_U
+=
+\sum_{a\in U}
+\sum_{q\notin U}
+\frac{
+|\bra q \Delta H \ket a|^2
+}{
+(E_a-E_q)^2
+}.
+\]
+
+Den indeholder præcis de to ingredienser, som førsteordens
+perturbationsteori forventer:
+
+\[
+\text{koblingsstyrke}
+\qquad\text{og}\qquad
+\text{invers energiseparation}.
+\]
+
+\begin{phasebox}
+Phase 7 v70.3 var vigtigt, fordi man stoppede med kun at bruge EN2 som baseline
+for en rotationsopgave.
+
+EN2 er naturligt knyttet til energi.
+Men underrumsrotation har en mere direkte baseline i
+førsteordens eigenvektor-/projektorperturbation.
+
+I de evaluerbare H4- og LiH-data var susceptibility meget stærkt forbundet
+med endelig underrumsrotation. Den samlede korrelation var omkring
+\(\rho\approx0.930\), og grouped cross-validated \(R^2\) var omkring \(0.514\).
+Når original eller magnitude-weighted Soft Spaces blev lagt oven på
+susceptibility, kom der ikke positiv ekstra out-of-sample forklaringskraft.
+
+Det er ikke et bevis om alle systemer.
+Det er den konkrete historiske grund til, at Soft Spaces II skal bruge
+susceptibility og quantum metric som obligatoriske baselines.
+\end{phasebox}
+
+% =========================================================
+\section{Fra eigenvektorperturbation til projektortangent}
+
+For en ikke-degenereret tilstand \(\ket a\) giver førsteordens perturbationsteori
+
+\[
+\ket{\delta a}
+=
+\sum_{q\neq a}
+\ket q
+\frac{
+\bra q V \ket a
+}{
+E_a-E_q
+}.
+\]
+
+For et mål-underrum \(P\) generaliseres dette naturligt til en
+projektortangent
+
+\[
+B(V)
+=
+\left.
+\frac{dP_\varepsilon}{d\varepsilon}
+\right|_{\varepsilon=0}.
+\]
+
+I energibasis har den relevante blok
+
+\[
+\boxed{
+B_{qa}
+=
+\frac{V_{qa}}{E_a-E_q},
+\qquad
+a\in P,\ q\in Q.
+}
+\]
+
+\begin{gymbox}
+En kobling \(V_{qa}\) prøver at blande måltilstanden med en ydre tilstand.
+
+Et stort energigab gør blandingen svær.
+
+Et lille energigab gør blandingen lettere.
+
+Derfor står koblingen i tælleren og energiforskellen i nævneren.
+\end{gymbox}
+
+% =========================================================
+\section{Tangentnormen er susceptibility}
+
+Fordi \(B(V)\) har både \(P\to Q\)- og \(Q\to P\)-blokken, får vi
+
+\[
+\Frob{B(V)}^2
+=
+2
+\sum_{a\in P}
+\sum_{q\in Q}
+\frac{|V_{qa}|^2}{(E_a-E_q)^2}.
+\]
+
+Med definitionen ovenfor:
+
+\[
+\boxed{
+\Frob{B(V)}^2
+=
+2\chi_U(V).
+}
+\]
+
+\begin{statusbox}
+Dette er et centralt G0-resultat:
+
+Hvis Soft Spaces II vælger projektortangenten \(B(V)\) som responsoperator,
+er dens \textbf{norm} ikke en ny fysisk størrelse.
+
+Den er direkte proportional med standard subspace susceptibility.
+\end{statusbox}
+
+% =========================================================
+\section{2\(\times\)2-modellen viser relationen helt rent}
+
+Betragt
+
+\[
+H_\varepsilon
+=
+\begin{pmatrix}
+0 & \varepsilon v\\
+\varepsilon v & \Delta
+\end{pmatrix},
+\qquad
+\Delta>0.
+\]
+
+Ved \(\varepsilon=0\) vælger vi den laveste tilstand som mål.
+
+Projektortangenten er
+
+\[
+B(v)
+=
+\begin{pmatrix}
+0&-v/\Delta\\
+-v/\Delta&0
+\end{pmatrix}.
+\]
+
+Dermed
+
+\[
+\Frob{B(v)}^2
+=
+2\frac{v^2}{\Delta^2}.
+\]
+
+Susceptibility er
+
+\[
+\chi=\frac{v^2}{\Delta^2}.
+\]
+
+Altså igen:
+
+\[
+\Frob{B(v)}^2=2\chi.
+\]
+
+\begin{gymbox}
+I denne model er der ingen skjult ekstra information i selve tangentens længde.
+
+Hvis vi kender \(v\) og \(\Delta\), kender vi både susceptibility og
+tangentnormen.
+\end{gymbox}
+
+% =========================================================
+\section{Fra tangent til endelig underrumsbevægelse}
+
+For to projektorer \(P\) og \(P_\varepsilon\) med principalvinkler
+\(\theta_j\) gælder
+
+\[
+\Frob{P_\varepsilon-P}^2
+=
+2\sum_j \sin^2\theta_j.
+\]
+
+For små perturbationer bliver denne afstand bestemt af tangentnormen i førende
+orden.
+
+I 2\(\times\)2-modellen:
+
+\[
+\Frob{P_\varepsilon-P}^2
+=
+2\varepsilon^2\frac{v^2}{\Delta^2}
++
+O(\varepsilon^4).
+\]
+
+Derfor forudsiger susceptibility den lokale førsteordens følsomhed af
+underrummet.
+
+\begin{phasebox}
+Dette forklarer, hvorfor Phase 7's susceptibility-resultat var så stærkt for
+en rotationsopgave.
+
+Hvis targetvariablen er selve underrumsrotationen, er susceptibility ikke en
+tilfældig baseline. Den er den direkte lokale perturbationsteoretiske
+størrelse, som bør kontrollere rotationen.
+\end{phasebox}
+
+% =========================================================
+\section{Hvad er quantum metric?}
+
+Antag nu, at Hamiltonianen afhænger af flere parametre
+
+\[
+\theta=(\theta^1,\ldots,\theta^p).
+\]
+
+Projektoren bliver
+
+\[
+P=P(\theta).
+\]
+
+For hver parameterretning har vi en tangent
+
+\[
+\partial_\alpha P
+=
+\frac{\partial P}{\partial\theta^\alpha}.
+\]
+
+En standard reel projektormetrik er
+
+\[
+\boxed{
+g_{\alpha\beta}
+=
+\frac12
+\Tr
+\left[
+(\partial_\alpha P)
+(\partial_\beta P)
+\right].
+}
+\]
+
+Diagonal-leddene er
+
+\[
+g_{\alpha\alpha}
+=
+\frac12
+\Frob{\partial_\alpha P}^2.
+\]
+
+\begin{gymbox}
+Hvis hver \(\partial_\alpha P\) er en pil i tangentplanet, så er
+
+\[
+g_{\alpha\beta}
+\]
+
+prikproduktet mellem pil nummer \(\alpha\) og pil nummer \(\beta\).
+
+Diagonal-led fortæller længder.
+
+Off-diagonal-led fortæller vinkler og samvariation mellem retninger.
+\end{gymbox}
+
+% =========================================================
+\section{Susceptibility er diagonal information}
+
+Hvis perturbationen følger én parameterretning \(\alpha\), er
+
+\[
+\chi_\alpha
+\propto
+g_{\alpha\alpha}.
+\]
+
+Det vil sige, at susceptibility svarer til størrelsen af én tangentretning.
+
+Men den fulde quantum metric indeholder også
+
+\[
+g_{\alpha\beta},
+\qquad
+\alpha\neq\beta.
+\]
+
+Disse er tværled.
+
+\begin{warningbox}
+Det er derfor ikke nok at vise:
+
+``To perturbationer har samme susceptibility men forskellig Soft-Spaces
+alignment.''
+
+Den fulde metric kan allerede kende deres relative orientering gennem
+\(g_{\alpha\beta}\).
+\end{warningbox}
+
+% =========================================================
+\section{Gram-kernen for projektortangenter}
+
+Hvis Soft Spaces II vælger
+
+\[
+A(\lambda)=B(V(\lambda)),
+\]
+
+så er Gram-kernen
+
+\[
+G_B(\lambda,\lambda')
+=
+\Ree\Tr
+\left[
+B(V(\lambda))
+B(V(\lambda'))
+\right].
+\]
+
+Men dette er præcis et indre produkt mellem tangentvektorer.
+
+Hvis perturbationsfamilien er parameteriseret lineært som
+
+\[
+V(\lambda)
+=
+\sum_\alpha c^\alpha(\lambda)V_\alpha,
+\]
+
+så er
+
+\[
+B(V(\lambda))
+=
+\sum_\alpha
+c^\alpha(\lambda)B_\alpha,
+\]
+
+hvor
+
+\[
+B_\alpha=B(V_\alpha).
+\]
+
+Dermed:
+
+\[
+G_B(\lambda,\lambda')
+=
+\sum_{\alpha,\beta}
+c^\alpha(\lambda)
+c^\beta(\lambda')
+\Ree\Tr(B_\alpha B_\beta).
+\]
+
+Og fordi
+
+\[
+g_{\alpha\beta}
+=
+\frac12\Tr(B_\alpha B_\beta),
+\]
+
+får vi
+
+\[
+\boxed{
+G_B(\lambda,\lambda')
+=
+2
+\sum_{\alpha,\beta}
+c^\alpha(\lambda)
+g_{\alpha\beta}
+c^\beta(\lambda').
+}
+\]
+
+\begin{statusbox}
+For projektortangent-responsen er den fulde Gram-kernel altså direkte bygget af
+den fulde lokale projektormetrik.
+
+Det er stærkere end blot udsagnet om, at normerne svarer til susceptibility.
+\end{statusbox}
+
+% =========================================================
+\section{Den normaliserede kernel \(\kappa_B\)}
+
+Den normaliserede kernel bliver
+
+\[
+\kappa_B(\lambda,\lambda')
+=
+\frac{
+c(\lambda)^T g\,c(\lambda')
+}{
+\sqrt{c(\lambda)^Tg\,c(\lambda)}
+\sqrt{c(\lambda')^Tg\,c(\lambda')}
+}.
+\]
+
+Dette er ganske enkelt cosinus mellem to tangentretninger målt i metric \(g\).
+
+\begin{gymbox}
+Hvis \(g\) var den almindelige euklidiske metric, ville dette bare være den
+sædvanlige cosinus mellem to vektorer.
+
+Quantum metric fortæller os, hvordan ``længde'' og ``vinkel'' skal måles i
+projektorrummet.
+\end{gymbox}
+
+% =========================================================
+\section{Et vigtigt audit-resultat}
+
+Hvis følgende alle gælder:
+
+\begin{enumerate}[leftmargin=8mm]
+\item responsen vælges som projektortangenten \(A=B\),
+\item vi arbejder lokalt i samme parameterpunkt,
+\item perturbationsretningerne ligger i det samme tangentrum,
+\item og vi bruger samme parameterisering og samme vægte,
+\end{enumerate}
+
+så er Gram-geometrien for \(B\) ikke en uafhængig ny geometri.
+
+Den er en repræsentation af den eksisterende tangent-/quantum-metric-geometri.
+
+\begin{warningbox}
+Dette betyder ikke, at hele Soft Spaces II kollapser.
+
+Det betyder kun, at \textbf{denne konkrete responskonstruktion} og
+\textbf{dens lokale Gram-geometri} ikke i sig selv kan påberåbes som en ny
+geometrisk struktur.
+\end{warningbox}
+
+% =========================================================
+\section{Hvor kan der så stadig ligge noget andet?}
+
+Der er flere logisk forskellige muligheder.
+
+\subsection{En anden responsoperator}
+
+Den historiske \(A_m\)-konstruktion er kvadratisk i perturbationskoblingen og
+lever inde i mål-underrummet.
+
+Projektortangenten \(B(V)\) er lineær og lever mellem \(P\) og \(Q\).
+
+Derfor kan en historisk-inspireret operatorfamilie have en anden geometri end
+projektortangentens lokale metric.
+
+\subsection{Ikke-lokal parameterorganisation}
+
+En lokal quantum metric beskriver tangentgeometri ved eller omkring et punkt.
+
+En kernel over et større \(\Omega\) kan også indeholde global organisation
+mellem responser ved vidt adskilte parameterpunkter.
+
+Men denne globalitet er kun interessant, hvis den ikke reducerer til parallel
+transport eller kendt geometri.
+
+\subsection{Amplitude + orientation sammen}
+
+Den normaliserede metric fokuserer på lokale tangentforhold.
+
+Soft Spaces II bevarer også den unormaliserede operatorfamilie og dermed
+amplitudeinformation.
+
+Men amplitude alene er heller ikke ny; den skal sammenlignes med etablerede
+perturbative størrelser.
+
+% =========================================================
+\section{Historisk \(A_m\) versus projektorgeometri}
+
+Den historiske byggeklods har kerneformen
+
+\[
+A_m
+\sim
+r_m\,\overline v_m v_m^T,
+\]
+
+med resolventvægt
+
+\[
+r_m
+=
+\frac{
+E_{\mathrm{ref}}-E_m
+}{
+(E_{\mathrm{ref}}-E_m)^2+\eta^2
+}.
+\]
+
+Dens cancellation undersøger matrixalignment mellem effektive
+andenordenslignende bidrag inde i mål-underrummet.
+
+Susceptibility bruger derimod
+
+\[
+\frac{|V_{qa}|^2}{(E_a-E_q)^2}
+\]
+
+til at måle førsteordens underrumsbevægelse.
+
+\begin{phasebox}
+Seven-Phase-syntesen beskriver derfor en nyttig taksonomi:
+
+\[
+\text{Soft Spaces}
+\rightarrow
+\text{organisation/coherence af perturbative pathways},
+\]
+
+\[
+\text{EN2}
+\rightarrow
+\text{andenordens energetisk betydning},
+\]
+
+\[
+\chi_U
+\rightarrow
+\text{førsteordens eigenspace-rotation}.
+\]
+
+Disse størrelser bruger beslægtede koblinger og energinævnere, men de er ikke
+algebraisk identiske.
+\end{phasebox}
+
+% =========================================================
+\section{Hvorfor ``ikke identisk'' ikke betyder ``uafhængig''}
+
+To funktioner kan være forskellige formler og stadig indeholde næsten samme
+information.
+
+Eksempel:
+
+\[
+x
+\quad\text{og}\quad
+x^3
+\]
+
+er ikke samme funktion, men for \(x>0\) har de præcis samme rangorden.
+
+Derfor skal vi skelne mellem:
+
+\begin{itemize}
+\item algebraisk forskel,
+\item geometrisk forskel,
+\item statistisk uafhængighed,
+\item predictive incremental value,
+\item fysisk mekanistisk forskel.
+\end{itemize}
+
+\begin{warningbox}
+At historisk \(A_m\) ikke er lig med \(B(V)\) er nødvendigt, men ikke nok til at
+vise en ny fysisk struktur.
+\end{warningbox}
+
+% =========================================================
+\section{Et flerparameter-eksempel}
+
+Lad der være to perturbationsretninger \(V_1,V_2\), med tangenter
+
+\[
+B_1=B(V_1),
+\qquad
+B_2=B(V_2).
+\]
+
+Antag
+
+\[
+\Frob{B_1}=\Frob{B_2}=b.
+\]
+
+Så har de samme individuelle susceptibility.
+
+Men lad
+
+\[
+\Ree\Tr(B_1B_2)
+=
+b^2\cos\theta.
+\]
+
+Hvis
+
+\[
+\theta=0,
+\]
+
+er de parallelle.
+
+Hvis
+
+\[
+\theta=\pi,
+\]
+
+er de modsatte.
+
+Hvis
+
+\[
+\theta=\frac{\pi}{2},
+\]
+
+er de ortogonale.
+
+Men \(\cos\theta\) er netop off-diagonal information i den fulde metric.
+
+\begin{gymbox}
+To pile kan have samme længde og alligevel pege forskelligt.
+
+Hvis du kun måler længder, ser de ens ud.
+
+Hvis du kender hele prikprodukt-matricen, kender du også vinklen.
+\end{gymbox}
+
+% =========================================================
+\section{Hvad betyder G0-D så konkret?}
+
+G0-D i Theory Ledger siger:
+
+\begin{center}
+\emph{Auditér relationen til fuld metrik under samme parametre og vægte.}
+\end{center}
+
+Det betyder, at en fair sammenligning skal bruge:
+
+\begin{itemize}
+\item samme perturbationsretninger,
+\item samme parameterpunkter,
+\item samme mål \(\mu\),
+\item samme lokale/hold-out split,
+\item samme amplitudeinformation, hvor relevant.
+\end{itemize}
+
+Ellers kan en tilsyneladende forskel skyldes, at de to metoder ikke fik samme
+input.
+
+% =========================================================
+\section{En anbefalet baseline-pakke}
+
+For hver senere Soft-Spaces-II-feature bør vi som minimum sammenligne med:
+
+\[
+\text{gap},
+\]
+
+\[
+\text{coupling norm},
+\]
+
+\[
+\chi_U,
+\]
+
+\[
+g_{\alpha\beta},
+\]
+
+\[
+\text{principal-angle response},
+\]
+
+og hvor relevant:
+
+\[
+\text{resolvent/Kato tangent}.
+\]
+
+\begin{statusbox}
+Dette er ikke ``baseline shopping''.
+
+Det er en predeclared kontrolpakke, der skal forhindre, at en kendt geometrisk
+effekt får et nyt navn.
+\end{statusbox}
+
+% =========================================================
+\section{Hvad kan kernel-spectrum stadig bidrage med?}
+
+Selv hvis kernel'en er bygget fra metric'en, kan dens spectrum være en praktisk
+sammenfatning af geometrien over et ensemble.
+
+Men så skal claimet være korrekt:
+
+\begin{center}
+\emph{kernel-spectrum er en nyttig spectral decomposition af kendt geometri}
+\end{center}
+
+og ikke:
+
+\begin{center}
+\emph{kernel-spectrum er nødvendigvis en ny fysisk observable.}
+\end{center}
+
+\begin{warningbox}
+En ny repræsentation kan være meget nyttig matematisk eller numerisk uden at
+være en ny fysisk invariant.
+\end{warningbox}
+
+% =========================================================
+\section{Hvad ville tælle som reel matematisk orthogonalitet?}
+
+Et stærkt analytisk eksempel bør:
+
+\begin{enumerate}[leftmargin=8mm]
+\item holde gapstruktur fast,
+\item holde individuelle susceptibilities fast,
+\item holde den fulde relevante metric-information fast, hvis muligt,
+\item men ændre en Soft-Spaces-II-feature,
+\item under en fysisk meningsfuld og ikke-kunstig konstruktion.
+\end{enumerate}
+
+Hvis dette kan gøres, er der evidens for en matematisk selvstændig struktur.
+
+Hvis det ikke kan gøres, kan Soft Spaces II være en re-expression af kendt
+geometri.
+
+\begin{phasebox}
+Whitepaperets G1-stopregel er netop:
+stop, hvis de nye størrelser reducerer trivielt til kendt susceptibility.
+
+G2 går derefter videre til syntetisk orthogonality:
+konstruér familier, der separerer magnitude, gap og coherence.
+Stop, hvis den påståede orthogonalitet blot er et parameteriseringsartefakt.
+\end{phasebox}
+
+% =========================================================
+\section{Predictive independence er et senere og stærkere krav}
+
+Selv hvis en feature er matematisk distinkt, følger det ikke, at den er
+predictively nyttig.
+
+G3's senere spørgsmål er:
+
+\[
+\text{giver feature'en positiv held-out information oven på standard geometri?}
+\]
+
+Det kan måles med for eksempel:
+
+\[
+\Delta R^2,
+\]
+
+partial correlation eller anden preregistreret out-of-sample statistik.
+
+\begin{warningbox}
+Dette hører ikke til G0.
+
+G0 skal afgøre, hvad objektet \emph{er}.
+G3 skal senere afgøre, om det giver information ud over baselines.
+\end{warningbox}
+
+% =========================================================
+\section{Et samlet begrebskort}
+
+\begin{center}
+\begin{tikzpicture}[>=Latex,node distance=1.4cm]
+\node[draw,rounded corners,fill=softyellow,minimum width=4.0cm] (V) {Perturbation \(V\)};
+\node[below left=1.5cm and 2.0cm of V,draw,rounded corners,fill=softblue,minimum width=4.2cm] (B) {Projektortangent \(B(V)\)};
+\node[below right=1.5cm and 2.0cm of V,draw,rounded corners,fill=softgreen,minimum width=4.2cm] (A) {Historisk-type \(A_m\)};
+\node[below=1.5cm of B,draw,rounded corners,minimum width=4.0cm] (chi) {Susceptibility / metric};
+\node[below=1.5cm of A,draw,rounded corners,minimum width=4.0cm] (coh) {Pathway coherence};
+\draw[->,thick] (V)--(B);
+\draw[->,thick] (V)--(A);
+\draw[->,thick] (B)--(chi);
+\draw[->,thick] (A)--(coh);
+\draw[<->,dashed,thick] (chi)--node[above,sloped]{audit}(coh);
+\end{tikzpicture}
+
+\small Figur 1. Samme perturbative rådata kan organiseres i forskellige
+observabler, som skal sammenlignes direkte.
+\end{center}
+
+% =========================================================
+\section{Hvad kan vi nu sige med høj sikkerhed?}
+
+\begin{enumerate}[leftmargin=8mm]
+\item Projektortangentens norm er direkte proportional med standard
+      subspace susceptibility:
+\[
+\Frob{B(V)}^2=2\chi_U(V).
+\]
+
+\item Den lokale flerparameter-Gram-matrix for projektortangenter er den fulde
+      projektormetrik op til konventionelle faktorer.
+
+\item Hvis \(A=B\), er den lokale Gram-kernel derfor ikke i sig selv en ny
+      geometri.
+
+\item Individuelle susceptibilities er kun diagonal information; den fulde
+      metric indeholder også tværled.
+
+\item Samme individuelle susceptibility men forskellig alignment er derfor
+      ikke nok til at demonstrere uafhængighed af fuld quantum metric.
+
+\item Historisk \(A_m\) og \(B(V)\) er algebraisk forskellige konstruktioner,
+      men algebraisk forskel er ikke det samme som informationsmæssig
+      uafhængighed.
+
+\item Principal-angle geometry giver en basisuafhængig beskrivelse af endelig
+      underrumsrotation og er en obligatorisk benchmark.
+
+\item Phase 7 gør susceptibility til en empirisk stærk baseline for den
+      specifikke rotationsopgave, men ikke til et universelt svar på alle
+      mulige Soft-Spaces-II-spørgsmål.
+
+\item En meningsfuld ny Soft-Spaces-II-feature skal enten have en anden
+      matematisk struktur end den fulde metric eller senere vise uafhængig
+      held-out information under fair matching.
+\end{enumerate}
+
+% =========================================================
+\section{Hvad er stadig åbent?}
+
+\begin{openbox}
+G0-D er nu væsentligt skærpet, men ikke fuldt lukket.
+
+Det næste, der stadig mangler, er især:
+
+\begin{itemize}
+\item en fuld analytisk mapping mellem historisk \(A_m\)-Gram-struktur og
+      projektormetrik i 3\(\times\)3 og rank-2 4\(\times\)4 modeller,
+\item at afgøre hvilke historisk-inspirerede operatorfelter der ikke kan
+      reduceres til \(B\)-tangentgeometri,
+\item at definere præcis hvilken ``orthogonality'' G2 senere skal teste,
+\item at holde samme \(\Omega\), \(\mu\), gap- og susceptibility-information i
+      sammenligningen.
+\end{itemize}
+\end{openbox}
+
+% =========================================================
+\section{Næste dokument}
+
+Det naturlige næste dokument er:
+
+\begin{center}
+\path{G0_LOW_DIMENSIONAL_ANALYTIC_SUMMARY_v0_1.tex}
+\end{center}
+
+Det bør samle de modeller, som vi allerede har brugt spredt:
+
+\begin{itemize}
+\item 2\(\times\)2 avoided crossing,
+\item 3\(\times\)3 mål + ekstern(e) kanal(er),
+\item 4\(\times\)4 rank-2-model,
+\item samme susceptibility / forskellig organisation,
+\item historical cancellation versus nonzero subspace motion,
+\item præcise forventninger før G1-kode.
+\end{itemize}
+
+Det dokument kan blive den sidste store pædagogiske syntese før en kort
+G0-closure/freeze.
+
+% =========================================================
+\section{Kilder og auditgrænse}
+
+Dette dokument bygger direkte på følgende projektkilder:
+
+\begin{longtable}{p{0.34\textwidth}p{0.52\textwidth}}
+\toprule
+Kilde & Hvad vi bruger den til\\
+\midrule
+\endhead
+
+\path{THEORY_LEDGER_v0_2.md}
+&
+Projektortangenten, relationen
+\(\|B\|_F^2=2\chi\), 2\(\times\)2-modellen, fuld metric/tværled og G0-D-opgaven.
+\\[1mm]
+
+\path{Soft_Spaces_II_Geometric_and_Continuous_Extensions_White_Paper_v0_2.pdf}
+&
+Quantum geometry / Grassmannian-baselinen, principal-angle-identiteten,
+architecture-before-metrics, G1--G3-stopreglerne og kravet om sammenligning
+med standard perturbationsgeometri.
+\\[1mm]
+
+\path{Soft_Spaces_Seven_Phase_Synthesis.pdf}
+&
+Phase-7-resultaterne, den konkrete susceptibility-formel, relationen til
+fidelity susceptibility / quantum geometric tensor og den historiske taksonomi
+mellem Soft Spaces, EN2 og eigenspace susceptibility.
+\\[1mm]
+
+\path{G0_A_m_VERSUS_PROJECTOR_TANGENT_v0_1.tex}
+&
+Den allerede etablerede algebraiske forskel mellem historisk \(A_m\) og
+projektortangenten \(B(V)\).
+\\[1mm]
+
+\path{G0_GRAM_KERNEL_AND_COHERENCE_v0_1.tex}
+&
+Den allerede etablerede Gram-/kernel-formulering og dens relation til
+operatoralignment.
+\\[1mm]
+
+\path{G0_NULL_MODELS_AND_IDENTIFIABILITY_v0_1.tex}
+&
+Kravet om susceptibility-matched nulls og forskellen mellem algebraisk
+forskellighed og identifiabilitet.
+\\
+\bottomrule
+\end{longtable}
+
+\begin{warningbox}
+De empiriske Phase-7-tal i dette dokument refererer til den historisk afsluttede
+v70.3-analyse og skal ikke generaliseres til alle Hamiltonianfamilier.
+
+De algebraiske relationer mellem projektortangent, susceptibility og
+projector metric er derimod matematiske G0-baselines.
+\end{warningbox}
+
+\vfill
+\begin{center}
+\small
+Soft Spaces II -- dansk lærings- og forskningsspor\\
+G0 -- matematisk grundlag
+\end{center}
+
+\end{document}
