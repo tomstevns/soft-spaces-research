@@ -1,6 +1,6 @@
 # Soft Spaces Research Project
 
-**Status:** Scientifically closed  
+**Status:** Original application program scientifically closed; subsequent extensions documented separately  
 **Closure tag:** `soft-spaces-closure-v1.0`
 
 Soft Spaces is a multi-phase research project investigating whether small local subspaces in quantum Hilbert spaces exhibit reproducible perturbative structure, and whether that structure can provide predictive or computational value.
@@ -12,6 +12,12 @@ The project progressed from the identification and characterization of a REAL-vs
 > **Soft Spaces appears to describe a reproducible perturbative eigenstructure in small quantum Hilbert spaces. The structure survives several REAL-vs-NULL and molecular-transfer tests, but no robust, transferable computational or sensing advantage over established baselines has been demonstrated.**
 
 The project is therefore closed as an application-development effort. Its principal contribution is the identification and characterization of the structure itself, together with an explicit mapping of where practical utility was **not** demonstrated.
+
+## Reading paths
+
+- **Portfolio overview (2 minutes):** This README explains the research question, findings and limits.
+- **Software and reproducibility:** [Technical navigation](DOCUMENTATION_MAP.md#technical-navigation).
+- **Scientific review:** [Research map](START_HERE.md), [canonical claims](FINAL_CLAIMS_AND_LIMITS.md) and [closing papers](Final_Papers/README.md).
 
 ## Start here
 
@@ -38,7 +44,8 @@ The closing papers are:
 | Phase 4 | Does the structure survive application-oriented and hardware/noise proxy tests? | Structural robustness observed in selected tests, but this did not establish general practical advantage. |
 | Phase 5 | Does the previously established structure provide predictive or computational value in molecular quantum problems? | Molecular structure was detectable, but robust utility beyond EN2 was not demonstrated. |
 | Phase 6 | Does the structure provide transferable sensing-like predictive value? | No preregistered clear-pass criterion was met; sensing application was not demonstrated. |
-| Final | What remains scientifically supported? | Reproducible perturbative structure with clearly mapped practical limits. |
+| [Phase 7](Phase7/V_1_0/README.md) | Does Soft Spaces add predictive information about eigenspace reorganisation? | Subsequent benchmark v70_3 reports no positive incremental grouped-CV R² over susceptibility. |
+| Final (Phases 1–6) | What remains scientifically supported? | Reproducible perturbative structure with clearly mapped practical limits. |
 
 ## Core mechanism
 
@@ -88,6 +95,8 @@ Very large public external datasets are intentionally excluded from normal Git t
 
 ## Project status
 
-No Phase 7 is planned from the existing evidence base.
+The original closure covers Phases 1–6. Subsequent Phase 7 work is documented separately and does not replace the frozen closure claim.
+
+See [Phase 7](Phase7/V_1_0/README.md) and [documentation map](DOCUMENTATION_MAP.md) for subsequent work, including geometric extensions.
 
 A future reopening should require a genuinely new, independently motivated hypothesis rather than post-hoc benchmark or threshold selection.

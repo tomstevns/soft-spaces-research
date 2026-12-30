@@ -22,7 +22,7 @@ The completed project did not demonstrate such an advantage robustly or transfer
 4. `Final_Papers/paper_3_limits/Soft_Spaces_III_Limits_and_Closure.docx`
 5. `FINAL_CLAIMS_AND_LIMITS.md`
 
-## 3. Six-phase research map
+## 3. Original six-phase research map
 
 | Phase | Purpose | Research status |
 |---|---|---|
@@ -94,6 +94,14 @@ The sensing application is therefore **not demonstrated**.
 ## 8. Canonical final statement
 
 > **Soft Spaces appears to describe a reproducible perturbative eigenstructure in small quantum Hilbert spaces. The structure survives several REAL-vs-NULL and molecular-transfer tests, but no robust, transferable computational or sensing advantage over established baselines has been demonstrated.**
+
+## Subsequent research
+
+The original closure covers Phases 1–6. Subsequent Phase 7 work is documented separately and does not replace the frozen closure claim.
+
+- [Phase 7](Phase7/V_1_0/README.md)
+- [Geometric extensions](SoftSpaces_II_Geometric_Extensions/)
+- [Documentation map](DOCUMENTATION_MAP.md)
 
 ## 9. Closure
 

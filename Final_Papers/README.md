@@ -2,7 +2,11 @@
 
 ## Project status
 
-**Status: CLOSED**
+**Status: CLOSED (original Phases 1–6)**
+
+The original closure covers Phases 1–6. Subsequent Phase 7 work is documented separately and does not replace the frozen closure claim.
+
+[Return to documentation map](../DOCUMENTATION_MAP.md).
 
 The Soft Spaces project established a reproducible perturbative eigenstructure
 in small quantum Hilbert spaces and investigated whether that structure could
